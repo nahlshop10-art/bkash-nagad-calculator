@@ -1,321 +1,1003 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="description" content="bKash & Nagad Agent Calculator — Mobile-first daily calculator with real Cloud Account Sync, 3d to Lifetime & Custom date reports, Last 2/3 digit search, and BDT timestamps." />
-  <meta name="theme-color" content="#E2136E" />
+  <meta name="description" content="bKash & Nagad Agent Calculator, mobile-first daily calculator with real cloud account sync, custom date reports, customer digit search, and BDT timestamps." />
+  <meta name="theme-color" content="#0B0F17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E2136E'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E0%A7%B3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <title>bKash &amp; Nagad Agent Calculator</title>
   <style>
     :root {
-      --bg: #f5f6fa;
-      --surface: #ffffff;
-      --subtle: #eef1f6;
-      --border: #e1e5ee;
-      --text: #121722;
-      --muted: #5c6578;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --text-sm: 0.8125rem;
+      --text-body: 0.9375rem;
+      --text-heading: 1.125rem;
+      --text-display: 1.75rem;
+
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --subtle: #EEF1F6;
+      --header-bg: rgba(244, 246, 250, 0.86);
+      --nav-bg: rgba(255, 255, 255, 0.90);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #111827;
+      --muted: #525E72;
+
+      --primary: #2563EB;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --primary-border: rgba(37, 99, 235, 0.28);
       --bkash: #E2136E;
-      --bkash-soft: #fdebf3;
-      --bkash-border: #f7bdd6;
+      --bkash-soft: rgba(226, 19, 110, 0.09);
+      --bkash-border: rgba(226, 19, 110, 0.30);
       --nagad: #F15A22;
-      --nagad-soft: #fff1eb;
-      --nagad-border: #fbc5af;
-      --success: #0d8a5c;
-      --success-soft: #e8f8f1;
-      --success-border: #b3e8d2;
-      --danger: #d92d20;
-      --danger-soft: #fef0ef;
-      --danger-border: #f8c6c2;
-      --warning: #b45309;
-      --warning-soft: #fef6e7;
-      --warning-border: #f6d59d;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --nagad-soft: rgba(241, 90, 34, 0.10);
+      --nagad-border: rgba(241, 90, 34, 0.32);
+      --success: #0E9F6E;
+      --success-soft: rgba(14, 159, 110, 0.10);
+      --success-border: rgba(14, 159, 110, 0.26);
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --danger-border: rgba(220, 38, 38, 0.26);
+      --warning: #B45309;
+      --warning-soft: rgba(180, 83, 9, 0.10);
+      --warning-border: rgba(180, 83, 9, 0.26);
+
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --shadow-seg: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-toast: 0 12px 30px rgba(15, 23, 42, 0.16);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     [data-theme="dark"] {
-      --bg: #0c0f16;
-      --surface: #151a24;
-      --subtle: #0f131b;
-      --border: #242c3b;
-      --text: #f3f5f9;
-      --muted: #98a2b3;
-      --primary: #3b82f6;
-      --primary-soft: rgba(59, 130, 246, 0.15);
-      --primary-border: rgba(59, 130, 246, 0.4);
+      --bg: #0B0F17;
+      --surface: #131A26;
+      --surface-elevated: #1B2435;
+      --subtle: #0E141F;
+      --header-bg: rgba(11, 15, 23, 0.84);
+      --nav-bg: rgba(19, 26, 38, 0.90);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #F4F7FB;
+      --muted: #9AA6BA;
+
+      --primary: #3B82F6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.36);
       --bkash: #E2136E;
-      --bkash-soft: rgba(226, 19, 110, 0.14);
+      --bkash-soft: rgba(226, 19, 110, 0.16);
       --bkash-border: rgba(226, 19, 110, 0.42);
       --nagad: #F15A22;
-      --nagad-soft: rgba(241, 90, 34, 0.14);
+      --nagad-soft: rgba(241, 90, 34, 0.16);
       --nagad-border: rgba(241, 90, 34, 0.42);
-      --success: #34d399;
-      --success-soft: rgba(52, 211, 153, 0.13);
-      --success-border: rgba(52, 211, 153, 0.38);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.13);
-      --danger-border: rgba(248, 113, 113, 0.38);
-      --warning: #fbbf24;
-      --warning-soft: rgba(251, 191, 36, 0.14);
-      --warning-border: rgba(251, 191, 36, 0.38);
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --success-border: rgba(52, 211, 153, 0.34);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.34);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --warning-border: rgba(251, 191, 36, 0.34);
+
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 26px rgba(0, 0, 0, 0.22);
+      --shadow-seg: 0 1px 4px rgba(0, 0, 0, 0.36);
+      --shadow-toast: 0 14px 36px rgba(0, 0, 0, 0.52);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
+
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
     .no-scroll::-webkit-scrollbar { display: none; }
     .no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
 
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    /* Sticky Frosted Header */
+    .header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-stack { display: flex; align-items: center; flex-shrink: 0; }
+    .logo-stack img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px var(--bg);
+    }
+    .logo-stack img + img { margin-left: -8px; background: #fff; }
+    .brand-copy { min-width: 0; }
+    .brand h1 {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .google-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .google-pill:active { transform: scale(0.97); }
+    .hdr-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .google-pill img.avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; display: block; }
+
+    /* Main Content Container */
     .wrap {
       max-width: 560px;
       margin: 0 auto;
-      padding: 12px 12px calc(86px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 14px calc(92px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* Top Bar */
-    .header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .logo-stack { display: flex; align-items: center; flex-shrink: 0; }
-    .logo-stack img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 0 2px var(--bg); }
-    .logo-stack img + img { margin-left: -7px; background: #fff; }
-    .brand h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand p { margin: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .google-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-      border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
-      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
-    .google-pill img.avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
-
-    /* Cards & Layout */
+    /* Calm Elevated Cards (No Nested Card Cages) */
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
+    .card-title {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .card-sub {
+      margin: 4px 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hairline { border: 0; border-top: 1px solid var(--border); margin: 0; }
+
     .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    .grid-2-fixed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .grid-2-fixed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 520px) {
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 480px) {
+      .grid-3 { grid-template-columns: 1fr 1fr auto; }
     }
 
-    button, input, select, textarea { font: inherit; color: inherit; }
+    .label { font-size: var(--text-sm); font-weight: 600; color: var(--muted); }
+    .display-val {
+      font-size: var(--text-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .heading-val {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out), transform 120ms var(--ease-out);
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-size: 14px; font-weight: 800; padding: 12px 16px; }
-    .btn-bkash { background: var(--bkash); border-color: var(--bkash); color: #fff; font-size: 14px; font-weight: 800; padding: 12px 16px; }
-    .btn-nagad { background: var(--nagad); border-color: var(--nagad); color: #fff; font-size: 14px; font-weight: 800; padding: 12px 16px; }
-    .btn-soft-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
-    .btn-soft-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
-    .link-btn { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-cta { min-height: 52px; font-size: var(--text-body); font-weight: 800; padding: 12px 18px; border-radius: 14px; }
+    .btn-md { min-height: 48px; font-size: var(--text-body); font-weight: 700; padding: 11px 16px; border-radius: 13px; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-bkash { background: var(--bkash); border-color: var(--bkash); color: #fff; }
+    .btn-nagad { background: var(--nagad); border-color: var(--nagad); color: #fff; }
+    .btn-soft-primary { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+    .btn-soft-danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      min-height: 36px;
+    }
+    .btn-ghost:hover { background: var(--subtle); color: var(--text); }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 150ms var(--ease-out);
+    }
+    .link-btn:active { opacity: 0.72; }
 
+    /* Inputs */
     .input, .select, .textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--subtle); font-size: 14px; outline: none;
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      font-size: var(--text-body);
+      font-weight: 600;
+      outline: none;
+      transition: border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
-    .input:focus, .select:focus { border-color: var(--primary); }
-    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    input[type="number"] { -moz-appearance: textfield; }
-    .label { font-size: 12px; font-weight: 700; color: var(--muted); }
-
-    .box-bkash { background: var(--bkash-soft); border: 1px solid var(--bkash-border); border-radius: 13px; padding: 11px; }
-    .box-nagad { background: var(--nagad-soft); border: 1px solid var(--nagad-border); border-radius: 13px; padding: 11px; }
-    .box-success { background: var(--success-soft); border: 1px solid var(--success-border); border-radius: 13px; padding: 11px; }
-    .box-subtle { background: var(--subtle); border: 1px solid var(--border); border-radius: 13px; padding: 11px; }
-    .box-primary { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 13px; padding: 13px; }
-    .stat-val { font-size: 19px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .stat-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-
-    .wallet-btn {
-      border-radius: 13px; border: 1px solid var(--border); background: var(--subtle);
-      padding: 10px; display: flex; align-items: center; gap: 9px; text-align: left; cursor: pointer; opacity: 0.78;
+    .input::placeholder, .textarea::placeholder { color: var(--muted); font-weight: 500; opacity: 0.8; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      background: var(--surface);
     }
-    .wallet-btn.active-bkash { background: var(--bkash-soft); border-color: var(--bkash); opacity: 1; box-shadow: 0 0 0 2px var(--bkash-soft); }
-    .wallet-btn.active-nagad { background: var(--nagad-soft); border-color: var(--nagad); opacity: 1; box-shadow: 0 0 0 2px var(--nagad-soft); }
+    .textarea { min-height: 140px; font-size: var(--text-sm); line-height: 1.5; resize: vertical; }
 
-    .mode-btn {
-      border-radius: 13px; border: 1px solid var(--border); background: var(--subtle);
-      color: var(--muted); padding: 10px 11px; text-align: left; cursor: pointer;
+    /* Setup Screen Rows */
+    .setup-list { display: flex; flex-direction: column; }
+    .setup-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .mode-btn.active-out-bkash { background: var(--bkash-soft); border-color: var(--bkash-border); color: var(--text); }
-    .mode-btn.active-out-nagad { background: var(--nagad-soft); border-color: var(--nagad-border); color: var(--text); }
-    .mode-btn.active-in { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .setup-field:first-child { padding-top: 2px; }
+    .setup-field:last-child { border-bottom: none; padding-bottom: 2px; }
+    .setup-field-head { display: flex; align-items: center; gap: 10px; }
+    .wallet-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .cash-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-body);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .setup-input { font-size: var(--text-heading); font-weight: 800; }
+    .setup-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--subtle);
+    }
 
+    /* Balance Overview Card (Flat Hairline Split, Zero Nested Colored Boxes) */
+    .bal-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .bal-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .bal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .bal-col {
+      padding: 12px 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .bal-col:first-child { padding-right: 12px; border-right: 1px solid var(--border); }
+    .bal-col:last-child { padding-left: 12px; }
+    .wallet-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .wallet-head img { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-bkash { background: var(--bkash); }
+    .dot-nagad { background: var(--nagad); }
+    .bal-val {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bal-sub {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bal-cash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 2px;
+    }
+    .bal-cash-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .addcap-drawer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Connected Segmented Controls */
+    .seg-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 15px;
+      background: var(--subtle);
+    }
+    .wallet-btn, .mode-btn {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+    .wallet-btn { display: flex; align-items: center; gap: 9px; }
+    .wallet-btn.active-bkash {
+      background: var(--surface-elevated);
+      border-color: var(--bkash-border);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+    .wallet-btn.active-nagad {
+      background: var(--surface-elevated);
+      border-color: var(--nagad-border);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+    .mode-btn.active-out-bkash {
+      background: var(--surface-elevated);
+      border-color: var(--bkash-border);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+    .mode-btn.active-out-nagad {
+      background: var(--surface-elevated);
+      border-color: var(--nagad-border);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+    .mode-btn.active-in {
+      background: var(--surface-elevated);
+      border-color: var(--success-border);
+      color: var(--success);
+      box-shadow: var(--shadow-seg);
+    }
+
+    /* Compact 3-way Segmented Toggle (Off | 2 | 3) */
+    .seg-compact {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--subtle);
+    }
+    .dmode-btn {
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .dmode-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+
+    /* Tactile Amount Input */
     .amt-wrap { position: relative; }
-    .amt-sym { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 800; color: var(--muted); }
-    .amt-inp { padding: 12px 58px 12px 34px; font-size: 21px; font-weight: 800; }
-    .amt-clr { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+    .amt-sym {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: var(--text-heading);
+      font-weight: 800;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .amt-inp {
+      min-height: 58px;
+      padding: 12px 66px 12px 38px;
+      font-size: var(--text-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .amt-wrap.wallet-bkash .amt-inp:focus {
+      border-color: var(--bkash);
+      box-shadow: 0 0 0 3px var(--bkash-soft);
+    }
+    .amt-wrap.wallet-nagad .amt-inp:focus {
+      border-color: var(--nagad);
+      box-shadow: 0 0 0 3px var(--nagad-soft);
+    }
+    .amt-clr {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .amt-clr:hover { background: var(--border); color: var(--text); }
 
-    .scroll-strip { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
-    .chip { padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--subtle); font-size: 12px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
-    .range-pill { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--subtle); color: var(--muted); font-size: 12px; font-weight: 700; flex-shrink: 0; cursor: pointer; }
-    .range-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    /* Horizontal Strips (Quick Amounts, Ranges, Filters) */
+    .scroll-strip { display: flex; align-items: center; gap: 7px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+    .chip {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip:hover { border-color: var(--border-strong); background: var(--surface-elevated); }
 
-    .banner { border-radius: 12px; border: 1px solid var(--border); padding: 10px 13px; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .range-pill, .f-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .range-pill.active, .f-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Decluttered Customer Details Row */
+    .cust-section {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cust-inputs { display: flex; align-items: center; gap: 8px; }
+    .digit-wrap { position: relative; width: 122px; flex-shrink: 0; }
+    .digit-prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .digit-inp {
+      min-height: 44px;
+      padding: 9px 10px 9px 36px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .note-inp { min-height: 44px; padding: 9px 12px; font-size: var(--text-body); font-weight: 500; flex: 1; min-width: 0; }
+
+    /* Calm Tinted Live Preview Strip (No Nested Cells) */
+    .preview-strip {
+      border-radius: 14px;
+      background: var(--subtle);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .preview-cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .preview-col { min-width: 0; font-size: var(--text-sm); }
+    .preview-col:first-child { padding-right: 10px; border-right: 1px solid var(--border); }
+    .preview-col:last-child { padding-left: 10px; }
+    .preview-math { font-size: var(--text-sm); font-weight: 700; margin-top: 2px; line-height: 1.35; }
+
+    /* Clean Divided Transaction Ledger */
+    .tx-list { display: flex; flex-direction: column; }
+    .tx-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .tx-row:first-child { padding-top: 4px; }
+    .tx-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .tx-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tx-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .tx-ico { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+    .tx-ico-cash {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--success-soft); color: var(--success);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: var(--text-sm); font-weight: 800; flex-shrink: 0;
+    }
+    .tx-ico-edit {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: var(--text-sm); font-weight: 800; flex-shrink: 0;
+    }
+    .tx-title-wrap { min-width: 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .tx-title { font-size: var(--text-body); font-weight: 700; line-height: 1.25; }
+    .tx-inline-meta { font-size: var(--text-sm); color: var(--muted); font-weight: 500; }
+    .tx-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .tx-amt { font-size: var(--text-body); font-weight: 800; white-space: nowrap; }
+    .tx-del {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: var(--text-heading);
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .tx-del:hover { background: var(--danger-soft); color: var(--danger); }
+    .tx-sub {
+      padding-left: 36px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .tx-math-line { color: var(--muted); font-weight: 500; }
+    .tx-math-line strong { color: var(--text); font-weight: 700; }
+
+    /* Unified Reports Summary Surface */
+    .rep-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rep-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .rep-col { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .rep-col:first-child { padding-right: 12px; border-right: 1px solid var(--border); }
+    .rep-col:last-child { padding-left: 12px; }
+
+    .search-wrap { position: relative; }
+    .search-ico {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-inp { min-height: 44px; padding: 10px 62px 10px 38px; font-size: var(--text-body); font-weight: 500; }
+    .date-group { display: flex; flex-direction: column; gap: 2px; }
+    .date-group + .date-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    /* Account & Settings */
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .status-indicator.is-synced { color: var(--success); }
+    .status-indicator.is-synced .status-dot { background: var(--success); }
+    .status-indicator.is-syncing { color: var(--primary); }
+    .status-indicator.is-syncing .status-dot { background: var(--primary); }
+    .status-indicator.is-error { color: var(--danger); }
+    .status-indicator.is-error .status-dot { background: var(--danger); }
+
+    .auth-seg-btn {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      min-height: 40px;
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+    .auth-seg-btn.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-seg);
+    }
+
+    .profile-box {
+      border-radius: 15px;
+      background: var(--subtle);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .avatar-lg {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: var(--text-body);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .settings-list { display: flex; flex-direction: column; }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .settings-label { font-size: var(--text-body); font-weight: 600; }
+
+    /* Banners & Floating Non-Shifting Toast */
+    .banner {
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .b-success { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
     .b-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
     .b-warning { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
     .b-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
-    .b-bkash { background: var(--bkash-soft); border-color: var(--bkash-border); color: var(--text); }
-    .b-nagad { background: var(--nagad-soft); border-color: var(--nagad-border); color: var(--text); }
 
-    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; border: 1px solid var(--border); }
-    .log-item { border-radius: 13px; border: 1px solid var(--border); background: var(--subtle); padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .log-math { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 12px; padding-top: 6px; border-top: 1px solid var(--border); }
-    @media (min-width: 520px) { .log-math { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .preview-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .toast-float {
+      position: fixed;
+      left: 50%;
+      bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 0);
+      width: min(520px, calc(100vw - 24px));
+      z-index: 60;
+      background: var(--surface-elevated);
+      box-shadow: var(--shadow-toast);
+      border-width: 1px;
+      animation: toastIn 200ms var(--ease-out);
+    }
+    .toast-float.b-success { background: var(--surface-elevated); border-color: var(--success-border); color: var(--text); }
+    .toast-float.b-warning { background: var(--surface-elevated); border-color: var(--warning-border); color: var(--text); }
+    .toast-float.b-danger { background: var(--surface-elevated); border-color: var(--danger-border); color: var(--text); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
 
-    /* Fixed Mobile Bottom Nav */
+    /* Fixed Frosted Mobile Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      background: var(--surface); border-top: 1px solid var(--border);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     .bottom-nav-inner {
-      max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 4px; padding: 6px 8px;
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 6px 10px;
     }
     .nav-btn {
-      border: none; background: transparent; color: var(--muted);
-      border-radius: 12px; padding: 7px 4px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 12px; font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 13px;
+      min-height: 52px;
+      padding: 6px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
+    .nav-btn svg { width: 20px; height: 20px; display: block; }
     .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
-    .nav-ico { font-size: 17px; line-height: 1; }
 
     .c-success { color: var(--success); }
     .c-danger { color: var(--danger); }
     .c-primary { color: var(--primary); }
     .c-muted { color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- Top Header -->
+  <!-- Sticky Frosted Header -->
+  <div class="header-shell">
     <header class="header">
       <div class="brand">
         <div class="logo-stack">
           <img data-logo="bkash" alt="bKash" />
           <img data-logo="nagad" alt="Nagad" />
         </div>
-        <div style="min-width:0;">
+        <div class="brand-copy">
           <h1 id="hdr-title">bKash &amp; Nagad</h1>
           <p id="hdr-date" class="tabular"></p>
         </div>
       </div>
 
       <button id="btn-hdr-google" type="button" class="google-pill">
-        <span id="hdr-g-avatar" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:800;overflow:hidden;">☁</span>
+        <span id="hdr-g-avatar" class="hdr-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        </span>
         <span id="hdr-g-label">Sign in</span>
       </button>
     </header>
+  </div>
 
-    <!-- Toast -->
-    <div id="toast-box" class="banner hidden">
-      <span id="toast-msg"></span>
-      <button id="toast-action" type="button" class="link-btn hidden"></button>
-    </div>
+  <!-- Floating Non-Shifting Toast -->
+  <div id="toast-box" class="banner toast-float hidden" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button id="toast-action" type="button" class="link-btn hidden"></button>
+  </div>
 
+  <div class="wrap">
     <!-- Setup Card -->
     <section id="setup-card" class="card">
       <div>
-        <h2 id="setup-heading" style="margin:0;font-size:16px;">Start Your Business</h2>
-        <p id="setup-sub" style="margin:4px 0 0;font-size:12px;" class="c-muted">Enter your bKash, Nagad, and Real Hand Cash. Leave Nagad as 0 if not used.</p>
+        <h2 id="setup-heading" class="card-title">Start your business</h2>
+        <p id="setup-sub" class="card-sub">Enter your bKash, Nagad, and real hand cash. Leave Nagad at 0 if unused.</p>
       </div>
 
-      <div class="grid-2">
-        <label class="box-bkash" style="display:flex;flex-direction:column;gap:7px;">
-          <span class="row" style="gap:7px;">
-            <img data-logo="bkash" alt="bKash" style="width:24px;height:24px;border-radius:6px;object-fit:cover;" />
-            <strong id="lbl-start-bkash" style="font-size:12px;">bKash Balance (৳)</strong>
+      <div class="setup-list">
+        <label class="setup-field">
+          <span class="setup-field-head">
+            <img data-logo="bkash" alt="bKash" class="wallet-mark" />
+            <strong id="lbl-start-bkash" style="font-size:var(--text-body);">bKash balance (৳)</strong>
           </span>
-          <input id="inp-start-bkash" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 500" class="input tabular" style="background:var(--surface);font-size:18px;font-weight:800;" />
+          <input id="inp-start-bkash" type="number" min="0" step="1" inputmode="decimal" placeholder="0" class="input setup-input tabular" />
         </label>
 
-        <label class="box-nagad" style="display:flex;flex-direction:column;gap:7px;">
-          <span class="row" style="gap:7px;">
-            <img data-logo="nagad" alt="Nagad" style="width:24px;height:24px;border-radius:6px;object-fit:cover;background:#fff;" />
-            <strong id="lbl-start-nagad" style="font-size:12px;">Nagad Balance (৳)</strong>
+        <label class="setup-field">
+          <span class="setup-field-head">
+            <img data-logo="nagad" alt="Nagad" class="wallet-mark" style="background:#fff;" />
+            <strong id="lbl-start-nagad" style="font-size:var(--text-body);">Nagad balance (৳)</strong>
           </span>
-          <input id="inp-start-nagad" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 500 (or 0)" class="input tabular" style="background:var(--surface);font-size:18px;font-weight:800;" />
+          <input id="inp-start-nagad" type="number" min="0" step="1" inputmode="decimal" placeholder="0" class="input setup-input tabular" />
+        </label>
+
+        <label class="setup-field">
+          <span class="setup-field-head">
+            <span class="cash-mark" aria-hidden="true">৳</span>
+            <strong id="lbl-start-cash" style="font-size:var(--text-body);">Real hand cash (৳)</strong>
+          </span>
+          <input id="inp-start-cash" type="number" min="0" step="1" inputmode="decimal" placeholder="0" class="input setup-input tabular" />
         </label>
       </div>
 
-      <label class="box-success" style="display:flex;flex-direction:column;gap:7px;">
-        <span class="row" style="gap:7px;">
-          <span style="width:24px;height:24px;border-radius:6px;background:var(--success);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">৳</span>
-          <strong id="lbl-start-cash" style="font-size:12px;">Real Hand Cash from Home (৳)</strong>
-        </span>
-        <input id="inp-start-cash" type="number" min="0" step="1" inputmode="decimal" placeholder="e.g. 1000" class="input tabular" style="background:var(--surface);font-size:18px;font-weight:800;" />
-      </label>
-
-      <div class="box-subtle row-between">
-        <span id="lbl-start-total" class="label">Total Money (bKash + Nagad + Cash)</span>
-        <span id="val-start-preview" class="tabular" style="font-size:20px;font-weight:800;">৳0</span>
+      <div class="setup-total-bar">
+        <span id="lbl-start-total" class="label">Total money</span>
+        <span id="val-start-preview" class="heading-val tabular">৳0</span>
       </div>
 
       <div class="row">
-        <button id="btn-start" type="button" class="btn btn-primary" style="flex:1;">Start Calculating</button>
-        <button id="btn-cancel-edit" type="button" class="btn hidden" style="padding:12px 15px;">Cancel</button>
+        <button id="btn-start" type="button" class="btn btn-cta btn-primary" style="flex:1;">Start calculating</button>
+        <button id="btn-cancel-edit" type="button" class="btn btn-cta hidden">Cancel</button>
       </div>
 
-      <div id="demo-row" class="row" style="padding-top:8px;border-top:1px solid var(--border);">
-        <span class="label">Quick test:</span>
-        <button id="btn-fill-demo" type="button" class="btn">Fill 500 + 500 + 1,000</button>
-        <button id="btn-run-example" type="button" class="btn btn-soft-primary">Load Multi-Day Sample</button>
+      <div id="demo-row" class="row" style="justify-content:center;gap:14px;">
+        <button id="btn-fill-demo" type="button" class="link-btn c-muted">Fill sample</button>
+        <span class="c-muted" aria-hidden="true">·</span>
+        <button id="btn-run-example" type="button" class="link-btn">Multi-day demo</button>
       </div>
 
-      <div id="setup-google-box" class="box-subtle" style="display:flex;flex-direction:column;gap:8px;">
-        <div class="row-between">
-          <span id="lbl-setup-google-hint" class="label">Already have a Cloud Account?</span>
-          <span id="setup-google-pill" class="badge" style="background:var(--surface);color:var(--muted);">Cloud Sync</span>
-        </div>
+      <div id="setup-google-box" style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+        <span id="lbl-setup-google-hint" class="label">Already have a cloud account?</span>
         <div id="setup-google-btn-slot" class="hidden" style="display:flex;justify-content:center;align-items:center;min-height:44px;"></div>
-        <button id="btn-setup-google" type="button" class="btn btn-soft-primary" style="width:100%;padding:10px 14px;font-size:13px;">
-          <span aria-hidden="true">☁</span>
-          <span id="lbl-btn-setup-google">Sign in / Create Cloud Account</span>
+        <button id="btn-setup-google" type="button" class="btn btn-md btn-soft-primary" style="width:100%;">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          <span id="lbl-btn-setup-google">Sign in or create cloud account</span>
         </button>
-        <div id="setup-google-signed" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <div id="setup-google-signed" class="hidden profile-box">
           <div class="row-between">
-            <div class="row" style="gap:8px;min-width:0;flex:1;flex-wrap:nowrap;">
-              <div id="sg-avatar-wrap" style="width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">U</div>
+            <div class="row" style="gap:10px;min-width:0;flex:1;flex-wrap:nowrap;">
+              <div id="sg-avatar-wrap" class="avatar-lg" style="width:32px;height:32px;font-size:var(--text-sm);">U</div>
               <div style="min-width:0;">
-                <div id="sg-name" style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Account</div>
-                <div id="sg-email" class="c-muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                <div id="sg-name" style="font-size:var(--text-sm);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Account</div>
+                <div id="sg-email" class="c-muted" style="font-size:var(--text-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
               </div>
             </div>
             <button id="btn-setup-signout" type="button" class="link-btn c-muted">Sign out</button>
           </div>
-          <button id="btn-setup-drive-restore" type="button" class="btn btn-primary" style="width:100%;padding:9px 12px;font-size:12px;">Sync / Restore Cloud Backup</button>
+          <button id="btn-setup-drive-restore" type="button" class="btn btn-primary" style="width:100%;">Sync &amp; restore cloud backup</button>
         </div>
       </div>
     </section>
@@ -325,96 +1007,106 @@
 
       <!-- TAB 1: HOME -->
       <div id="view-home" class="tab-view" style="display:flex;flex-direction:column;gap:14px;">
+        <!-- Unified Balance Overview Card -->
         <section class="card">
-          <div class="row-between">
-            <span id="bal-heading" class="label" style="text-transform:uppercase;letter-spacing:0.04em;">Live Balances</span>
-            <div class="row" style="gap:12px;">
-              <button id="btn-toggle-addcap" type="button" class="link-btn">+ Add Money</button>
-              <button id="btn-edit-start" type="button" class="link-btn c-muted">Edit</button>
+          <div class="bal-hero">
+            <div style="min-width:0;">
+              <div class="row" style="gap:6px;">
+                <span id="bal-heading" class="label">Live balances</span>
+                <span class="c-muted" style="font-size:var(--text-sm);" aria-hidden="true">·</span>
+                <span id="lbl-now-total" class="label">Total money</span>
+              </div>
+              <div id="val-now-total" class="display-val tabular" style="margin-top:4px;">৳0</div>
+              <div id="sub-now-total" class="bal-sub tabular" style="margin-top:3px;">0 total records</div>
+            </div>
+            <div class="bal-actions">
+              <button id="btn-toggle-addcap" type="button" class="btn btn-soft-primary" style="min-height:36px;padding:6px 11px;">+ Add</button>
+              <button id="btn-edit-start" type="button" class="btn btn-ghost">Edit</button>
             </div>
           </div>
 
-          <div class="grid-2-fixed">
-            <div class="box-bkash" style="min-width:0;">
-              <div class="row" style="gap:5px;flex-wrap:nowrap;">
-                <img data-logo="bkash" alt="bKash" style="width:17px;height:17px;border-radius:4px;object-fit:cover;flex-shrink:0;" />
-                <strong id="lbl-now-bkash" style="font-size:12px;">bKash</strong>
+          <div class="bal-split">
+            <div class="bal-col">
+              <div class="wallet-head">
+                <img data-logo="bkash" alt="bKash" />
+                <strong id="lbl-now-bkash" style="font-size:var(--text-sm);">bKash</strong>
+                <span class="brand-dot dot-bkash" aria-hidden="true"></span>
               </div>
-              <div id="val-now-bkash" class="stat-val tabular">৳0</div>
-              <div id="formula-bkash" class="stat-sub tabular"></div>
+              <div id="val-now-bkash" class="bal-val tabular">৳0</div>
+              <div id="formula-bkash" class="bal-sub tabular"></div>
             </div>
 
-            <div class="box-nagad" style="min-width:0;">
-              <div class="row" style="gap:5px;flex-wrap:nowrap;">
-                <img data-logo="nagad" alt="Nagad" style="width:17px;height:17px;border-radius:4px;object-fit:cover;background:#fff;flex-shrink:0;" />
-                <strong id="lbl-now-nagad" style="font-size:12px;">Nagad</strong>
+            <div class="bal-col">
+              <div class="wallet-head">
+                <img data-logo="nagad" alt="Nagad" style="background:#fff;" />
+                <strong id="lbl-now-nagad" style="font-size:var(--text-sm);">Nagad</strong>
+                <span class="brand-dot dot-nagad" aria-hidden="true"></span>
               </div>
-              <div id="val-now-nagad" class="stat-val tabular">৳0</div>
-              <div id="formula-nagad" class="stat-sub tabular"></div>
-            </div>
-
-            <div class="box-success" style="min-width:0;">
-              <div id="lbl-now-cash" class="label">Real Cash</div>
-              <div id="val-now-cash" class="stat-val tabular">৳0</div>
-              <div id="formula-cash" class="stat-sub tabular"></div>
-            </div>
-
-            <div class="box-subtle" style="min-width:0;">
-              <div id="lbl-now-total" class="label">Total Money</div>
-              <div id="val-now-total" class="stat-val tabular">৳0</div>
-              <div id="sub-now-total" class="stat-sub tabular"></div>
+              <div id="val-now-nagad" class="bal-val tabular">৳0</div>
+              <div id="formula-nagad" class="bal-sub tabular"></div>
             </div>
           </div>
 
-          <div id="addcap-box" class="box-subtle hidden" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="bal-cash-row">
+            <div class="bal-cash-left">
+              <span class="cash-mark" aria-hidden="true">৳</span>
+              <div style="min-width:0;">
+                <div id="lbl-now-cash" style="font-size:var(--text-body);font-weight:700;line-height:1.2;">Real cash</div>
+                <div id="formula-cash" class="bal-sub tabular" style="margin-top:2px;"></div>
+              </div>
+            </div>
+            <div id="val-now-cash" class="bal-val tabular" style="flex-shrink:0;">৳0</div>
+          </div>
+
+          <div id="addcap-box" class="addcap-drawer hidden">
             <div class="row-between">
-              <strong style="font-size:12px;">Add Extra Money Midday</strong>
-              <button id="btn-close-addcap" type="button" class="link-btn c-muted">✕</button>
+              <strong style="font-size:var(--text-sm);">Add extra money midday</strong>
+              <button id="btn-close-addcap" type="button" class="btn btn-ghost" aria-label="Close">×</button>
             </div>
             <div class="grid-3">
-              <select id="sel-addcap-pocket" class="select" style="background:var(--surface);font-size:12px;font-weight:700;">
-                <option value="cash">+ Real Cash</option>
+              <select id="sel-addcap-pocket" class="select" style="min-height:44px;font-size:var(--text-sm);">
+                <option value="cash">+ Real cash</option>
                 <option value="bkash">+ bKash</option>
                 <option value="nagad">+ Nagad</option>
               </select>
-              <input id="inp-addcap-amt" type="number" min="0" step="1" inputmode="decimal" placeholder="Amount (৳)" class="input tabular" style="background:var(--surface);font-weight:700;" />
-              <button id="btn-save-addcap" type="button" class="btn btn-primary" style="font-size:12px;padding:9px;">Add Money</button>
+              <input id="inp-addcap-amt" type="number" min="0" step="1" inputmode="decimal" placeholder="Amount (৳)" class="input tabular" style="min-height:44px;" />
+              <button id="btn-save-addcap" type="button" class="btn btn-primary" style="min-height:44px;">Add</button>
             </div>
           </div>
         </section>
 
         <!-- Fast Entry Card -->
         <section class="card">
-          <div class="grid-2-fixed">
+          <div class="seg-track" role="group" aria-label="Select wallet">
             <button type="button" data-wallet="bkash" class="wallet-btn active-bkash">
               <img data-logo="bkash" alt="bKash" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0;" />
               <div style="min-width:0;">
-                <div style="font-size:14px;font-weight:800;">bKash</div>
-                <div id="pill-bal-bkash" class="c-muted tabular" style="font-size:12px;">৳0</div>
+                <div style="font-size:var(--text-body);font-weight:800;line-height:1.2;">bKash</div>
+                <div id="pill-bal-bkash" class="bal-sub tabular">৳0</div>
               </div>
             </button>
             <button type="button" data-wallet="nagad" class="wallet-btn">
               <img data-logo="nagad" alt="Nagad" style="width:28px;height:28px;border-radius:7px;object-fit:cover;background:#fff;flex-shrink:0;" />
               <div style="min-width:0;">
-                <div style="font-size:14px;font-weight:800;">Nagad</div>
-                <div id="pill-bal-nagad" class="c-muted tabular" style="font-size:12px;">৳0</div>
+                <div style="font-size:var(--text-body);font-weight:800;line-height:1.2;">Nagad</div>
+                <div id="pill-bal-nagad" class="bal-sub tabular">৳0</div>
               </div>
             </button>
           </div>
 
-          <div class="grid-2-fixed">
+          <div class="seg-track" role="group" aria-label="Transaction type">
             <button type="button" data-mode="cash_out" class="mode-btn active-out-bkash">
-              <div id="btn-lbl-out" style="font-size:14px;font-weight:800;">CASH OUT</div>
-              <div id="btn-sub-out" style="font-size:12px;margin-top:2px;">bKash (+) · Cash (−)</div>
+              <div id="btn-lbl-out" style="font-size:var(--text-body);font-weight:800;line-height:1.2;">Cash out</div>
+              <div id="btn-sub-out" class="bal-sub" style="margin-top:2px;">bKash (+) · Cash (−)</div>
             </button>
             <button type="button" data-mode="cash_in" class="mode-btn">
-              <div id="btn-lbl-in" style="font-size:14px;font-weight:800;">CASH IN</div>
-              <div id="btn-sub-in" style="font-size:12px;margin-top:2px;">bKash (−) · Cash (+)</div>
+              <div id="btn-lbl-in" style="font-size:var(--text-body);font-weight:800;line-height:1.2;">Cash in</div>
+              <div id="btn-sub-in" class="bal-sub" style="margin-top:2px;">bKash (−) · Cash (+)</div>
             </button>
           </div>
 
-          <div class="amt-wrap">
-            <span class="amt-sym">৳</span>
+          <div id="amt-field-wrap" class="amt-wrap wallet-bkash">
+            <span class="amt-sym" aria-hidden="true">৳</span>
             <input id="inp-amount" type="number" min="0" step="1" inputmode="decimal" placeholder="Enter amount" class="input amt-inp tabular" />
             <button id="btn-clear-amt" type="button" class="amt-clr hidden">Clear</button>
           </div>
@@ -429,54 +1121,54 @@
             <button type="button" data-q="5000" class="chip tabular">5,000</button>
           </div>
 
-          <div class="box-subtle" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="cust-section">
             <div class="row-between">
-              <span id="lbl-digit-opt" class="label">Customer No. (Optional)</span>
-              <div class="row" style="gap:4px;">
-                <button type="button" data-dmode="0" class="btn dmode-btn" style="padding:4px 8px;">Off</button>
-                <button type="button" data-dmode="2" class="btn dmode-btn" style="padding:4px 8px;">Last 2</button>
-                <button type="button" data-dmode="3" class="btn dmode-btn" style="padding:4px 8px;">Last 3</button>
+              <span id="lbl-digit-opt" class="label">Customer no. (optional)</span>
+              <div class="seg-compact" role="group" aria-label="Customer digit length">
+                <button type="button" data-dmode="0" class="dmode-btn">Off</button>
+                <button type="button" data-dmode="2" class="dmode-btn">2</button>
+                <button type="button" data-dmode="3" class="dmode-btn active">3</button>
               </div>
             </div>
-            <div class="grid-2">
-              <div id="digit-input-wrap" class="amt-wrap">
-                <span class="amt-sym" style="font-size:13px;left:11px;font-family:monospace;">•••</span>
-                <input id="inp-digits" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="Last 3 digits (optional)" class="input tabular" style="background:var(--surface);padding:9px 10px 9px 36px;font-size:14px;font-weight:800;font-family:monospace;letter-spacing:0.12em;" />
+            <div class="cust-inputs">
+              <div id="digit-input-wrap" class="digit-wrap">
+                <span class="digit-prefix" aria-hidden="true">•••</span>
+                <input id="inp-digits" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="745" class="input digit-inp tabular" />
               </div>
-              <input id="inp-note" type="text" maxlength="40" placeholder="Optional name / note" class="input" style="background:var(--surface);font-size:13px;padding:9px 11px;" />
+              <input id="inp-note" type="text" maxlength="40" placeholder="Name or note (optional)" class="input note-inp" />
             </div>
           </div>
 
-          <div id="preview-box" class="box-subtle hidden" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
-            <div class="grid-2-fixed tabular">
-              <div class="preview-cell">
-                <div id="prev-lbl-wallet" class="c-muted">bKash</div>
-                <div id="prev-math-wallet" style="font-size:13px;font-weight:800;margin-top:2px;"></div>
+          <div id="preview-box" class="preview-strip hidden">
+            <div class="preview-cols tabular">
+              <div class="preview-col">
+                <div id="prev-lbl-wallet" class="label">bKash</div>
+                <div id="prev-math-wallet" class="preview-math"></div>
               </div>
-              <div class="preview-cell">
-                <div class="c-muted">Real Cash</div>
-                <div id="prev-math-cash" style="font-size:13px;font-weight:800;margin-top:2px;"></div>
+              <div class="preview-col">
+                <div class="label">Real cash</div>
+                <div id="prev-math-cash" class="preview-math"></div>
               </div>
             </div>
-            <div id="preview-warn" class="banner b-warning hidden" style="padding:6px 10px;"></div>
+            <div id="preview-warn" class="banner b-warning hidden" style="padding:8px 11px;"></div>
           </div>
 
-          <div class="row">
-            <button id="btn-add-tx" type="button" class="btn btn-bkash" style="flex:1;">Save bKash Cash Out</button>
-            <button id="btn-undo" type="button" class="btn hidden" style="padding:12px 14px;">Undo</button>
+          <div class="row" style="flex-wrap:nowrap;">
+            <button id="btn-add-tx" type="button" class="btn btn-cta btn-bkash" style="flex:1;">Save bKash Cash out</button>
+            <button id="btn-undo" type="button" class="btn btn-cta hidden" style="padding:12px 14px;flex-shrink:0;">Undo</button>
           </div>
         </section>
 
-        <!-- Home Today Quick Summary + Recent 3 -->
+        <!-- Home Today Summary + Recent 3 -->
         <section class="card">
           <div class="row-between">
             <div>
-              <div id="lbl-home-today" class="label">Today's Business</div>
-              <div id="val-home-today" class="tabular" style="font-size:18px;font-weight:800;">৳0</div>
+              <div id="lbl-home-today" class="label">Today's business</div>
+              <div id="val-home-today" class="heading-val tabular" style="margin-top:2px;">৳0</div>
             </div>
-            <button id="btn-go-reports" type="button" class="btn btn-soft-primary">All Reports →</button>
+            <button id="btn-go-reports" type="button" class="link-btn">All reports →</button>
           </div>
-          <div id="home-recent" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="home-recent" class="tx-list"></div>
         </section>
       </div>
 
@@ -484,8 +1176,8 @@
       <div id="view-reports" class="tab-view hidden" style="display:flex;flex-direction:column;gap:14px;">
         <section class="card">
           <div class="row-between">
-            <h2 id="rep-heading" style="margin:0;font-size:15px;">Business Reports &amp; History</h2>
-            <button id="btn-copy" type="button" class="btn" style="padding:6px 10px;">Copy</button>
+            <h2 id="rep-heading" class="card-title">Business reports</h2>
+            <button id="btn-copy" type="button" class="btn" style="min-height:36px;padding:6px 12px;">Copy</button>
           </div>
 
           <!-- 11 Time Range Pills -->
@@ -504,171 +1196,187 @@
           </div>
 
           <div id="custom-range-box" class="grid-2-fixed hidden">
-            <label style="display:flex;flex-direction:column;gap:4px;">
-              <span id="lbl-from-date" class="label">From Date</span>
-              <input id="inp-date-from" type="date" class="input tabular" style="font-size:12px;font-weight:700;padding:8px 10px;" />
+            <label style="display:flex;flex-direction:column;gap:5px;">
+              <span id="lbl-from-date" class="label">From date</span>
+              <input id="inp-date-from" type="date" class="input tabular" style="min-height:44px;font-size:var(--text-sm);" />
             </label>
-            <label style="display:flex;flex-direction:column;gap:4px;">
-              <span id="lbl-to-date" class="label">To Date</span>
-              <input id="inp-date-to" type="date" class="input tabular" style="font-size:12px;font-weight:700;padding:8px 10px;" />
+            <label style="display:flex;flex-direction:column;gap:5px;">
+              <span id="lbl-to-date" class="label">To date</span>
+              <input id="inp-date-to" type="date" class="input tabular" style="min-height:44px;font-size:var(--text-sm);" />
             </label>
           </div>
 
-          <div id="range-date-caption" class="c-muted tabular" style="font-size:12px;font-weight:600;"></div>
+          <div id="range-date-caption" class="label tabular"></div>
 
-          <div class="grid-2-fixed">
-            <div class="box-bkash">
-              <div class="row-between">
-                <span class="row" style="gap:5px;"><img data-logo="bkash" alt="bKash" style="width:16px;height:16px;border-radius:4px;object-fit:cover;" /><strong style="font-size:12px;">bKash</strong></span>
-                <strong id="rep-bkash-biz" class="tabular" style="font-size:14px;">৳0</strong>
-              </div>
-              <div id="rep-bkash-sub" class="c-muted tabular" style="font-size:12px;margin-top:4px;">Out ৳0 · In ৳0</div>
-            </div>
-
-            <div class="box-nagad">
-              <div class="row-between">
-                <span class="row" style="gap:5px;"><img data-logo="nagad" alt="Nagad" style="width:16px;height:16px;border-radius:4px;object-fit:cover;background:#fff;" /><strong style="font-size:12px;">Nagad</strong></span>
-                <strong id="rep-nagad-biz" class="tabular" style="font-size:14px;">৳0</strong>
-              </div>
-              <div id="rep-nagad-sub" class="c-muted tabular" style="font-size:12px;margin-top:4px;">Out ৳0 · In ৳0</div>
-            </div>
-          </div>
-
-          <div class="box-primary row-between">
+          <!-- Unified Period Summary Surface -->
+          <div class="rep-summary">
             <div>
-              <div id="rep-total-label" class="label">Total Business (Selected Period)</div>
-              <div id="rep-total-sub" class="c-muted tabular" style="font-size:12px;margin-top:2px;">Out: ৳0 · In: ৳0 · 0 txns</div>
+              <div id="rep-total-label" class="label">Total business</div>
+              <div id="rep-total-biz" class="display-val c-primary tabular" style="margin-top:3px;">৳0</div>
+              <div id="rep-total-sub" class="bal-sub tabular" style="margin-top:3px;">Out: ৳0 · In: ৳0 · 0 txns</div>
             </div>
-            <div id="rep-total-biz" class="c-primary tabular" style="font-size:21px;font-weight:800;">৳0</div>
+
+            <div class="rep-split">
+              <div class="rep-col">
+                <div class="wallet-head">
+                  <img data-logo="bkash" alt="bKash" />
+                  <strong style="font-size:var(--text-sm);">bKash</strong>
+                  <span class="brand-dot dot-bkash" aria-hidden="true"></span>
+                </div>
+                <strong id="rep-bkash-biz" class="heading-val tabular">৳0</strong>
+                <div id="rep-bkash-sub" class="bal-sub tabular">Out ৳0 · In ৳0</div>
+              </div>
+
+              <div class="rep-col">
+                <div class="wallet-head">
+                  <img data-logo="nagad" alt="Nagad" style="background:#fff;" />
+                  <strong style="font-size:var(--text-sm);">Nagad</strong>
+                  <span class="brand-dot dot-nagad" aria-hidden="true"></span>
+                </div>
+                <strong id="rep-nagad-biz" class="heading-val tabular">৳0</strong>
+                <div id="rep-nagad-sub" class="bal-sub tabular">Out ৳0 · In ৳0</div>
+              </div>
+            </div>
           </div>
 
           <div id="copy-box" class="hidden">
-            <textarea id="copy-text" rows="7" readonly class="textarea" style="font-family:monospace;font-size:12px;"></textarea>
+            <textarea id="copy-text" rows="7" readonly class="textarea tabular"></textarea>
           </div>
         </section>
 
         <!-- Search + Filters + Date-Grouped List -->
         <section class="card">
-          <div class="scroll-strip no-scroll">
-            <button data-f="all" class="btn f-btn" style="padding:5px 10px;flex-shrink:0;">All</button>
-            <button data-f="bkash" class="btn f-btn" style="padding:5px 10px;flex-shrink:0;">bKash</button>
-            <button data-f="nagad" class="btn f-btn" style="padding:5px 10px;flex-shrink:0;">Nagad</button>
-            <button data-f="cash_out" class="btn f-btn" style="padding:5px 10px;flex-shrink:0;">Cash Out</button>
-            <button data-f="cash_in" class="btn f-btn" style="padding:5px 10px;flex-shrink:0;">Cash In</button>
-          </div>
-
-          <div class="amt-wrap">
-            <input id="inp-search" type="text" placeholder="Search last 2/3 digits (45, 745), date, or name..." class="input" style="font-size:13px;padding:9px 58px 9px 12px;" />
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="inp-search" type="text" placeholder="Search digits (45, 745), date, or name..." class="input search-inp" />
             <button id="btn-clear-search" type="button" class="amt-clr hidden">Clear</button>
           </div>
 
+          <div class="scroll-strip no-scroll">
+            <button type="button" data-f="all" class="f-btn active">All</button>
+            <button type="button" data-f="bkash" class="f-btn">bKash</button>
+            <button type="button" data-f="nagad" class="f-btn">Nagad</button>
+            <button type="button" data-f="cash_out" class="f-btn">Cash out</button>
+            <button type="button" data-f="cash_in" class="f-btn">Cash in</button>
+          </div>
+
           <div id="search-summary" class="banner b-primary hidden tabular"></div>
-          <div id="tx-log" style="display:flex;flex-direction:column;gap:12px;"></div>
+          <div id="tx-log" class="tx-list"></div>
         </section>
       </div>
 
       <!-- TAB 3: ACCOUNT, CLOUD SYNC & SETTINGS -->
       <div id="view-account" class="tab-view hidden" style="display:flex;flex-direction:column;gap:14px;">
-        <button id="btn-back-setup" type="button" class="btn btn-soft-primary hidden" style="align-self:flex-start;">← Back to Balance Setup</button>
+        <button id="btn-back-setup" type="button" class="link-btn hidden" style="align-self:flex-start;">← Back to balance setup</button>
 
         <section class="card">
           <div class="row-between" style="align-items:flex-start;">
             <div style="min-width:0;flex:1;">
-              <h2 id="acc-google-heading" style="margin:0;font-size:15px;">Cloud Account &amp; Sync</h2>
-              <p id="acc-google-sub" style="margin:3px 0 0;font-size:12px;" class="c-muted">Sign in to securely back up &amp; sync your balances and lifetime history across all devices.</p>
+              <h2 id="acc-google-heading" class="card-title">Cloud account &amp; sync</h2>
+              <p id="acc-google-sub" class="card-sub">Sign in to back up and sync your balances and history across devices.</p>
             </div>
-            <span id="sync-status-pill" class="badge" style="background:var(--subtle);color:var(--muted);">Local Only</span>
+            <span id="sync-status-pill" class="status-indicator"><span class="status-dot" aria-hidden="true"></span><span>Local only</span></span>
           </div>
 
           <div id="google-diag" class="banner b-warning hidden"></div>
 
-          <!-- Signed Out: Optional Google One Tap (auto-shown when enabled on server) + Real Email/Password Auth -->
-          <div id="google-signed-out" style="display:flex;flex-direction:column;gap:10px;">
+          <!-- Signed Out -->
+          <div id="google-signed-out" style="display:flex;flex-direction:column;gap:12px;">
             <div id="acc-google-btn-slot" class="hidden" style="display:flex;justify-content:center;align-items:center;min-height:44px;"></div>
-            <div id="google-or-divider" class="hidden c-muted" style="text-align:center;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">or continue with email</div>
+            <div id="google-or-divider" class="hidden c-muted" style="text-align:center;font-size:var(--text-sm);font-weight:600;">Or continue with email</div>
 
-            <div class="grid-2-fixed">
-              <button id="tab-auth-login" type="button" class="btn btn-soft-primary" style="padding:8px 10px;">Sign In</button>
-              <button id="tab-auth-register" type="button" class="btn" style="padding:8px 10px;">Create Account</button>
+            <div class="seg-track" role="tablist" aria-label="Account mode">
+              <button id="tab-auth-login" type="button" class="auth-seg-btn active">Sign in</button>
+              <button id="tab-auth-register" type="button" class="auth-seg-btn">Create account</button>
             </div>
 
-            <form id="cloud-auth-form" style="display:flex;flex-direction:column;gap:9px;" novalidate>
-              <div id="auth-name-wrap" class="hidden" style="display:flex;flex-direction:column;gap:4px;">
-                <label id="lbl-auth-name" for="inp-auth-name" class="label">Shop / Your Name (Optional)</label>
+            <form id="cloud-auth-form" style="display:flex;flex-direction:column;gap:11px;" novalidate>
+              <div id="auth-name-wrap" class="hidden" style="display:flex;flex-direction:column;gap:5px;">
+                <label id="lbl-auth-name" for="inp-auth-name" class="label">Shop or your name (optional)</label>
                 <input id="inp-auth-name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Rahim Telecom" class="input" />
               </div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <label id="lbl-auth-email" for="inp-auth-email" class="label">Email Address</label>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <label id="lbl-auth-email" for="inp-auth-email" class="label">Email address</label>
                 <input id="inp-auth-email" type="email" autocomplete="email" placeholder="you@gmail.com" class="input" required />
               </div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;flex-direction:column;gap:5px;">
                 <label id="lbl-auth-password" for="inp-auth-password" class="label">Password (min 6 characters)</label>
                 <input id="inp-auth-password" type="password" minlength="6" autocomplete="current-password" placeholder="••••••" class="input" required />
               </div>
-              <button id="btn-auth-submit" type="submit" class="btn btn-primary" style="width:100%;padding:11px 14px;font-size:14px;">Sign In</button>
+              <button id="btn-auth-submit" type="submit" class="btn btn-md btn-primary" style="width:100%;">Sign in</button>
             </form>
           </div>
 
-          <!-- Signed In (Cloud Account Profile + Auto Multi-Device Sync) -->
-          <div id="google-signed-in" class="box-success hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <!-- Signed In -->
+          <div id="google-signed-in" class="profile-box hidden">
             <div class="row-between">
               <div class="row" style="gap:10px;min-width:0;flex:1;flex-wrap:nowrap;">
-                <div id="g-avatar-wrap" style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">U</div>
+                <div id="g-avatar-wrap" class="avatar-lg">U</div>
                 <div style="min-width:0;">
-                  <div id="g-name" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Account</div>
-                  <div id="g-email" class="c-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                  <div id="g-name" style="font-size:var(--text-body);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Account</div>
+                  <div id="g-email" class="c-muted" style="font-size:var(--text-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
                 </div>
               </div>
-              <button id="btn-google-signout" type="button" class="btn" style="padding:6px 10px;">Sign out</button>
+              <button id="btn-google-signout" type="button" class="btn btn-ghost">Sign out</button>
             </div>
-            <div class="row-between" style="padding-top:8px;border-top:1px solid var(--success-border);font-size:12px;">
-              <span id="g-last-sync" class="c-muted tabular">Synced</span>
-              <button id="btn-sync-now" type="button" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">Sync Now</button>
+            <hr class="hairline" />
+            <div class="row-between">
+              <span id="g-last-sync" class="label tabular">Synced</span>
+              <button id="btn-sync-now" type="button" class="btn btn-primary" style="min-height:38px;padding:7px 14px;">Sync now</button>
             </div>
-            <div class="row-between" style="padding-top:6px;border-top:1px solid var(--success-border);font-size:11px;">
-              <span id="g-provider-note" class="c-muted">Auto-syncs every change securely to Cloud</span>
-              <button id="btn-del-account" type="button" class="link-btn c-danger">Delete Account</button>
+            <hr class="hairline" />
+            <div class="row-between">
+              <span id="g-provider-note" class="label">Changes sync automatically to cloud</span>
+              <button id="btn-del-account" type="button" class="link-btn c-danger">Delete account</button>
             </div>
             <div id="del-acc-confirm" class="banner b-danger hidden">
-              <span>Permanently delete your cloud account &amp; cloud backup?</span>
+              <span>Permanently delete your cloud account and backup?</span>
               <div class="row" style="gap:6px;">
-                <button id="btn-del-acc-yes" type="button" class="btn btn-primary" style="background:var(--danger);border-color:var(--danger);padding:5px 10px;font-size:12px;">Yes, Delete</button>
-                <button id="btn-del-acc-no" type="button" class="btn" style="padding:5px 10px;">Cancel</button>
+                <button id="btn-del-acc-yes" type="button" class="btn btn-primary" style="background:var(--danger);border-color:var(--danger);min-height:36px;padding:6px 12px;">Yes, delete</button>
+                <button id="btn-del-acc-no" type="button" class="btn" style="min-height:36px;padding:6px 12px;">Cancel</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Preferences & Backup -->
+        <!-- Clean Divided Settings & Backup Card -->
         <section class="card">
-          <h3 style="margin:0;font-size:14px;">Settings &amp; Backup</h3>
-          <div class="row-between">
-            <span style="font-size:12px;font-weight:700;">Language (ভাষা)</span>
-            <button id="btn-lang" type="button" class="btn">বাংলা</button>
-          </div>
-          <div class="row-between">
-            <span style="font-size:12px;font-weight:700;">Appearance</span>
-            <button id="btn-theme" type="button" class="btn">Dark Mode</button>
-          </div>
-
-          <div class="grid-2-fixed" style="padding-top:6px;border-top:1px solid var(--border);">
-            <button id="btn-export-json" type="button" class="btn">Download Backup</button>
-            <label class="btn" style="text-align:center;">
-              Restore Backup
-              <input id="inp-import-json" type="file" accept="application/json,.json" class="hidden" />
-            </label>
-          </div>
-
-          <div class="grid-2-fixed">
-            <button id="btn-acc-sample" type="button" class="btn btn-soft-primary">Load Multi-Day Sample</button>
-            <button id="btn-acc-wipe" type="button" class="btn btn-soft-danger">Clear All Data</button>
+          <h3 class="card-title">Settings &amp; backup</h3>
+          <div class="settings-list">
+            <div class="settings-row">
+              <span class="settings-label">Language (ভাষা)</span>
+              <button id="btn-lang" type="button" class="btn" style="min-height:36px;padding:6px 14px;">বাংলা</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Appearance</span>
+              <button id="btn-theme" type="button" class="btn" style="min-height:36px;padding:6px 14px;">Light mode</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Local backup</span>
+              <button id="btn-export-json" type="button" class="link-btn">Download JSON</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Restore from file</span>
+              <label class="link-btn" style="cursor:pointer;">
+                Choose file
+                <input id="inp-import-json" type="file" accept="application/json,.json" class="hidden" />
+              </label>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Sample data</span>
+              <button id="btn-acc-sample" type="button" class="link-btn">Load multi-day sample</button>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Clear all data</span>
+              <button id="btn-acc-wipe" type="button" class="link-btn c-danger">Clear data</button>
+            </div>
           </div>
 
           <div id="wipe-confirm" class="banner b-danger hidden">
-            <span>Erase all saved history &amp; balances?</span>
+            <span>Erase all saved history and balances?</span>
             <div class="row" style="gap:6px;">
-              <button id="btn-wipe-yes" type="button" class="btn btn-primary" style="background:var(--danger);border-color:var(--danger);padding:5px 10px;font-size:12px;">Yes, Erase</button>
-              <button id="btn-wipe-no" type="button" class="btn" style="padding:5px 10px;">Cancel</button>
+              <button id="btn-wipe-yes" type="button" class="btn btn-primary" style="background:var(--danger);border-color:var(--danger);min-height:36px;padding:6px 12px;">Yes, erase</button>
+              <button id="btn-wipe-no" type="button" class="btn" style="min-height:36px;padding:6px 12px;">Cancel</button>
             </div>
           </div>
         </section>
@@ -676,19 +1384,19 @@
     </main>
   </div>
 
-  <!-- Fixed Mobile Bottom Navigation -->
-  <nav id="bottom-nav" class="bottom-nav hidden">
+  <!-- Fixed Frosted Mobile Bottom Navigation -->
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Primary navigation">
     <div class="bottom-nav-inner">
       <button type="button" data-nav="home" class="nav-btn active">
-        <span class="nav-ico">৳</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
         <span id="nav-lbl-home">Home</span>
       </button>
       <button type="button" data-nav="reports" class="nav-btn">
-        <span class="nav-ico">▤</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
         <span id="nav-lbl-reports">Reports</span>
       </button>
       <button type="button" data-nav="account" class="nav-btn">
-        <span class="nav-ico">☁</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
         <span id="nav-lbl-account">Account</span>
       </button>
     </div>
@@ -706,58 +1414,59 @@
 
       document.querySelectorAll('img[data-logo="bkash"]').forEach(img => { img.src = LOGO_BKASH; });
       document.querySelectorAll('img[data-logo="nagad"]').forEach(img => { img.src = LOGO_NAGAD; });
-      const IMG_BKASH_SM = `<img src="${LOGO_BKASH}" alt="bKash" style="width:15px;height:15px;border-radius:4px;object-fit:cover;flex-shrink:0;" />`;
-      const IMG_NAGAD_SM = `<img src="${LOGO_NAGAD}" alt="Nagad" style="width:15px;height:15px;border-radius:4px;object-fit:cover;background:#fff;flex-shrink:0;" />`;
+      const IMG_BKASH_TX = `<img src="${LOGO_BKASH}" alt="bKash" class="tx-ico" />`;
+      const IMG_NAGAD_TX = `<img src="${LOGO_NAGAD}" alt="Nagad" class="tx-ico" style="background:#fff;" />`;
+      const CLOUD_ICON_SM = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`;
 
       const T = {
         en: {
           title: 'bKash & Nagad', langBtn: 'বাংলা',
-          setupHeading: 'Start Your Business', setupEditHeading: 'Update Live Balances',
-          setupSub: 'Enter your bKash, Nagad, and Real Hand Cash. Leave Nagad as 0 if not used.',
-          startBkash: 'bKash Balance (৳)', startNagad: 'Nagad Balance (৳)', startCash: 'Real Hand Cash from Home (৳)',
-          startTotal: 'Total Money (bKash + Nagad + Cash)', startBtn: 'Start Calculating', updateBtn: 'Update Balances', cancel: 'Cancel',
-          setupCloudHint: 'Already have a Cloud Account?', setupCloudBtn: 'Sign in / Create Cloud Account', backToSetup: '← Back to Balance Setup',
-          balHeading: 'Live Balances', addExtra: '+ Add Money', editStart: 'Edit',
-          nowBkash: 'bKash', nowNagad: 'Nagad', nowCash: 'Real Cash', nowTotal: 'Total Money',
-          cashOut: 'CASH OUT', cashIn: 'CASH IN',
-          saveBtn: (w, isOut) => `Save ${w} ${isOut ? 'Cash Out' : 'Cash In'}`,
-          undo: 'Undo', homeToday: "Today's Business", allReports: 'All Reports →',
-          repHeading: 'Business Reports & History', copy: 'Copy',
-          all: 'All', digitOpt: 'Customer No. (Optional)', dMode0: 'Off', dMode2: 'Last 2', dMode3: 'Last 3',
-          phDigits2: 'Last 2 digits (e.g. 45)', phDigits3: 'Last 3 digits (e.g. 745)',
-          phSearch: 'Search last 2/3 digits (45, 745), date, or name...',
+          setupHeading: 'Start your business', setupEditHeading: 'Update live balances',
+          setupSub: 'Enter your bKash, Nagad, and real hand cash. Leave Nagad at 0 if unused.',
+          startBkash: 'bKash balance (৳)', startNagad: 'Nagad balance (৳)', startCash: 'Real hand cash (৳)',
+          startTotal: 'Total money', startBtn: 'Start calculating', updateBtn: 'Update balances', cancel: 'Cancel',
+          setupCloudHint: 'Already have a cloud account?', setupCloudBtn: 'Sign in or create cloud account', backToSetup: '← Back to balance setup',
+          balHeading: 'Live balances', addExtra: '+ Add', editStart: 'Edit',
+          nowBkash: 'bKash', nowNagad: 'Nagad', nowCash: 'Real cash', nowTotal: 'Total money',
+          cashOut: 'Cash out', cashIn: 'Cash in',
+          saveBtn: (w, isOut) => `Save ${w} ${isOut ? 'Cash out' : 'Cash in'}`,
+          undo: 'Undo', homeToday: "Today's business", allReports: 'All reports →',
+          repHeading: 'Business reports', copy: 'Copy',
+          all: 'All', digitOpt: 'Customer no. (optional)', dMode0: 'Off', dMode2: '2', dMode3: '3',
+          phDigits2: '45', phDigits3: '745',
+          phSearch: 'Search digits (45, 745), date, or name...',
           noLog: 'No transactions in this period.', noSearch: 'No matching entries for',
           navHome: 'Home', navReports: 'Reports', navAccount: 'Account',
-          accCloudHeading: 'Cloud Account & Sync',
-          accCloudSub: 'Sign in to securely back up & sync your balances and lifetime history across all devices.',
-          tabLogin: 'Sign In', tabRegister: 'Create Account',
-          lblAuthName: 'Shop / Your Name (Optional)', lblAuthEmail: 'Email Address', lblAuthPass: 'Password (min 6 characters)',
-          btnLogin: 'Sign In', btnRegister: 'Create Free Cloud Account',
-          signingIn: 'Signing in…', creatingAccount: 'Creating account…', syncNow: 'Sync Now',
-          fromDate: 'From Date', toDate: 'To Date'
+          accCloudHeading: 'Cloud account & sync',
+          accCloudSub: 'Sign in to back up and sync your balances and history across devices.',
+          tabLogin: 'Sign in', tabRegister: 'Create account',
+          lblAuthName: 'Shop or your name (optional)', lblAuthEmail: 'Email address', lblAuthPass: 'Password (min 6 characters)',
+          btnLogin: 'Sign in', btnRegister: 'Create free cloud account',
+          signingIn: 'Signing in…', creatingAccount: 'Creating account…', syncNow: 'Sync now',
+          fromDate: 'From date', toDate: 'To date'
         },
         bn: {
           title: 'বিকাশ ও নগদ', langBtn: 'EN',
           setupHeading: 'ব্যবসা শুরু করুন', setupEditHeading: 'বর্তমান ব্যালেন্স আপডেট',
           setupSub: 'বিকাশ, নগদ ও বাড়ি থেকে আনা হাতে নগদ লিখুন। নগদ না থাকলে ০ রাখুন।',
           startBkash: 'বিকাশ ব্যালেন্স (৳)', startNagad: 'নগদ ব্যালেন্স (৳)', startCash: 'হাতে নগদ ক্যাশ (৳)',
-          startTotal: 'মোট টাকা (বিকাশ + নগদ + ক্যাশ)', startBtn: 'হিসাব শুরু করুন', updateBtn: 'ব্যালেন্স সেভ করুন', cancel: 'বাতিল',
-          setupCloudHint: 'আগে থেকে ক্লাউড একাউন্ট আছে?', setupCloudBtn: 'সাইন ইন / নতুন একাউন্ট খুলুন', backToSetup: '← ব্যালেন্স সেটআপে ফিরুন',
-          balHeading: 'বর্তমান ব্যালেন্স', addExtra: '+ টাকা যোগ', editStart: 'এডিট',
+          startTotal: 'মোট টাকা', startBtn: 'হিসাব শুরু করুন', updateBtn: 'ব্যালেন্স সেভ করুন', cancel: 'বাতিল',
+          setupCloudHint: 'আগে থেকে ক্লাউড একাউন্ট আছে?', setupCloudBtn: 'সাইন ইন বা নতুন একাউন্ট খুলুন', backToSetup: '← ব্যালেন্স সেটআপে ফিরুন',
+          balHeading: 'বর্তমান ব্যালেন্স', addExtra: '+ যোগ', editStart: 'এডিট',
           nowBkash: 'বিকাশ', nowNagad: 'নগদ', nowCash: 'হাতে নগদ', nowTotal: 'মোট টাকা',
           cashOut: 'ক্যাশ আউট', cashIn: 'ক্যাশ ইন',
           saveBtn: (w, isOut) => `${w} ${isOut ? 'ক্যাশ আউট' : 'ক্যাশ ইন'} সেভ করুন`,
           undo: 'আনডু', homeToday: 'আজকের মোট ব্যবসা', allReports: 'সব রিপোর্ট →',
-          repHeading: 'ব্যবসার রিপোর্ট ও হিসাব খাতা', copy: 'কপি',
-          all: 'সব', digitOpt: 'গ্রাহকের নম্বর (ঐচ্ছিক)', dMode0: 'বন্ধ', dMode2: 'শেষ ২', dMode3: 'শেষ ৩',
-          phDigits2: 'শেষ ২ সংখ্যা (যেমন ৪৫)', phDigits3: 'শেষ ৩ সংখ্যা (যেমন ৭৪৫)',
+          repHeading: 'ব্যবসার রিপোর্ট ও হিসাব', copy: 'কপি',
+          all: 'সব', digitOpt: 'গ্রাহকের নম্বর (ঐচ্ছিক)', dMode0: 'বন্ধ', dMode2: '২', dMode3: '৩',
+          phDigits2: '৪৫', phDigits3: '৭৪৫',
           phSearch: 'শেষ ২/৩ সংখ্যা (45, 745), তারিখ বা নাম খুঁজুন...',
           noLog: 'এই সময়ের মধ্যে কোনো লেনদেন নেই।', noSearch: 'খুঁজে পাওয়া যায়নি:',
           navHome: 'হোম', navReports: 'রিপোর্ট', navAccount: 'একাউন্ট',
           accCloudHeading: 'ক্লাউড একাউন্ট ও ব্যাকআপ',
-          accCloudSub: 'সাইন ইন করলে আপনার সব ব্যালেন্স ও হিসাব নিরাপদে ক্লাউডে সেভ ও যেকোনো ডিভাইসে সিঙ্ক হবে।',
+          accCloudSub: 'সাইন ইন করলে আপনার সব ব্যালেন্স ও হিসাব ক্লাউডে সেভ ও যেকোনো ডিভাইসে সিঙ্ক হবে।',
           tabLogin: 'সাইন ইন', tabRegister: 'নতুন একাউন্ট',
-          lblAuthName: 'দোকান / আপনার নাম (ঐচ্ছিক)', lblAuthEmail: 'ইমেইল এড্রেস', lblAuthPass: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',
+          lblAuthName: 'দোকান বা আপনার নাম (ঐচ্ছিক)', lblAuthEmail: 'ইমেইল এড্রেস', lblAuthPass: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',
           btnLogin: 'সাইন ইন করুন', btnRegister: 'ফ্রি ক্লাউড একাউন্ট খুলুন',
           signingIn: 'সাইন ইন হচ্ছে…', creatingAccount: 'একাউন্ট তৈরি হচ্ছে…', syncNow: 'এখনই সিঙ্ক করুন',
           fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ'
@@ -822,13 +1531,16 @@
       }
 
       function applyTheme() {
-        document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-        document.getElementById('btn-theme').textContent = state.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        const isDark = state.theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        document.getElementById('btn-theme').textContent = isDark ? 'Light mode' : 'Dark mode';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B0F17' : '#F4F6FA');
       }
 
       function toast(msg, kind, actLabel, actFn) {
         const box = document.getElementById('toast-box'), act = document.getElementById('toast-action');
-        box.className = 'banner ' + (kind === 'warning' ? 'b-warning' : kind === 'error' ? 'b-danger' : 'b-success');
+        box.className = 'banner toast-float ' + (kind === 'warning' ? 'b-warning' : kind === 'error' ? 'b-danger' : 'b-success');
         document.getElementById('toast-msg').textContent = msg;
         if (actLabel && actFn) { act.textContent = actLabel; act.classList.remove('hidden'); act.onclick = () => { actFn(); box.classList.add('hidden'); }; }
         else { act.classList.add('hidden'); act.onclick = null; }
@@ -1066,7 +1778,7 @@
             render();
             const who = (state.cloudUser && (state.cloudUser.name || state.cloudUser.email)) || 'Cloud';
             toast(state.started
-              ? `Signed in as ${who} — Cloud synced!`
+              ? `Signed in as ${who}, cloud synced!`
               : `Signed in as ${who}! Set your starting balances to start syncing.`, 'success');
           } else if (opts.manual) {
             render();
@@ -1286,19 +1998,19 @@
       function getRangeBounds() {
         const tk = todayStr();
         if (activeRange === 'today') return { from: tk, to: tk, label: `Today (${fmtDayKey(tk)})` };
-        if (activeRange === '3d') { const f = subDaysKey(tk, 2); return { from: f, to: tk, label: `Last 3 Days (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '7d') { const f = subDaysKey(tk, 6); return { from: f, to: tk, label: `Last 7 Days (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '15d') { const f = subDaysKey(tk, 14); return { from: f, to: tk, label: `Last 15 Days (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '30d') { const f = subDaysKey(tk, 29); return { from: f, to: tk, label: `Last 30 Days (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '60d') { const f = subDaysKey(tk, 59); return { from: f, to: tk, label: `Last 60 Days (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '3m') { const f = subMonthsKey(tk, 3); return { from: f, to: tk, label: `Last 3 Months (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '6m') { const f = subMonthsKey(tk, 6); return { from: f, to: tk, label: `Last 6 Months (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
-        if (activeRange === '1y') { const f = subMonthsKey(tk, 12); return { from: f, to: tk, label: `Last 1 Year (${fmtDayKey(f)} – ${fmtDayKey(tk)})` }; }
+        if (activeRange === '3d') { const f = subDaysKey(tk, 2); return { from: f, to: tk, label: `Last 3 days (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '7d') { const f = subDaysKey(tk, 6); return { from: f, to: tk, label: `Last 7 days (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '15d') { const f = subDaysKey(tk, 14); return { from: f, to: tk, label: `Last 15 days (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '30d') { const f = subDaysKey(tk, 29); return { from: f, to: tk, label: `Last 30 days (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '60d') { const f = subDaysKey(tk, 59); return { from: f, to: tk, label: `Last 60 days (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '3m') { const f = subMonthsKey(tk, 3); return { from: f, to: tk, label: `Last 3 months (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '6m') { const f = subMonthsKey(tk, 6); return { from: f, to: tk, label: `Last 6 months (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
+        if (activeRange === '1y') { const f = subMonthsKey(tk, 12); return { from: f, to: tk, label: `Last 1 year (${fmtDayKey(f)} to ${fmtDayKey(tk)})` }; }
         if (activeRange === 'custom') {
           const f = customFrom || tk, to = customTo || tk, lo = f <= to ? f : to, hi = f <= to ? to : f;
-          return { from: lo, to: hi, label: `Custom (${fmtDayKey(lo)} – ${fmtDayKey(hi)})` };
+          return { from: lo, to: hi, label: `Custom (${fmtDayKey(lo)} to ${fmtDayKey(hi)})` };
         }
-        return { from: null, to: null, label: 'Lifetime (All Saved History)' };
+        return { from: null, to: null, label: 'Lifetime (all saved history)' };
       }
 
       function computePeriodStats(steps) {
@@ -1395,10 +2107,10 @@
           diagBox.classList.add('hidden');
         }
 
-        // Auth form mode UI (Sign In vs Create Account)
+        // Auth form mode UI (Sign in vs Create account)
         const isReg = authFormMode === 'register';
-        tabLogin.className = 'btn' + (!isReg ? ' btn-soft-primary' : '');
-        tabReg.className = 'btn' + (isReg ? ' btn-soft-primary' : '');
+        tabLogin.className = 'auth-seg-btn' + (!isReg ? ' active' : '');
+        tabReg.className = 'auth-seg-btn' + (isReg ? ' active' : '');
         nameWrap.classList.toggle('hidden', !isReg);
         passInp.autocomplete = isReg ? 'new-password' : 'current-password';
         submitBtn.disabled = isBusy;
@@ -1409,9 +2121,6 @@
         if (syncNowBtn) syncNowBtn.disabled = isBusy || isSyncing;
         if (setupSyncBtn) setupSyncBtn.disabled = isBusy || isSyncing;
 
-        pill.style.background = '';
-        pill.style.color = '';
-
         if (signedIn) {
           const initial = esc((u.name || u.email || 'U').slice(0, 1).toUpperCase());
           const avatarLg = u.picture
@@ -1420,10 +2129,12 @@
           hdrAvatar.innerHTML = u.picture
             ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
             : initial;
-          hdrLbl.textContent = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync Err' : 'Synced ✓');
+          hdrLbl.textContent = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync err' : 'Synced ✓');
           hdrLbl.className = isSyncing ? 'c-primary' : (syncState === 'error' ? 'c-danger' : 'c-success');
-          pill.textContent = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync Error' : 'Synced ✓');
-          pill.className = 'badge ' + (isSyncing ? 'b-primary' : (syncState === 'error' ? 'b-danger' : 'b-success'));
+          const statusTxt = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync error' : 'Synced');
+          const statusCls = isSyncing ? 'is-syncing' : (syncState === 'error' ? 'is-error' : 'is-synced');
+          pill.className = 'status-indicator ' + statusCls;
+          pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${statusTxt}</span>`;
 
           outBox.classList.add('hidden');
           inBox.classList.remove('hidden');
@@ -1432,26 +2143,22 @@
           setupSignedBox.classList.remove('hidden');
 
           document.getElementById('g-avatar-wrap').innerHTML = avatarLg;
-          document.getElementById('g-name').textContent = u.name || u.email || 'Cloud Account';
+          document.getElementById('g-name').textContent = u.name || u.email || 'Cloud account';
           document.getElementById('g-email').textContent = u.email || '';
           document.getElementById('sg-avatar-wrap').innerHTML = avatarLg;
-          document.getElementById('sg-name').textContent = u.name || u.email || 'Cloud Account';
+          document.getElementById('sg-name').textContent = u.name || u.email || 'Cloud account';
           document.getElementById('sg-email').textContent = u.email || '';
           document.getElementById('g-last-sync').textContent = state.lastSyncAt
-            ? `Last synced: ${fmtBdtTime(new Date(state.lastSyncAt))}`
-            : 'Connected to Cloud';
+            ? `Last synced · ${fmtBdtTime(new Date(state.lastSyncAt))}`
+            : 'Connected to cloud';
           syncNowBtn.textContent = isSyncing ? 'Syncing…' : t('syncNow');
-          setupSyncBtn.textContent = isSyncing ? 'Syncing…' : 'Sync / Restore Cloud Backup';
+          setupSyncBtn.textContent = isSyncing ? 'Syncing…' : 'Sync & restore cloud backup';
         } else {
-          hdrAvatar.textContent = '☁';
+          hdrAvatar.innerHTML = CLOUD_ICON_SM;
           hdrLbl.textContent = isBusy ? 'Signing in…' : (state.lang === 'bn' ? 'সাইন ইন' : 'Sign in');
           hdrLbl.className = isBusy ? 'c-primary' : '';
-          pill.textContent = isBusy ? 'Signing in…' : 'Local Only';
-          pill.className = 'badge' + (isBusy ? ' b-primary' : '');
-          if (!isBusy) {
-            pill.style.background = 'var(--subtle)';
-            pill.style.color = 'var(--muted)';
-          }
+          pill.className = 'status-indicator' + (isBusy ? ' is-syncing' : '');
+          pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${isBusy ? 'Signing in…' : 'Local only'}</span>`;
           outBox.classList.remove('hidden');
           inBox.classList.add('hidden');
           btnSetupCloud.classList.remove('hidden');
@@ -1464,10 +2171,7 @@
       function renderDigitOption() {
         const dm = Number(state.digitMode);
         document.querySelectorAll('.dmode-btn').forEach(b => {
-          const act = Number(b.dataset.dmode) === dm;
-          b.style.background = act ? 'var(--primary)' : '';
-          b.style.color = act ? '#fff' : '';
-          b.style.borderColor = act ? 'var(--primary)' : '';
+          b.classList.toggle('active', Number(b.dataset.dmode) === dm);
         });
         const w = document.getElementById('digit-input-wrap'), inp = document.getElementById('inp-digits');
         if (dm === 0) { w.classList.add('hidden'); inp.value = ''; }
@@ -1476,40 +2180,49 @@
 
       function buildTxCardHtml(s) {
         const isN = s.wallet === 'nagad', isB = s.wallet === 'bkash', wLbl = wName(s.wallet);
-        const icon = isB ? IMG_BKASH_SM : (isN ? IMG_NAGAD_SM : '');
-        let badge = '', math = '';
+        let icoHtml = isB ? IMG_BKASH_TX : (isN ? IMG_NAGAD_TX : '<span class="tx-ico-cash" aria-hidden="true">৳</span>');
+        let title = '', math = '';
         if (s.kind === 'cash_out') {
-          badge = `<span class="badge ${isB ? 'b-bkash' : 'b-nagad'}">${icon}<span>${esc(wLbl)} ${esc(t('cashOut'))}</span></span>`;
+          title = `${esc(wLbl)} ${esc(t('cashOut'))}`;
           const bf = isN ? s.beforeN : s.beforeB, af = isN ? s.afterN : s.afterB;
-          math = `<div>${esc(wLbl)}: <span class="c-muted">${fmtNum(bf)}</span> <strong class="c-success">+${fmtNum(s.amount)}</strong> = <strong>${fmt(af)}</strong></div>
-                  <div>Cash: <span class="c-muted">${fmtNum(s.beforeC)}</span> <strong class="c-danger">−${fmtNum(s.amount)}</strong> = <strong>${fmt(s.afterC)}</strong></div>`;
+          math = `${esc(wLbl)} ${fmtNum(bf)} → <strong class="c-success">${fmtNum(af)}</strong> · Cash ${fmtNum(s.beforeC)} → <strong class="c-danger">${fmtNum(s.afterC)}</strong>`;
         } else if (s.kind === 'cash_in') {
-          badge = `<span class="badge b-success">${icon}<span>${esc(wLbl)} ${esc(t('cashIn'))}</span></span>`;
+          title = `${esc(wLbl)} ${esc(t('cashIn'))}`;
           const bf = isN ? s.beforeN : s.beforeB, af = isN ? s.afterN : s.afterB;
-          math = `<div>${esc(wLbl)}: <span class="c-muted">${fmtNum(bf)}</span> <strong class="c-danger">−${fmtNum(s.amount)}</strong> = <strong>${fmt(af)}</strong></div>
-                  <div>Cash: <span class="c-muted">${fmtNum(s.beforeC)}</span> <strong class="c-success">+${fmtNum(s.amount)}</strong> = <strong>${fmt(s.afterC)}</strong></div>`;
+          math = `${esc(wLbl)} ${fmtNum(bf)} → <strong class="c-danger">${fmtNum(af)}</strong> · Cash ${fmtNum(s.beforeC)} → <strong class="c-success">${fmtNum(s.afterC)}</strong>`;
         } else if (s.kind === 'add_money') {
-          badge = `<span class="badge b-warning">${icon}<span>+ Added ${esc(wLbl)}</span></span>`;
+          title = `Added ${esc(wLbl)}`;
           const bf = isB ? s.beforeB : (isN ? s.beforeN : s.beforeC), af = isB ? s.afterB : (isN ? s.afterN : s.afterC);
-          math = `<div>${esc(wLbl)}: ${fmtNum(bf)} + ${fmtNum(s.amount)} = <strong>${fmt(af)}</strong></div>`;
+          math = `${esc(wLbl)} ${fmtNum(bf)} → <strong class="c-success">${fmtNum(af)}</strong>`;
         } else {
-          badge = `<span class="badge b-primary">Balance Updated</span>`;
-          math = `<div>bKash: <strong>${fmt(s.afterB)}</strong> · Nagad: <strong>${fmt(s.afterN)}</strong> · Cash: <strong>${fmt(s.afterC)}</strong></div>`;
+          icoHtml = '<span class="tx-ico-edit" aria-hidden="true">✎</span>';
+          title = 'Balance updated';
+          math = `bKash <strong>${fmt(s.afterB)}</strong> · Nagad <strong>${fmt(s.afterN)}</strong> · Cash <strong>${fmt(s.afterC)}</strong>`;
         }
-        const amtHtml = s.kind === 'set_balance' ? '' : `<strong class="tabular" style="font-size:15px;">${fmt(s.amount)}</strong>`;
-        const dBadge = s.digits ? `<span class="badge" style="background:var(--surface);font-family:monospace;letter-spacing:0.06em;">•••${esc(s.digits)}</span>` : '';
+        const amtHtml = s.kind === 'set_balance' ? '' : `<span class="tx-amt tabular">${fmt(s.amount)}</span>`;
+        const inlineParts = [];
+        if (s.digits) inlineParts.push(`•••${esc(s.digits)}`);
+        if (s.note) inlineParts.push(esc(s.note));
+        const inlineMeta = inlineParts.length ? `<span class="tx-inline-meta tabular">${inlineParts.join(' · ')}</span>` : '';
         return `
-          <div class="log-item">
-            <div class="row-between" style="align-items:flex-start;">
-              <div class="row" style="gap:6px;">
-                <span class="c-muted tabular" style="font-size:12px;font-weight:700;">#${s.num}</span>
-                ${badge} ${amtHtml} ${dBadge}
-                ${s.note ? `<span class="c-muted" style="font-size:12px;">· ${esc(s.note)}</span>` : ''}
+          <div class="tx-row">
+            <div class="tx-top">
+              <div class="tx-main">
+                ${icoHtml}
+                <div class="tx-title-wrap">
+                  <span class="tx-title">${title}</span>
+                  ${inlineMeta}
+                </div>
               </div>
-              <button type="button" data-del="${s.id}" class="btn" style="padding:3px 7px;flex-shrink:0;">✕</button>
+              <div class="tx-right">
+                ${amtHtml}
+                <button type="button" data-del="${s.id}" class="tx-del" aria-label="Delete entry">×</button>
+              </div>
             </div>
-            <div class="c-muted tabular" style="font-size:12px;">${esc(entryDateTime(s))}</div>
-            <div class="log-math tabular">${math}</div>
+            <div class="tx-sub tabular">
+              <div>#${s.num} · ${esc(entryDateTime(s))}</div>
+              <div class="tx-math-line">${math}</div>
+            </div>
           </div>`;
       }
 
@@ -1537,18 +2250,20 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === activeNav));
 
         const m = computeAll();
-        const vb = document.getElementById('val-now-bkash'); vb.textContent = fmt(m.bkash); vb.className = 'stat-val tabular' + (m.bkash < 0 ? ' c-danger' : '');
-        document.getElementById('formula-bkash').textContent = `Today +${fmtNum(m.todayBkashOut)} −${fmtNum(m.todayBkashIn)}`;
-        const vn = document.getElementById('val-now-nagad'); vn.textContent = fmt(m.nagad); vn.className = 'stat-val tabular' + (m.nagad < 0 ? ' c-danger' : '');
-        document.getElementById('formula-nagad').textContent = `Today +${fmtNum(m.todayNagadOut)} −${fmtNum(m.todayNagadIn)}`;
-        const vc = document.getElementById('val-now-cash'); vc.textContent = fmt(m.cash); vc.className = 'stat-val tabular' + (m.cash < 0 ? ' c-danger' : '');
-        document.getElementById('formula-cash').textContent = `Today −${fmtNum(m.todayOut)} +${fmtNum(m.todayIn)}`;
+        const vb = document.getElementById('val-now-bkash'); vb.textContent = fmt(m.bkash); vb.className = 'bal-val tabular' + (m.bkash < 0 ? ' c-danger' : '');
+        document.getElementById('formula-bkash').textContent = `+${fmtNum(m.todayBkashOut)} · −${fmtNum(m.todayBkashIn)}`;
+        const vn = document.getElementById('val-now-nagad'); vn.textContent = fmt(m.nagad); vn.className = 'bal-val tabular' + (m.nagad < 0 ? ' c-danger' : '');
+        document.getElementById('formula-nagad').textContent = `+${fmtNum(m.todayNagadOut)} · −${fmtNum(m.todayNagadIn)}`;
+        const vc = document.getElementById('val-now-cash'); vc.textContent = fmt(m.cash); vc.className = 'bal-val tabular' + (m.cash < 0 ? ' c-danger' : '');
+        document.getElementById('formula-cash').textContent = `Today −${fmtNum(m.todayOut)} · +${fmtNum(m.todayIn)}`;
         document.getElementById('val-now-total').textContent = fmt(m.totalNow);
         document.getElementById('sub-now-total').textContent = `${m.steps.length} total records`;
         document.getElementById('pill-bal-bkash').textContent = fmt(m.bkash);
         document.getElementById('pill-bal-nagad').textContent = fmt(m.nagad);
 
         document.querySelectorAll('.wallet-btn').forEach(b => { b.className = 'wallet-btn'; if (b.dataset.wallet === activeWallet) b.classList.add(activeWallet === 'bkash' ? 'active-bkash' : 'active-nagad'); });
+        const amtWrap = document.getElementById('amt-field-wrap');
+        if (amtWrap) amtWrap.className = 'amt-wrap ' + (activeWallet === 'bkash' ? 'wallet-bkash' : 'wallet-nagad');
         const wLbl = wName(activeWallet);
         document.getElementById('btn-sub-out').textContent = `${wLbl} (+) · Cash (−)`;
         document.getElementById('btn-sub-in').textContent = `${wLbl} (−) · Cash (+)`;
@@ -1558,13 +2273,13 @@
         });
         const sb = document.getElementById('btn-add-tx');
         sb.textContent = t('saveBtn')(wLbl, mode === 'cash_out');
-        sb.className = 'btn ' + (activeWallet === 'bkash' ? 'btn-bkash' : 'btn-nagad');
+        sb.className = 'btn btn-cta ' + (activeWallet === 'bkash' ? 'btn-bkash' : 'btn-nagad');
         sb.style.flex = '1';
         document.getElementById('btn-undo').classList.toggle('hidden', state.entries.length === 0);
 
         document.getElementById('val-home-today').textContent = fmt(m.todayBiz);
         const rec = [...m.steps].reverse().slice(0, 3);
-        document.getElementById('home-recent').innerHTML = rec.length ? rec.map(buildTxCardHtml).join('') : `<div class="c-muted" style="text-align:center;padding:10px;font-size:12px;">${esc(t('noLog'))}</div>`;
+        document.getElementById('home-recent').innerHTML = rec.length ? rec.map(buildTxCardHtml).join('') : `<div class="c-muted" style="text-align:center;padding:14px 8px;font-size:var(--text-sm);">${esc(t('noLog'))}</div>`;
 
         renderDigitOption();
         updatePreview(m);
@@ -1615,10 +2330,7 @@
         document.getElementById('rep-total-sub').textContent = `Out: ${fmt(p.totalOut)} · In: ${fmt(p.totalIn)} · ${p.totalTx} txns`;
 
         document.querySelectorAll('.f-btn').forEach(b => {
-          const act = b.dataset.f === filter;
-          b.style.background = act ? 'var(--primary)' : '';
-          b.style.color = act ? '#fff' : '';
-          b.style.borderColor = act ? 'var(--primary)' : '';
+          b.classList.toggle('active', b.dataset.f === filter);
         });
 
         const q = searchQuery.trim().toLowerCase();
@@ -1636,12 +2348,12 @@
         if (q) {
           let so = 0, si = 0; filtered.forEach(s => { if (s.kind === 'cash_out') so = r2(so + s.amount); else if (s.kind === 'cash_in') si = r2(si + s.amount); });
           sumEl.classList.remove('hidden');
-          sumEl.innerHTML = `<span>Found <strong>${filtered.length}</strong> for "<strong>${esc(searchQuery.trim())}</strong>"</span><span>Out: <strong>${fmt(so)}</strong> · In: <strong>${fmt(si)}</strong></span>`;
+          sumEl.innerHTML = `<span>Found <strong>${filtered.length}</strong> for "${esc(searchQuery.trim())}"</span><span>Out: <strong>${fmt(so)}</strong> · In: <strong>${fmt(si)}</strong></span>`;
         } else sumEl.classList.add('hidden');
 
         const el = document.getElementById('tx-log');
         if (!filtered.length) {
-          el.innerHTML = `<div class="c-muted" style="text-align:center;padding:20px 8px;font-size:12px;">${q ? `${esc(t('noSearch'))} "${esc(searchQuery.trim())}"` : esc(t('noLog'))}</div>`;
+          el.innerHTML = `<div class="c-muted" style="text-align:center;padding:22px 8px;font-size:var(--text-sm);">${q ? `${esc(t('noSearch'))} "${esc(searchQuery.trim())}"` : esc(t('noLog'))}</div>`;
           return;
         }
         const groups = new Map();
@@ -1649,7 +2361,7 @@
         let html = '';
         for (const [dk, items] of groups.entries()) {
           let dayBiz = 0; items.forEach(x => { if (x.kind === 'cash_out' || x.kind === 'cash_in') dayBiz = r2(dayBiz + x.amount); });
-          html += `<div style="display:flex;flex-direction:column;gap:8px;"><div class="row-between c-muted tabular" style="font-size:12px;font-weight:700;padding:0 2px;"><span>${esc(fmtDayKey(dk))}</span><span>${items.length} · ${fmt(dayBiz)}</span></div>${items.map(buildTxCardHtml).join('')}</div>`;
+          html += `<div class="date-group"><div class="date-group-head tabular"><span>${esc(fmtDayKey(dk))}</span><span>${items.length} · ${fmt(dayBiz)}</span></div>${items.map(buildTxCardHtml).join('')}</div>`;
         }
         el.innerHTML = html;
       }
@@ -1774,7 +2486,7 @@
           return `#${s.num} [${entryDateTime(s)}] ${wName(s.wallet)} ${act} ${s.kind === 'set_balance' ? '' : fmt(s.amount)}${s.digits ? ' [•••' + s.digits + ']' : ''}${s.note ? ' (' + s.note + ')' : ''}`;
         });
         const txt = [
-          `bKash & Nagad Report — ${p.bounds.label}`, `Generated: ${fmtBdtDate(now)}, ${fmtBdtTime(now)}`, `-----------------------------`,
+          `bKash & Nagad Report · ${p.bounds.label}`, `Generated: ${fmtBdtDate(now)}, ${fmtBdtTime(now)}`, `-----------------------------`,
           `bKash: ${fmt(p.bkashBiz)} (Out ${fmt(p.bkashOut)} | In ${fmt(p.bkashIn)})`,
           `Nagad: ${fmt(p.nagadBiz)} (Out ${fmt(p.nagadOut)} | In ${fmt(p.nagadIn)})`,
           `Grand Total Business: ${fmt(p.totalBiz)} (${p.totalTx} txns)`,
