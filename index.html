@@ -7,7 +7,9 @@
   <meta name="theme-color" content="#E2136E" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E2136E'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E0%A7%B3%3C/text%3E%3C/svg%3E" />
   <title>bKash &amp; Nagad Agent Calculator</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -299,6 +301,24 @@
         <button id="btn-fill-demo" type="button" class="btn">Fill 500 + 500 + 1,000</button>
         <button id="btn-run-example" type="button" class="btn btn-soft-primary">Load Multi-Day Sample</button>
       </div>
+
+      <div id="setup-google-box" class="box-subtle" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="row-between">
+          <span id="lbl-setup-google-hint" class="label">Already saved in Google Drive?</span>
+          <span id="setup-google-pill" class="badge" style="background:var(--surface);color:var(--muted);">Cloud Restore</span>
+        </div>
+        <button id="btn-setup-google" type="button" class="btn" style="width:100%;padding:10px 14px;font-size:13px;background:var(--surface);">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;">
+            <svg viewBox="0 0 24 24" style="width:14px;height:14px;" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+          </span>
+          <span id="lbl-btn-setup-google">Sign in with Google to Restore</span>
+        </button>
+      </div>
     </section>
 
     <!-- 3-Tab Main Workspace -->
@@ -550,6 +570,8 @@
 
       <!-- TAB 3: ACCOUNT, GOOGLE DRIVE CLOUD SYNC & SETTINGS -->
       <div id="view-account" class="tab-view hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <button id="btn-back-setup" type="button" class="btn btn-soft-primary hidden" style="align-self:flex-start;">← Back to Balance Setup</button>
+
         <section class="card">
           <div class="row-between" style="align-items:flex-start;">
             <div style="min-width:0;flex:1;">
@@ -558,6 +580,9 @@
             </div>
             <span id="sync-status-pill" class="badge" style="background:var(--subtle);color:var(--muted);">Local Only</span>
           </div>
+
+          <div id="google-origin-warn" class="banner b-danger hidden"></div>
+          <div id="google-diag" class="banner b-warning hidden"></div>
 
           <!-- Signed Out -->
           <div id="google-signed-out">
@@ -572,6 +597,24 @@
               </span>
               <span id="lbl-btn-google">Sign in with Google</span>
             </button>
+          </div>
+
+          <!-- Cached User (Session Expired / Reloaded — Reconnect or Sign Out) -->
+          <div id="google-reconnect" class="box-subtle hidden" style="display:flex;flex-direction:column;gap:10px;border-color:var(--warning-border);">
+            <div class="row-between">
+              <div class="row" style="gap:10px;min-width:0;flex:1;flex-wrap:nowrap;">
+                <div id="gr-avatar-wrap" style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">G</div>
+                <div style="min-width:0;">
+                  <div id="gr-name" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Google User</div>
+                  <div id="gr-email" class="c-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+                </div>
+              </div>
+              <button id="btn-google-forget" type="button" class="btn" style="padding:6px 10px;">Sign out</button>
+            </div>
+            <div class="row" style="gap:8px;">
+              <button id="btn-google-reconnect" type="button" class="btn btn-primary" style="flex:1;padding:9px 12px;font-size:12px;">Reconnect Google</button>
+              <button id="btn-google-switch" type="button" class="btn" style="padding:9px 12px;font-size:12px;">Switch Account</button>
+            </div>
           </div>
 
           <!-- Signed In -->
@@ -595,18 +638,22 @@
           <!-- Google OAuth Client ID Setup (1-Time Free Setup) -->
           <div class="box-subtle" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
             <button id="btn-toggle-cid" type="button" class="row-between" style="width:100%;border:none;background:none;padding:0;font-weight:700;color:var(--muted);cursor:pointer;">
-              <span>1-Time Free Google Drive Setup (Client ID)</span>
-              <span>▾</span>
+              <span id="lbl-cid-toggle">1-Time Free Google Drive Setup (Client ID)</span>
+              <span id="cid-chevron">▾</span>
             </button>
             <div id="cid-panel" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
               <ol style="margin:0;padding-left:18px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">
-                <li>Open Google Cloud Console → Enable <strong>Google Drive API</strong>.</li>
-                <li>Create an <strong>OAuth 2.0 Client ID (Web application)</strong>.</li>
-                <li>Add your Authorized JavaScript Origin: <strong id="origin-display" style="font-family:monospace;color:var(--text);"></strong> <button id="btn-copy-origin" type="button" class="link-btn">Copy</button></li>
-                <li>Paste your Client ID below and tap Save, then tap <strong>Sign in with Google</strong>!</li>
+                <li>Open <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">Google Cloud Console</a> → Enable <strong>Google Drive API</strong>.</li>
+                <li>Configure <strong>OAuth consent screen</strong> (External → add your Gmail under Test users while in Testing mode).</li>
+                <li>Go to <strong>Credentials</strong> → Create <strong>OAuth 2.0 Client ID (Web application)</strong>.</li>
+                <li>Add Authorized JavaScript Origin: <strong id="origin-display" style="font-family:monospace;color:var(--text);"></strong> <button id="btn-copy-origin" type="button" class="link-btn">Copy</button></li>
+                <li>Paste your Web Client ID below, tap Save, then tap <strong>Sign in with Google</strong>!</li>
               </ol>
-              <input id="inp-google-cid" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" class="input" style="background:var(--surface);font-size:12px;font-family:monospace;" />
-              <button id="btn-save-cid" type="button" class="btn btn-primary" style="padding:9px;font-size:12px;">Save Client ID</button>
+              <input id="inp-google-cid" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxx.apps.googleusercontent.com" class="input" style="background:var(--surface);font-size:12px;font-family:monospace;" />
+              <div class="row" style="gap:8px;">
+                <button id="btn-save-cid" type="button" class="btn btn-primary" style="flex:1;padding:9px;font-size:12px;">Save Client ID</button>
+                <button id="btn-clear-cid" type="button" class="btn" style="padding:9px 12px;font-size:12px;">Clear</button>
+              </div>
             </div>
           </div>
         </section>
@@ -684,6 +731,8 @@
       const IMG_BKASH_SM = `<img src="${LOGO_BKASH}" alt="bKash" style="width:15px;height:15px;border-radius:4px;object-fit:cover;flex-shrink:0;" />`;
       const IMG_NAGAD_SM = `<img src="${LOGO_NAGAD}" alt="Nagad" style="width:15px;height:15px;border-radius:4px;object-fit:cover;background:#fff;flex-shrink:0;" />`;
 
+      const GOOGLE_G_SVG = `<svg viewBox="0 0 24 24" style="width:14px;height:14px;" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`;
+
       const T = {
         en: {
           title: 'bKash & Nagad', langBtn: 'বাংলা',
@@ -691,6 +740,7 @@
           setupSub: 'Enter your bKash, Nagad, and Real Hand Cash. Leave Nagad as 0 if not used.',
           startBkash: 'bKash Balance (৳)', startNagad: 'Nagad Balance (৳)', startCash: 'Real Hand Cash from Home (৳)',
           startTotal: 'Total Money (bKash + Nagad + Cash)', startBtn: 'Start Calculating', updateBtn: 'Update Balances', cancel: 'Cancel',
+          setupGoogleHint: 'Already saved in Google Drive?', setupGoogleBtn: 'Sign in with Google to Restore', backToSetup: '← Back to Balance Setup',
           balHeading: 'Live Balances', addExtra: '+ Add Money', editStart: 'Edit',
           nowBkash: 'bKash', nowNagad: 'Nagad', nowCash: 'Real Cash', nowTotal: 'Total Money',
           cashOut: 'CASH OUT', cashIn: 'CASH IN',
@@ -704,7 +754,8 @@
           navHome: 'Home', navReports: 'Reports', navAccount: 'Account',
           accGoogleHeading: 'Google Account Cloud Save',
           accGoogleSub: 'Sign in with Google to save all balances & lifetime history privately inside your Google Drive.',
-          signInGoogle: 'Sign in with Google', fromDate: 'From Date', toDate: 'To Date'
+          signInGoogle: 'Sign in with Google', signingInGoogle: 'Signing in…',
+          fromDate: 'From Date', toDate: 'To Date'
         },
         bn: {
           title: 'বিকাশ ও নগদ', langBtn: 'EN',
@@ -712,6 +763,7 @@
           setupSub: 'বিকাশ, নগদ ও বাড়ি থেকে আনা হাতে নগদ লিখুন। নগদ না থাকলে ০ রাখুন।',
           startBkash: 'বিকাশ ব্যালেন্স (৳)', startNagad: 'নগদ ব্যালেন্স (৳)', startCash: 'হাতে নগদ ক্যাশ (৳)',
           startTotal: 'মোট টাকা (বিকাশ + নগদ + ক্যাশ)', startBtn: 'হিসাব শুরু করুন', updateBtn: 'ব্যালেন্স সেভ করুন', cancel: 'বাতিল',
+          setupGoogleHint: 'আগে গুগল ড্রাইভে সেভ করা আছে?', setupGoogleBtn: 'গুগল দিয়ে সাইন ইন করে ব্যাকআপ আনুন', backToSetup: '← ব্যালেন্স সেটআপে ফিরুন',
           balHeading: 'বর্তমান ব্যালেন্স', addExtra: '+ টাকা যোগ', editStart: 'এডিট',
           nowBkash: 'বিকাশ', nowNagad: 'নগদ', nowCash: 'হাতে নগদ', nowTotal: 'মোট টাকা',
           cashOut: 'ক্যাশ আউট', cashIn: 'ক্যাশ ইন',
@@ -725,7 +777,8 @@
           navHome: 'হোম', navReports: 'রিপোর্ট', navAccount: 'একাউন্ট',
           accGoogleHeading: 'গুগল একাউন্ট ক্লাউড সেভ',
           accGoogleSub: 'গুগল দিয়ে সাইন ইন করলে আপনার সব হিসাব ও ব্যালেন্স গুগল ড্রাইভে নিরাপদে সেভ থাকবে।',
-          signInGoogle: 'গুগল দিয়ে সাইন ইন করুন', fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ'
+          signInGoogle: 'গুগল দিয়ে সাইন ইন করুন', signingInGoogle: 'সাইন ইন হচ্ছে…',
+          fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ'
         }
       };
 
@@ -747,15 +800,17 @@
       const freshState = () => ({
         lang: 'en', theme: 'dark', digitMode: 3, started: false,
         startBkash: 0, startNagad: 0, startCash: 0, entries: [],
+        deletedIds: {}, clearedAt: 0,
         googleClientId: DEFAULT_GOOGLE_CLIENT_ID, googleUser: null, lastSyncAt: null, updatedAt: Date.now()
       });
 
       let state = load(), activeNav = 'home', activeWallet = 'bkash', mode = 'cash_out';
       let activeRange = 'today', customFrom = todayStr(), customTo = todayStr(), filter = 'all', searchQuery = '';
-      let editingStart = false, deletedBackup = null, toastTimer = null;
+      let editingStart = false, preSetupAccount = false, deletedBackup = null, toastTimer = null;
 
       // Real Google Drive Cloud Sync runtime state
-      let gAccessToken = null, gDriveFileId = null, gSyncState = 'idle', gSyncDebounce = null, gisScriptLoaded = false;
+      let gAccessToken = null, gTokenExpiresAt = 0, gDriveFileId = null, gSyncState = 'idle', gSyncDebounce = null;
+      let gisLoadPromise = null, gTokenClient = null, gTokenClientId = null, gLastError = '';
 
       function r2(n) { return Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100; }
       function fmtNum(n) { const v = r2(n), w = Math.abs(v - Math.round(v)) < 0.001; return new Intl.NumberFormat('en-IN', { minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: 2 }).format(v); }
@@ -763,11 +818,23 @@
       function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
       function t(k) { return (T[state.lang] && T[state.lang][k]) || T.en[k] || k; }
       function wName(w) { return w === 'bkash' ? (state.lang === 'bn' ? 'বিকাশ' : 'bKash') : w === 'nagad' ? (state.lang === 'bn' ? 'নগদ' : 'Nagad') : (state.lang === 'bn' ? 'হাতে নগদ' : 'Real Cash'); }
-      function load() { try { const r = localStorage.getItem(STORE_KEY); if (r) return Object.assign(freshState(), JSON.parse(r)); } catch (e) {} return freshState(); }
+      function load() {
+        try {
+          const r = localStorage.getItem(STORE_KEY);
+          if (r) {
+            const parsed = Object.assign(freshState(), JSON.parse(r));
+            if (!parsed.deletedIds || typeof parsed.deletedIds !== 'object') parsed.deletedIds = {};
+            if (!Number.isFinite(Number(parsed.clearedAt))) parsed.clearedAt = 0;
+            return parsed;
+          }
+        } catch (e) {}
+        return freshState();
+      }
+      function hasValidToken() { return Boolean(gAccessToken && Date.now() < gTokenExpiresAt); }
       function save(skipCloud) {
         state.updatedAt = Date.now();
         try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (!skipCloud && gAccessToken) scheduleDriveUpload();
+        if (!skipCloud && hasValidToken()) scheduleDriveUpload();
       }
 
       function applyTheme() {
@@ -782,7 +849,7 @@
         if (actLabel && actFn) { act.textContent = actLabel; act.classList.remove('hidden'); act.onclick = () => { actFn(); box.classList.add('hidden'); }; }
         else { act.classList.add('hidden'); act.onclick = null; }
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => box.classList.add('hidden'), 4200);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 4800);
       }
 
       function updateHeaderClock() {
@@ -793,54 +860,129 @@
       // =====================================================
       // REAL GOOGLE IDENTITY SERVICES + GOOGLE DRIVE APPDATA
       // =====================================================
-      function loadGisScript() {
-        return new Promise((resolve, reject) => {
-          if (gisScriptLoaded && window.google && window.google.accounts) return resolve();
+      function isValidGoogleClientId(cid) {
+        return /^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(String(cid || '').trim());
+      }
+
+      function getActiveClientId() {
+        return (state.googleClientId || DEFAULT_GOOGLE_CLIENT_ID || '').trim();
+      }
+
+      function isValidOAuthOrigin() {
+        const proto = window.location.protocol;
+        const orig = window.location.origin;
+        return (proto === 'https:' || proto === 'http:') && orig && orig !== 'null';
+      }
+
+      function getDisplayOrigin() {
+        return isValidOAuthOrigin() ? window.location.origin : 'https://nahlshop10-art.github.io';
+      }
+
+      function gisReady() {
+        return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
+      }
+
+      function ensureGisLoaded() {
+        if (gisReady()) return Promise.resolve();
+        if (gisLoadPromise) return gisLoadPromise;
+        gisLoadPromise = new Promise((resolve, reject) => {
+          const existing = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
+          const onReady = () => {
+            if (gisReady()) resolve();
+            else { gisLoadPromise = null; reject(new Error('Google Sign-In library loaded but OAuth2 API is unavailable.')); }
+          };
+          const onErr = () => {
+            gisLoadPromise = null;
+            reject(new Error('Could not load Google Sign-In script. Check internet connection or ad blocker.'));
+          };
+          if (existing) {
+            if (gisReady()) return resolve();
+            existing.addEventListener('load', onReady, { once: true });
+            existing.addEventListener('error', onErr, { once: true });
+            // Safety poll in case the preloaded script finished before listener attached
+            let tries = 0;
+            const poll = setInterval(() => {
+              tries++;
+              if (gisReady()) { clearInterval(poll); resolve(); }
+              else if (tries > 50) { clearInterval(poll); gisLoadPromise = null; reject(new Error('Timed out loading Google Sign-In script.')); }
+            }, 150);
+            return;
+          }
           const s = document.createElement('script');
           s.src = 'https://accounts.google.com/gsi/client';
           s.async = true;
           s.defer = true;
-          s.onload = () => { gisScriptLoaded = true; resolve(); };
-          s.onerror = () => reject(new Error('Could not load Google Sign-In script. Check internet connection.'));
+          s.onload = onReady;
+          s.onerror = onErr;
           document.head.appendChild(s);
         });
+        return gisLoadPromise;
       }
 
       function getCloudPayload() {
         return {
-          version: 4,
+          version: 5,
           started: state.started,
           startBkash: state.startBkash,
           startNagad: state.startNagad,
           startCash: state.startCash,
           entries: state.entries,
+          deletedIds: state.deletedIds || {},
+          clearedAt: Number(state.clearedAt) || 0,
           updatedAt: state.updatedAt || Date.now()
         };
       }
 
+      async function driveErrorMsg(res, fallback) {
+        try {
+          const j = await res.json();
+          const msg = j && j.error && (j.error.message || j.error_description);
+          if (msg) {
+            if (/not been used|disabled|accessNotConfigured/i.test(msg)) {
+              return 'Google Drive API is disabled in your Google Cloud project. Enable Google Drive API in Cloud Console.';
+            }
+            if (/insufficient|permission/i.test(msg)) {
+              return 'Google Drive permission missing. Sign in again and allow Google Drive access.';
+            }
+            return `${fallback}: ${msg}`;
+          }
+        } catch (e) {}
+        return `${fallback} (HTTP ${res.status})`;
+      }
+
       async function driveRequest(url, opts) {
+        if (!hasValidToken()) {
+          gAccessToken = null;
+          gTokenExpiresAt = 0;
+          gSyncState = 'expired';
+          renderGoogleUI();
+          throw new Error('Google session expired — tap Reconnect to sync.');
+        }
         const res = await fetch(url, Object.assign({}, opts, {
           headers: Object.assign({ Authorization: 'Bearer ' + gAccessToken }, (opts && opts.headers) || {})
         }));
         if (res.status === 401) {
           gAccessToken = null;
+          gTokenExpiresAt = 0;
           gSyncState = 'expired';
           renderGoogleUI();
-          throw new Error('Google session expired — tap Sign in again.');
+          throw new Error('Google session expired — tap Reconnect to sync.');
         }
         return res;
       }
 
       async function findDriveFile() {
         const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
-        const res = await driveRequest(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)`);
+        const res = await driveRequest(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)`);
+        if (!res.ok) throw new Error(await driveErrorMsg(res, 'Could not query Google Drive'));
         const data = await res.json();
         return (data.files && data.files.length > 0) ? data.files[0].id : null;
       }
 
       async function uploadToDrive() {
-        if (!gAccessToken) return;
+        if (!hasValidToken()) return;
         gSyncState = 'syncing';
+        gLastError = '';
         renderGoogleUI();
         try {
           const bodyJson = JSON.stringify(getCloudPayload());
@@ -852,7 +994,7 @@
               headers: { 'Content-Type': 'application/json' },
               body: bodyJson
             });
-            if (!res.ok) throw new Error('Drive update failed');
+            if (!res.ok) throw new Error(await driveErrorMsg(res, 'Drive update failed'));
           } else {
             const boundary = 'bkash_nagad_sync_' + Date.now();
             const metadata = JSON.stringify({ name: DRIVE_FILE_NAME, parents: ['appDataFolder'] });
@@ -864,18 +1006,20 @@
               headers: { 'Content-Type': `multipart/related; boundary=${boundary}` },
               body: multipart
             });
-            if (!res.ok) throw new Error('Drive create failed');
+            if (!res.ok) throw new Error(await driveErrorMsg(res, 'Drive create failed'));
             const created = await res.json();
             gDriveFileId = created.id;
           }
           state.lastSyncAt = Date.now();
           gSyncState = 'synced';
+          gLastError = '';
           save(true);
           renderGoogleUI();
         } catch (err) {
           gSyncState = 'error';
+          gLastError = err.message || 'Cloud sync failed (data is safe locally).';
           renderGoogleUI();
-          toast(err.message || 'Cloud sync failed (data is safe locally).', 'warning');
+          toast(gLastError, 'warning');
         }
       }
 
@@ -883,87 +1027,225 @@
         clearTimeout(gSyncDebounce);
         gSyncState = 'syncing';
         renderGoogleUI();
-        gSyncDebounce = setTimeout(() => { uploadToDrive(); }, 1200);
+        gSyncDebounce = setTimeout(() => { gSyncDebounce = null; uploadToDrive(); }, 1200);
       }
 
       async function syncOnSignIn() {
         gSyncState = 'syncing';
+        gLastError = '';
         renderGoogleUI();
         try {
+          const wasNotStarted = !state.started;
+          let restoredFromCloud = false;
           gDriveFileId = await findDriveFile();
           if (gDriveFileId) {
             const res = await driveRequest(`https://www.googleapis.com/drive/v3/files/${gDriveFileId}?alt=media`);
-            if (res.ok) {
-              const cloud = await res.json();
-              if (cloud && Array.isArray(cloud.entries)) {
-                // Merge entries cleanly by id so neither device loses history
-                const byId = new Map();
-                for (const e of cloud.entries) byId.set(e.id, e);
-                for (const e of state.entries) byId.set(e.id, e);
-                const merged = [...byId.values()].sort((a, b) => (a.ts || 0) - (b.ts || 0));
-
-                if (!state.started && cloud.started) {
-                  state.started = true;
-                  state.startBkash = cloud.startBkash || 0;
-                  state.startNagad = cloud.startNagad || 0;
-                  state.startCash = cloud.startCash || 0;
-                } else if ((cloud.updatedAt || 0) > (state.updatedAt || 0) && cloud.started) {
-                  state.startBkash = cloud.startBkash;
-                  state.startNagad = cloud.startNagad;
-                  state.startCash = cloud.startCash;
-                  state.started = true;
-                }
-                state.entries = merged;
-                save(true);
-                render();
+            if (!res.ok) throw new Error(await driveErrorMsg(res, 'Could not read Google Drive backup'));
+            const cloud = await res.json();
+            if (cloud && Array.isArray(cloud.entries)) {
+              const mergedDeleted = Object.assign({}, cloud.deletedIds || {}, state.deletedIds || {});
+              const effectiveClearedAt = Math.max(Number(cloud.clearedAt) || 0, Number(state.clearedAt) || 0);
+              const byId = new Map();
+              for (const e of cloud.entries) {
+                if (e && e.id && !mergedDeleted[e.id] && (Number(e.ts) || 0) >= effectiveClearedAt) byId.set(e.id, e);
               }
+              for (const e of state.entries) {
+                if (e && e.id && !mergedDeleted[e.id] && (Number(e.ts) || 0) >= effectiveClearedAt) byId.set(e.id, e);
+              }
+              const merged = [...byId.values()].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+              if (!state.started && cloud.started) {
+                state.started = true;
+                state.startBkash = cloud.startBkash || 0;
+                state.startNagad = cloud.startNagad || 0;
+                state.startCash = cloud.startCash || 0;
+                restoredFromCloud = true;
+              } else if (cloud.started && (Number(cloud.updatedAt) || 0) > (Number(state.updatedAt) || 0)) {
+                state.startBkash = cloud.startBkash;
+                state.startNagad = cloud.startNagad;
+                state.startCash = cloud.startCash;
+                state.started = true;
+              }
+              state.entries = merged;
+              state.deletedIds = mergedDeleted;
+              state.clearedAt = effectiveClearedAt;
+              save(true);
             }
           }
-          await uploadToDrive();
-          toast('Signed in & synced with your Google Drive!', 'success');
+
+          if (state.started || gDriveFileId || state.entries.length > 0) {
+            await uploadToDrive();
+          } else {
+            state.lastSyncAt = Date.now();
+            gSyncState = 'synced';
+            save(true);
+          }
+
+          if (wasNotStarted && restoredFromCloud) {
+            preSetupAccount = false;
+            activeNav = 'home';
+            render();
+            toast(`Signed in & restored ${state.entries.length} records from Google Drive!`, 'success');
+          } else if (!state.started) {
+            render();
+            toast('Signed in with Google! Set your starting balances to begin cloud sync.', 'success');
+          } else {
+            render();
+            toast('Signed in & synced with your Google Drive!', 'success');
+          }
         } catch (err) {
           gSyncState = 'error';
+          gLastError = err.message || 'Could not sync with Google Drive.';
           renderGoogleUI();
-          toast(err.message || 'Could not sync with Google Drive.', 'warning');
+          toast(gLastError, 'warning');
         }
       }
 
-      async function startGoogleSignIn() {
-        const cid = (state.googleClientId || DEFAULT_GOOGLE_CLIENT_ID || '').trim();
-        if (!cid) {
-          document.getElementById('cid-panel').classList.remove('hidden');
-          document.getElementById('inp-google-cid').focus();
-          toast('Paste your free Google OAuth Client ID below first (1-time setup).', 'warning');
+      async function handleGisTokenResponse(resp) {
+        if (!resp || resp.error) {
+          const code = (resp && resp.error) || 'unknown_error';
+          const desc = (resp && resp.error_description) || '';
+          gSyncState = code === 'access_denied' ? 'idle' : 'error';
+          gLastError = code === 'access_denied'
+            ? 'Google Sign-In was cancelled or access was denied.'
+            : `Google Sign-In failed (${code}${desc ? ': ' + desc : ''}).`;
+          renderGoogleUI();
+          toast(gLastError, 'warning');
           return;
         }
-        try {
-          await loadGisScript();
-          const tokenClient = window.google.accounts.oauth2.initTokenClient({
-            client_id: cid,
-            scope: DRIVE_SCOPE,
-            callback: async (resp) => {
-              if (resp.error) {
-                toast('Google Sign-In cancelled or failed: ' + resp.error, 'warning');
-                return;
-              }
-              gAccessToken = resp.access_token;
-              try {
-                const uRes = await driveRequest('https://www.googleapis.com/oauth2/v3/userinfo');
-                const prof = await uRes.json();
-                state.googleUser = { name: prof.name || 'Google User', email: prof.email || '', picture: prof.picture || '' };
-                save(true);
-                renderGoogleUI();
-                await syncOnSignIn();
-              } catch (e) {
-                toast('Signed in, syncing Drive...', 'warning');
-              }
-            }
-          });
-          tokenClient.requestAccessToken({ prompt: state.googleUser ? '' : 'consent' });
-        } catch (err) {
-          toast(err.message || 'Unable to start Google Sign-In.', 'error');
+        const hasDrive = (window.google.accounts.oauth2.hasGrantedAllScopes)
+          ? window.google.accounts.oauth2.hasGrantedAllScopes(resp, 'https://www.googleapis.com/auth/drive.appdata')
+          : true;
+        if (!hasDrive) {
+          gAccessToken = null;
+          gTokenExpiresAt = 0;
+          gSyncState = 'error';
+          gLastError = 'Google Drive permission was not checked. Tap Sign in again and allow Google Drive app data access.';
+          renderGoogleUI();
+          toast(gLastError, 'warning');
+          return;
         }
+
+        gAccessToken = resp.access_token;
+        gTokenExpiresAt = Date.now() + Math.max(60, (Number(resp.expires_in) || 3500) - 60) * 1000;
+        gLastError = '';
+        gSyncState = 'syncing';
+        renderGoogleUI();
+
+        try {
+          const uRes = await driveRequest('https://www.googleapis.com/oauth2/v3/userinfo');
+          if (uRes.ok) {
+            const prof = await uRes.json();
+            state.googleUser = { name: prof.name || 'Google User', email: prof.email || '', picture: prof.picture || '' };
+          } else if (!state.googleUser) {
+            state.googleUser = { name: 'Google Account', email: '', picture: '' };
+          }
+        } catch (e) {
+          if (!state.googleUser) state.googleUser = { name: 'Google Account', email: '', picture: '' };
+        }
+        save(true);
+        renderGoogleUI();
+        await syncOnSignIn();
       }
+
+      function handleGisError(err) {
+        const typ = (err && err.type) || 'unknown';
+        gSyncState = typ === 'popup_closed' ? 'idle' : 'error';
+        if (typ === 'popup_closed') {
+          gLastError = 'Google Sign-In popup was closed before completing.';
+          toast(gLastError, 'warning');
+        } else if (typ === 'popup_failed_to_open') {
+          gLastError = 'Popup blocked by browser — please allow popups for this site and try again.';
+          toast(gLastError, 'error');
+        } else {
+          gLastError = 'Google Sign-In error: ' + ((err && err.message) || typ);
+          toast(gLastError, 'error');
+        }
+        renderGoogleUI();
+      }
+
+      function getOrInitTokenClient(cid) {
+        if (!gisReady()) return null;
+        if (gTokenClient && gTokenClientId === cid) return gTokenClient;
+        gTokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: cid,
+          scope: DRIVE_SCOPE,
+          callback: handleGisTokenResponse,
+          error_callback: handleGisError
+        });
+        gTokenClientId = cid;
+        return gTokenClient;
+      }
+
+      function openGoogleSetupPanel(msg, kind) {
+        if (!state.started) preSetupAccount = true;
+        else activeNav = 'account';
+        render();
+        document.getElementById('cid-panel').classList.remove('hidden');
+        document.getElementById('inp-google-cid').focus();
+        if (msg) toast(msg, kind || 'warning');
+      }
+
+      function startGoogleSignIn(opts) {
+        opts = opts || {};
+        if (!isValidOAuthOrigin()) {
+          gLastError = 'Google Sign-In requires HTTPS (like GitHub Pages) or localhost — it cannot run from file://.';
+          openGoogleSetupPanel(gLastError, 'error');
+          return;
+        }
+        const cid = getActiveClientId();
+        if (!cid) {
+          gLastError = '';
+          openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+          return;
+        }
+        if (!isValidGoogleClientId(cid)) {
+          gLastError = 'Invalid Client ID format. It must end with .apps.googleusercontent.com';
+          openGoogleSetupPanel(gLastError, 'error');
+          return;
+        }
+
+        const reqOpts = opts.forceAccountPicker
+          ? { prompt: 'select_account' }
+          : (state.googleUser && state.googleUser.email)
+            ? { prompt: '', hint: state.googleUser.email }
+            : { prompt: 'consent' };
+
+        gLastError = '';
+        gSyncState = 'signing_in';
+        renderGoogleUI();
+
+        // Call requestAccessToken synchronously when GIS is already preloaded (prevents mobile/Safari popup blocking)
+        const syncClient = getOrInitTokenClient(cid);
+        if (syncClient) {
+          try {
+            syncClient.requestAccessToken(reqOpts);
+          } catch (err) {
+            gSyncState = 'error';
+            gLastError = err.message || 'Unable to open Google Sign-In popup.';
+            renderGoogleUI();
+            toast(gLastError, 'error');
+          }
+          return;
+        }
+
+        ensureGisLoaded().then(() => {
+          const client = getOrInitTokenClient(cid);
+          if (!client) throw new Error('Google Sign-In client could not initialize.');
+          client.requestAccessToken(reqOpts);
+        }).catch(err => {
+          gSyncState = 'error';
+          gLastError = err.message || 'Unable to start Google Sign-In.';
+          renderGoogleUI();
+          toast(gLastError, 'error');
+        });
+      }
+
+      // Eagerly initialize GIS client once preloaded script finishes
+      ensureGisLoaded().then(() => {
+        const cid = getActiveClientId();
+        if (isValidGoogleClientId(cid)) getOrInitTokenClient(cid);
+      }).catch(() => {});
 
       // =====================================================
       // CORE ACCOUNTING & TIME RANGE ENGINE
@@ -1064,44 +1346,98 @@
         document.getElementById('nav-lbl-account').textContent = t('navAccount');
         document.getElementById('acc-google-heading').textContent = t('accGoogleHeading');
         document.getElementById('acc-google-sub').textContent = t('accGoogleSub');
-        document.getElementById('lbl-btn-google').textContent = t('signInGoogle');
-        document.getElementById('origin-display').textContent = window.location.origin || 'https://legend1hhh.github.io';
+        document.getElementById('lbl-btn-google').textContent = gSyncState === 'signing_in' ? t('signingInGoogle') : t('signInGoogle');
+        document.getElementById('lbl-setup-google-hint').textContent = t('setupGoogleHint');
+        document.getElementById('lbl-btn-setup-google').textContent = gSyncState === 'signing_in' ? t('signingInGoogle') : t('setupGoogleBtn');
+        document.getElementById('btn-back-setup').textContent = t('backToSetup');
+        document.getElementById('origin-display').textContent = getDisplayOrigin();
       }
 
       function renderGoogleUI() {
         const u = state.googleUser;
+        const connected = Boolean(u && hasValidToken());
+        const isSigningIn = gSyncState === 'signing_in';
+        const isSyncing = gSyncState === 'syncing';
+        const hdrAvatar = document.getElementById('hdr-g-avatar');
         const hdrLbl = document.getElementById('hdr-g-label');
         const pill = document.getElementById('sync-status-pill');
         const outBox = document.getElementById('google-signed-out');
+        const recBox = document.getElementById('google-reconnect');
         const inBox = document.getElementById('google-signed-in');
+        const btnSignIn = document.getElementById('btn-google-signin');
+        const btnSetupGoogle = document.getElementById('btn-setup-google');
+        const btnReconnect = document.getElementById('btn-google-reconnect');
+        const originWarn = document.getElementById('google-origin-warn');
+        const diagBox = document.getElementById('google-diag');
 
-        if (u && gAccessToken) {
-          const isSyncing = gSyncState === 'syncing';
-          hdrLbl.textContent = isSyncing ? 'Syncing…' : 'Synced ✓';
-          hdrLbl.className = isSyncing ? 'c-primary' : 'c-success';
-          pill.textContent = isSyncing ? 'Syncing…' : 'Synced ✓';
-          pill.className = 'badge ' + (isSyncing ? 'b-primary' : 'b-success');
-          outBox.classList.add('hidden'); inBox.classList.remove('hidden');
+        // Origin protocol check
+        if (!isValidOAuthOrigin()) {
+          originWarn.textContent = 'Google Sign-In cannot run from file://. Open this app via HTTPS (GitHub Pages) or localhost.';
+          originWarn.classList.remove('hidden');
+        } else {
+          originWarn.classList.add('hidden');
+        }
+
+        // Last OAuth / Drive diagnostic banner
+        if (gLastError) {
+          diagBox.textContent = gLastError;
+          diagBox.className = 'banner ' + (gSyncState === 'error' ? 'b-danger' : 'b-warning');
+        } else {
+          diagBox.classList.add('hidden');
+        }
+
+        // Button busy states
+        btnSignIn.disabled = isSigningIn;
+        btnSetupGoogle.disabled = isSigningIn;
+        if (btnReconnect) btnReconnect.disabled = isSigningIn;
+        document.getElementById('lbl-btn-google').textContent = isSigningIn ? t('signingInGoogle') : t('signInGoogle');
+        document.getElementById('lbl-btn-setup-google').textContent = isSigningIn ? t('signingInGoogle') : t('setupGoogleBtn');
+
+        // Reset inline pill styles before applying classes
+        pill.style.background = '';
+        pill.style.color = '';
+
+        if (connected) {
+          hdrAvatar.innerHTML = u.picture
+            ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
+            : `<span style="font-size:11px;font-weight:800;color:#111;">${esc((u.name || 'G').slice(0, 1).toUpperCase())}</span>`;
+          hdrLbl.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Err' : 'Synced ✓');
+          hdrLbl.className = isSyncing ? 'c-primary' : (gSyncState === 'error' ? 'c-danger' : 'c-success');
+          pill.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Error' : 'Synced ✓');
+          pill.className = 'badge ' + (isSyncing ? 'b-primary' : (gSyncState === 'error' ? 'b-danger' : 'b-success'));
+          outBox.classList.add('hidden'); recBox.classList.add('hidden'); inBox.classList.remove('hidden');
           const av = document.getElementById('g-avatar-wrap');
           av.innerHTML = u.picture ? `<img src="${esc(u.picture)}" alt="" style="width:100%;height:100%;object-fit:cover;" />` : esc((u.name || 'G').slice(0, 1).toUpperCase());
           document.getElementById('g-name').textContent = u.name || 'Google Account';
           document.getElementById('g-email').textContent = u.email || '';
           document.getElementById('g-last-sync').textContent = state.lastSyncAt ? `Last synced: ${fmtBdtTime(new Date(state.lastSyncAt))}` : 'Connected';
-        } else if (u && !gAccessToken) {
-          hdrLbl.textContent = 'Reconnect';
+        } else if (u && !connected) {
+          hdrAvatar.innerHTML = u.picture
+            ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
+            : GOOGLE_G_SVG;
+          hdrLbl.textContent = isSigningIn ? 'Signing in…' : 'Reconnect';
           hdrLbl.className = 'c-primary';
-          pill.textContent = 'Tap Sign in';
-          pill.className = 'badge b-warning';
-          outBox.classList.remove('hidden'); inBox.classList.add('hidden');
+          pill.textContent = isSigningIn ? 'Signing in…' : 'Reconnect';
+          pill.className = 'badge ' + (isSigningIn ? 'b-primary' : 'b-warning');
+          outBox.classList.add('hidden'); inBox.classList.add('hidden'); recBox.classList.remove('hidden');
+          const rav = document.getElementById('gr-avatar-wrap');
+          rav.innerHTML = u.picture ? `<img src="${esc(u.picture)}" alt="" style="width:100%;height:100%;object-fit:cover;" />` : esc((u.name || 'G').slice(0, 1).toUpperCase());
+          document.getElementById('gr-name').textContent = u.name || 'Google Account';
+          document.getElementById('gr-email').textContent = u.email || '';
         } else {
-          hdrLbl.textContent = state.lang === 'bn' ? 'সাইন ইন' : 'Sign in';
-          hdrLbl.className = '';
-          pill.textContent = 'Local Only';
-          pill.className = 'badge';
-          pill.style.background = 'var(--subtle)'; pill.style.color = 'var(--muted)';
-          outBox.classList.remove('hidden'); inBox.classList.add('hidden');
+          hdrAvatar.innerHTML = GOOGLE_G_SVG;
+          hdrLbl.textContent = isSigningIn ? 'Signing in…' : (state.lang === 'bn' ? 'সাইন ইন' : 'Sign in');
+          hdrLbl.className = isSigningIn ? 'c-primary' : '';
+          pill.textContent = isSigningIn ? 'Signing in…' : (isValidGoogleClientId(getActiveClientId()) ? 'Ready' : 'Setup Needed');
+          pill.className = 'badge' + (isSigningIn ? ' b-primary' : (isValidGoogleClientId(getActiveClientId()) ? ' b-primary' : ''));
+          if (!isSigningIn && !isValidGoogleClientId(getActiveClientId())) {
+            pill.style.background = 'var(--subtle)'; pill.style.color = 'var(--muted)';
+          }
+          outBox.classList.remove('hidden'); recBox.classList.add('hidden'); inBox.classList.add('hidden');
         }
-        document.getElementById('inp-google-cid').value = state.googleClientId || '';
+
+        const cidInp = document.getElementById('inp-google-cid');
+        if (document.activeElement !== cidInp) cidInp.value = state.googleClientId || '';
       }
 
       function renderDigitOption() {
@@ -1159,12 +1495,22 @@
       function render() {
         applyTheme(); applyText(); renderGoogleUI();
         const setupEl = document.getElementById('setup-card'), workEl = document.getElementById('workspace'), navEl = document.getElementById('bottom-nav');
+        const backSetupBtn = document.getElementById('btn-back-setup');
+        if (!state.started && preSetupAccount) {
+          setupEl.classList.add('hidden'); workEl.classList.remove('hidden'); navEl.classList.add('hidden');
+          document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('hidden', v.id !== 'view-account'));
+          backSetupBtn.classList.remove('hidden');
+          return;
+        }
+        backSetupBtn.classList.add('hidden');
         if (!state.started || editingStart) {
           setupEl.classList.remove('hidden'); workEl.classList.add('hidden'); navEl.classList.add('hidden');
           document.getElementById('btn-cancel-edit').classList.toggle('hidden', !editingStart);
           document.getElementById('demo-row').classList.toggle('hidden', editingStart);
+          document.getElementById('setup-google-box').classList.toggle('hidden', editingStart);
           updateStartPreview(); return;
         }
+        preSetupAccount = false;
         setupEl.classList.add('hidden'); workEl.classList.remove('hidden'); navEl.classList.remove('hidden');
         document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('hidden', v.id !== 'view-' + activeNav));
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === activeNav));
@@ -1306,7 +1652,20 @@
       // Bindings
       document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { activeNav = b.dataset.nav; render(); }));
       document.getElementById('btn-go-reports').addEventListener('click', () => { activeNav = 'reports'; render(); });
-      document.getElementById('btn-hdr-google').addEventListener('click', () => { if (state.started) { activeNav = 'account'; render(); } else toast('Start balances first, then open Account tab.', 'warning'); });
+      document.getElementById('btn-hdr-google').addEventListener('click', () => {
+        if (!state.started) {
+          if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) startGoogleSignIn();
+          else openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+          return;
+        }
+        if (activeNav === 'account' && !hasValidToken()) startGoogleSignIn();
+        else { activeNav = 'account'; render(); }
+      });
+      document.getElementById('btn-setup-google').addEventListener('click', () => {
+        if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) startGoogleSignIn();
+        else openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+      });
+      document.getElementById('btn-back-setup').addEventListener('click', () => { preSetupAccount = false; render(); });
       document.getElementById('btn-lang').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'bn' : 'en'; save(true); render(); });
       document.getElementById('btn-theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(true); applyTheme(); });
       ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash'].forEach(id => document.getElementById(id).addEventListener('input', updateStartPreview));
@@ -1357,13 +1716,28 @@
         save(); render();
         toast(`${wName(activeWallet)} ${mode === 'cash_out' ? t('cashOut') : t('cashIn')} ${fmt(amt)}${rawDigits ? ' (•••' + rawDigits + ')' : ''} saved!`, 'success');
       });
-      document.getElementById('btn-undo').addEventListener('click', () => { if (!state.entries.length) return; state.entries.pop(); save(); render(); toast('Undone last entry.', 'warning'); });
+      document.getElementById('btn-undo').addEventListener('click', () => {
+        if (!state.entries.length) return;
+        const removed = state.entries.pop();
+        if (removed && removed.id) state.deletedIds[removed.id] = Date.now();
+        save(); render(); toast('Undone last entry.', 'warning');
+      });
 
       function handleDelete(e) {
         const btn = e.target.closest('[data-del]'); if (!btn) return;
         const idx = state.entries.findIndex(x => x.id === btn.dataset.del); if (idx < 0) return;
-        deletedBackup = { item: state.entries[idx], idx }; state.entries.splice(idx, 1); save(); render();
-        toast('Entry deleted.', 'warning', 'Undo', () => { if (deletedBackup) { state.entries.splice(deletedBackup.idx, 0, deletedBackup.item); deletedBackup = null; save(); render(); } });
+        const removed = state.entries[idx];
+        deletedBackup = { item: removed, idx };
+        state.entries.splice(idx, 1);
+        if (removed && removed.id) state.deletedIds[removed.id] = Date.now();
+        save(); render();
+        toast('Entry deleted.', 'warning', 'Undo', () => {
+          if (deletedBackup) {
+            state.entries.splice(deletedBackup.idx, 0, deletedBackup.item);
+            if (deletedBackup.item && deletedBackup.item.id) delete state.deletedIds[deletedBackup.item.id];
+            deletedBackup = null; save(); render();
+          }
+        });
       }
       document.getElementById('tx-log').addEventListener('click', handleDelete);
       document.getElementById('home-recent').addEventListener('click', handleDelete);
@@ -1394,25 +1768,71 @@
         else { box.classList.remove('hidden'); ta.select(); }
       });
 
+      function signOutGoogle() {
+        clearTimeout(gSyncDebounce);
+        gSyncDebounce = null;
+        const tok = gAccessToken;
+        if (tok && gisReady() && window.google.accounts.oauth2.revoke) {
+          try { window.google.accounts.oauth2.revoke(tok, () => {}); } catch (e) {}
+        }
+        gAccessToken = null; gTokenExpiresAt = 0; gDriveFileId = null; gSyncState = 'idle'; gLastError = '';
+        state.googleUser = null; state.lastSyncAt = null;
+        save(true); renderGoogleUI(); toast('Signed out of Google.', 'warning');
+      }
+
       // Google Account Controls
       document.getElementById('btn-toggle-cid').addEventListener('click', () => document.getElementById('cid-panel').classList.toggle('hidden'));
       document.getElementById('btn-copy-origin').addEventListener('click', () => {
-        const orig = window.location.origin || 'https://legend1hhh.github.io';
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orig).then(() => toast('Origin copied: ' + orig, 'success'));
+        const orig = getDisplayOrigin();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orig).then(() => toast('Origin copied: ' + orig, 'success')).catch(() => toast('Copy this origin: ' + orig, 'warning'));
+        else toast('Copy this origin: ' + orig, 'warning');
       });
       document.getElementById('btn-save-cid').addEventListener('click', () => {
-        state.googleClientId = document.getElementById('inp-google-cid').value.trim();
-        save(true);
-        toast('Google Client ID saved! Now tap Sign in with Google.', 'success');
-      });
-      document.getElementById('btn-google-signin').addEventListener('click', startGoogleSignIn);
-      document.getElementById('btn-sync-now').addEventListener('click', () => { if (gAccessToken) uploadToDrive(); else startGoogleSignIn(); });
-      document.getElementById('btn-google-signout').addEventListener('click', () => {
-        if (gAccessToken && window.google && window.google.accounts && window.google.accounts.oauth2) {
-          try { window.google.accounts.oauth2.revoke(gAccessToken); } catch (e) {}
+        const val = document.getElementById('inp-google-cid').value.trim();
+        if (val && !isValidGoogleClientId(val)) {
+          gLastError = 'Invalid Google OAuth Client ID. It should look like 1234567890-xxxx.apps.googleusercontent.com';
+          renderGoogleUI();
+          toast(gLastError, 'error');
+          return;
         }
-        gAccessToken = null; gDriveFileId = null; gSyncState = 'idle'; state.googleUser = null;
-        save(true); renderGoogleUI(); toast('Signed out of Google.', 'warning');
+        state.googleClientId = val;
+        gTokenClient = null;
+        gTokenClientId = null;
+        gLastError = '';
+        save(true);
+        if (val) {
+          ensureGisLoaded().then(() => getOrInitTokenClient(val)).catch(() => {});
+          renderGoogleUI();
+          toast('Google Client ID saved! Now tap Sign in with Google.', 'success');
+        } else {
+          renderGoogleUI();
+          toast('Google Client ID cleared.', 'warning');
+        }
+      });
+      document.getElementById('btn-clear-cid').addEventListener('click', () => {
+        document.getElementById('inp-google-cid').value = '';
+        state.googleClientId = '';
+        gTokenClient = null;
+        gTokenClientId = null;
+        gLastError = '';
+        save(true);
+        renderGoogleUI();
+        toast('Google Client ID cleared.', 'warning');
+      });
+      document.getElementById('btn-google-signin').addEventListener('click', () => startGoogleSignIn());
+      document.getElementById('btn-google-reconnect').addEventListener('click', () => startGoogleSignIn());
+      document.getElementById('btn-google-switch').addEventListener('click', () => startGoogleSignIn({ forceAccountPicker: true }));
+      document.getElementById('btn-google-forget').addEventListener('click', signOutGoogle);
+      document.getElementById('btn-sync-now').addEventListener('click', () => { if (hasValidToken()) uploadToDrive(); else startGoogleSignIn(); });
+      document.getElementById('btn-google-signout').addEventListener('click', signOutGoogle);
+
+      // Flush pending debounced upload when user switches tabs/apps
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && gSyncDebounce && hasValidToken()) {
+          clearTimeout(gSyncDebounce);
+          gSyncDebounce = null;
+          uploadToDrive();
+        }
       });
 
       // Local JSON Backup & Restore
@@ -1441,11 +1861,26 @@
       document.getElementById('btn-wipe-yes').addEventListener('click', () => {
         const lang = state.lang, theme = state.theme, dm = state.digitMode, cid = state.googleClientId, u = state.googleUser;
         state = freshState(); state.lang = lang; state.theme = theme; state.digitMode = dm; state.googleClientId = cid; state.googleUser = u;
-        activeNav = 'home'; searchQuery = '';
+        state.clearedAt = Date.now();
+        activeNav = 'home'; preSetupAccount = false; searchQuery = '';
         ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash', 'inp-search'].forEach(id => { document.getElementById(id).value = ''; });
         document.getElementById('wipe-confirm').classList.add('hidden');
         save(); render(); toast('All data cleared.', 'warning');
       });
+
+      // Optional URL ?client_id=... bootstrap for sharing a configured link
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlCid = (params.get('client_id') || '').trim();
+        if (urlCid && isValidGoogleClientId(urlCid)) {
+          state.googleClientId = urlCid;
+          save(true);
+          ensureGisLoaded().then(() => getOrInitTokenClient(urlCid)).catch(() => {});
+          params.delete('client_id');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch (e) {}
 
       setInterval(updateHeaderClock, 30000);
       render();
