@@ -1,0 +1,30 @@
+{
+  "name": "bkash-nagad-calc-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bkash-nagad-calc-db",
+      "database_id": "158b1e10-cf6b-477e-bedf-5971c539a83b"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://nahlshop10-art.github.io,http://localhost:8080,http://127.0.0.1:8080",
+    "GOOGLE_CLIENT_ID": ""
+  }
+  // Secret binding set via `wrangler secret put JWT_SECRET` (never stored in version control)
+}
