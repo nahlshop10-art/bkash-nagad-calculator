@@ -751,6 +751,36 @@
     .status-indicator.is-syncing .status-dot { background: var(--primary); }
     .status-indicator.is-error { color: var(--danger); }
     .status-indicator.is-error .status-dot { background: var(--danger); }
+    .status-indicator.is-warning { color: var(--warning); }
+    .status-indicator.is-warning .status-dot { background: var(--warning); }
+
+    /* Local Storage Vault Drawer & Rows */
+    .vault-stats {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.45;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .vault-drawer {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+      padding: 4px 0 8px;
+    }
+    .vault-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .vault-item:last-child { border-bottom: none; padding-bottom: 2px; }
+    .vault-item-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .vault-item-title { font-size: var(--text-sm); font-weight: 700; color: var(--text); line-height: 1.3; }
+    .vault-item-meta { font-size: var(--text-sm); color: var(--muted); line-height: 1.35; }
 
     .auth-seg-btn {
       border: 1px solid transparent;
@@ -887,6 +917,7 @@
 
     .c-success { color: var(--success); }
     .c-danger { color: var(--danger); }
+    .c-warning { color: var(--warning); }
     .c-primary { color: var(--primary); }
     .c-muted { color: var(--muted); }
 
@@ -1339,9 +1370,38 @@
           </div>
         </section>
 
+        <!-- Local Storage Vault Card -->
+        <section id="local-vault-card" class="card">
+          <div class="row-between" style="align-items:center;">
+            <h3 id="vault-heading" class="card-title">Local storage vault</h3>
+            <span id="local-vault-status" class="status-indicator is-synced"><span class="status-dot" aria-hidden="true"></span><span>Saved locally</span></span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;">
+            <div id="local-vault-stats" class="vault-stats tabular">localStorage + IndexedDB · 0 records · 0 snapshots · ~1 KB</div>
+
+            <div class="settings-list">
+              <div class="settings-row">
+                <span id="lbl-vault-snaps" class="settings-label">Auto snapshots</span>
+                <div class="row" style="gap:8px;flex-wrap:nowrap;">
+                  <button id="btn-save-snapshot" type="button" class="btn" style="min-height:36px;padding:6px 12px;">Save now</button>
+                  <button id="btn-toggle-snapshots" type="button" class="link-btn">View (0)</button>
+                </div>
+              </div>
+              <div id="snapshot-list" class="vault-drawer hidden"></div>
+
+              <div class="settings-row" style="border-bottom:none;padding-bottom:2px;">
+                <span id="lbl-vault-audit" class="settings-label">Activity log</span>
+                <button id="btn-toggle-audit" type="button" class="link-btn">View (0)</button>
+              </div>
+              <div id="audit-log-list" class="vault-drawer hidden" style="border-top:1px solid var(--border);border-bottom:none;padding-bottom:0;"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- Clean Divided Settings & Backup Card -->
         <section class="card">
-          <h3 class="card-title">Settings &amp; backup</h3>
+          <h3 id="settings-heading" class="card-title">Settings &amp; backup</h3>
           <div class="settings-list">
             <div class="settings-row">
               <span class="settings-label">Language (ভাষা)</span>
@@ -1350,6 +1410,10 @@
             <div class="settings-row">
               <span class="settings-label">Appearance</span>
               <button id="btn-theme" type="button" class="btn" style="min-height:36px;padding:6px 14px;">Light mode</button>
+            </div>
+            <div class="settings-row">
+              <span id="lbl-export-csv" class="settings-label">Spreadsheet export</span>
+              <button id="btn-export-csv" type="button" class="link-btn">Export CSV</button>
             </div>
             <div class="settings-row">
               <span class="settings-label">Local backup</span>
@@ -1443,7 +1507,12 @@
           lblAuthName: 'Shop or your name (optional)', lblAuthEmail: 'Email address', lblAuthPass: 'Password (min 6 characters)',
           btnLogin: 'Sign in', btnRegister: 'Create free cloud account',
           signingIn: 'Signing in…', creatingAccount: 'Creating account…', syncNow: 'Sync now',
-          fromDate: 'From date', toDate: 'To date'
+          fromDate: 'From date', toDate: 'To date',
+          vaultHeading: 'Local storage vault', vaultProtected: 'Protected', vaultSaved: 'Saved locally',
+          vaultSnaps: 'Auto snapshots', vaultSaveNow: 'Save now', vaultAudit: 'Activity log',
+          vaultView: 'View', vaultHide: 'Hide', vaultRestore: 'Restore',
+          vaultNoSnaps: 'No local snapshots yet.', vaultNoAudit: 'No recorded activity yet.',
+          settingsHeading: 'Settings & backup', lblExportCsv: 'Spreadsheet export', btnExportCsv: 'Export CSV'
         },
         bn: {
           title: 'বিকাশ ও নগদ', langBtn: 'EN',
@@ -1469,9 +1538,19 @@
           lblAuthName: 'দোকান বা আপনার নাম (ঐচ্ছিক)', lblAuthEmail: 'ইমেইল এড্রেস', lblAuthPass: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',
           btnLogin: 'সাইন ইন করুন', btnRegister: 'ফ্রি ক্লাউড একাউন্ট খুলুন',
           signingIn: 'সাইন ইন হচ্ছে…', creatingAccount: 'একাউন্ট তৈরি হচ্ছে…', syncNow: 'এখনই সিঙ্ক করুন',
-          fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ'
+          fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ',
+          vaultHeading: 'লোকাল স্টোরেজ ভল্ট', vaultProtected: 'সুরক্ষিত', vaultSaved: 'লোকালে সেভ করা',
+          vaultSnaps: 'অটো স্ন্যাপশট', vaultSaveNow: 'সেভ করুন', vaultAudit: 'অ্যাক্টিভিটি লগ',
+          vaultView: 'দেখুন', vaultHide: 'লুকান', vaultRestore: 'রিস্টোর',
+          vaultNoSnaps: 'এখনো কোনো লোকাল স্ন্যাপশট নেই।', vaultNoAudit: 'এখনো কোনো অ্যাক্টিভিটি রেকর্ড নেই।',
+          settingsHeading: 'সেটিংস ও ব্যাকআপ', lblExportCsv: 'স্প্রেডশিট এক্সপোর্ট', btnExportCsv: 'CSV ডাউনলোড'
         }
       };
+
+      const VAULT_DB_NAME = 'bkash_nagad_vault_v1';
+      const VAULT_DB_VER = 1;
+      const MAX_SNAPSHOTS = 15;
+      const MAX_AUDIT_LOG = 200;
 
       function todayStr() { return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Dhaka' }).format(new Date()); }
       function fmtBdtDate(d) { return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dhaka' }).format(d); }
@@ -1487,17 +1566,71 @@
       }
       function entryDayKey(s) { return s.dayKey || (s.ts ? dayKeyFromDate(new Date(s.ts)) : todayStr()); }
       function entryDateTime(s) { return s.ts ? `${fmtBdtDate(new Date(s.ts))} · ${fmtBdtTime(new Date(s.ts))}` : `${s.date || fmtDayKey(entryDayKey(s))} · ${s.time || ''}`; }
+      function makeDeviceId() { return 'dev_' + Math.random().toString(36).slice(2, 10); }
 
-      const freshState = () => ({
+      const freshUi = () => ({
+        activeNav: 'home', activeWallet: 'bkash', mode: 'cash_out',
+        activeRange: 'today', customFrom: todayStr(), customTo: todayStr(), filter: 'all'
+      });
+      const freshDraft = () => ({ amount: '', digits: '', note: '', updatedAt: 0 });
+      const freshState = (existingDeviceId) => ({
+        schemaVersion: 6,
+        deviceId: existingDeviceId || makeDeviceId(),
         lang: 'en', theme: 'dark', digitMode: 3, started: false,
-        startBkash: 0, startNagad: 0, startCash: 0, entries: [],
-        deletedIds: {}, clearedAt: 0,
-        authToken: '', cloudUser: null, ownerUserId: '', lastSyncAt: null, updatedAt: Date.now()
+        startBkash: 0, startNagad: 0, startCash: 0,
+        startUpdatedAt: 0, ledgerUpdatedAt: 0,
+        entries: [], deletedIds: {}, clearedAt: 0,
+        authToken: '', cloudUser: null, ownerUserId: '',
+        lastSyncAt: null, lastLocalSaveAt: 0, lastServerUpdatedAt: 0, pendingSync: false,
+        updatedAt: 0,
+        auditLog: [],
+        ui: freshUi(),
+        draft: freshDraft()
       });
 
-      let state = load(), activeNav = 'home', activeWallet = 'bkash', mode = 'cash_out';
+      function normalizeState(raw, fallbackDeviceId) {
+        const base = freshState(fallbackDeviceId);
+        if (!raw || typeof raw !== 'object') return base;
+        const s = Object.assign(base, raw);
+        s.schemaVersion = 6;
+        if (!s.deviceId || typeof s.deviceId !== 'string') s.deviceId = fallbackDeviceId || makeDeviceId();
+        if (!Array.isArray(s.entries)) s.entries = [];
+        if (!s.deletedIds || typeof s.deletedIds !== 'object') s.deletedIds = {};
+        if (!Number.isFinite(Number(s.clearedAt))) s.clearedAt = 0;
+        if (typeof s.authToken !== 'string') s.authToken = '';
+        if (typeof s.ownerUserId !== 'string') s.ownerUserId = '';
+        s.startBkash = Number(s.startBkash) || 0;
+        s.startNagad = Number(s.startNagad) || 0;
+        s.startCash = Number(s.startCash) || 0;
+        s.started = Boolean(s.started);
+        // Backwards-compatible migration from v4/v5 timestamps
+        const legacyUpd = Number(raw.updatedAt) || 0;
+        if (s.started || s.entries.length > 0) {
+          s.startUpdatedAt = Number(raw.startUpdatedAt) || legacyUpd || 0;
+          s.ledgerUpdatedAt = Number(raw.ledgerUpdatedAt) || legacyUpd || 0;
+        } else {
+          s.startUpdatedAt = Number(raw.startUpdatedAt) || 0;
+          s.ledgerUpdatedAt = Number(raw.ledgerUpdatedAt) || 0;
+        }
+        s.updatedAt = Math.max(s.startUpdatedAt || 0, s.ledgerUpdatedAt || 0);
+        s.lastLocalSaveAt = Number(s.lastLocalSaveAt) || 0;
+        s.lastServerUpdatedAt = Number(s.lastServerUpdatedAt) || 0;
+        s.pendingSync = Boolean(s.pendingSync);
+        s.auditLog = Array.isArray(s.auditLog) ? s.auditLog.slice(-MAX_AUDIT_LOG) : [];
+        s.ui = Object.assign(freshUi(), (raw.ui && typeof raw.ui === 'object') ? raw.ui : {});
+        s.draft = Object.assign(freshDraft(), (raw.draft && typeof raw.draft === 'object') ? raw.draft : {});
+        return s;
+      }
+
+      let localStorageHadValidData = false;
+      let state = load();
+      let activeNav = 'home', activeWallet = 'bkash', mode = 'cash_out';
       let activeRange = 'today', customFrom = todayStr(), customTo = todayStr(), filter = 'all', searchQuery = '';
-      let editingStart = false, preSetupAccount = false, deletedBackup = null, toastTimer = null;
+      let editingStart = false, preSetupAccount = false, deletedBackup = null, toastTimer = null, draftTimer = null;
+
+      // Local Vault runtime state
+      let storagePersisted = false, cachedSnapshots = [], snapshotsOpen = false, auditOpen = false;
+      let lastDailySnapDay = '', lastAutoPullAt = 0;
 
       // Real Cloudflare Workers + D1 Cloud Auth & Sync runtime state
       let syncState = 'idle', syncDebounce = null, cloudLastError = '', authFormMode = 'login';
@@ -1510,24 +1643,393 @@
       function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
       function t(k) { return (T[state.lang] && T[state.lang][k]) || T.en[k] || k; }
       function wName(w) { return w === 'bkash' ? (state.lang === 'bn' ? 'বিকাশ' : 'bKash') : w === 'nagad' ? (state.lang === 'bn' ? 'নগদ' : 'Nagad') : (state.lang === 'bn' ? 'হাতে নগদ' : 'Real Cash'); }
+
       function load() {
         try {
           const r = localStorage.getItem(STORE_KEY);
           if (r) {
-            const parsed = Object.assign(freshState(), JSON.parse(r));
-            if (!parsed.deletedIds || typeof parsed.deletedIds !== 'object') parsed.deletedIds = {};
-            if (!Number.isFinite(Number(parsed.clearedAt))) parsed.clearedAt = 0;
-            if (typeof parsed.authToken !== 'string') parsed.authToken = '';
+            const raw = JSON.parse(r);
+            const parsed = normalizeState(raw);
+            if (parsed.started || parsed.entries.length > 0 || parsed.authToken) localStorageHadValidData = true;
             return parsed;
           }
-        } catch (e) {}
+        } catch (e) {
+          localStorageHadValidData = false;
+        }
         return freshState();
       }
+
       function isSignedIn() { return Boolean(state.authToken && state.cloudUser); }
-      function save(skipCloud) {
-        state.updatedAt = Date.now();
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (!skipCloud && isSignedIn()) scheduleCloudPush();
+
+      function syncUiToState() {
+        state.ui = {
+          activeNav,
+          activeWallet,
+          mode,
+          activeRange,
+          customFrom,
+          customTo,
+          filter
+        };
+      }
+
+      function restoreUiFromState(restoreInputs) {
+        const u = (state && state.ui) || freshUi();
+        const validNavs = ['home', 'reports', 'account'];
+        const validWallets = ['bkash', 'nagad'];
+        const validModes = ['cash_out', 'cash_in'];
+        const validRanges = ['today', '3d', '7d', '15d', '30d', '60d', '3m', '6m', '1y', 'lifetime', 'custom'];
+        const validFilters = ['all', 'bkash', 'nagad', 'cash_out', 'cash_in'];
+        if (validNavs.includes(u.activeNav)) activeNav = u.activeNav;
+        if (validWallets.includes(u.activeWallet)) activeWallet = u.activeWallet;
+        if (validModes.includes(u.mode)) mode = u.mode;
+        if (validRanges.includes(u.activeRange)) activeRange = u.activeRange;
+        if (typeof u.customFrom === 'string' && u.customFrom) customFrom = u.customFrom;
+        if (typeof u.customTo === 'string' && u.customTo) customTo = u.customTo;
+        if (validFilters.includes(u.filter)) filter = u.filter;
+        if (restoreInputs && state && state.draft) {
+          const amtEl = document.getElementById('inp-amount');
+          const digEl = document.getElementById('inp-digits');
+          const noteEl = document.getElementById('inp-note');
+          if (amtEl && typeof state.draft.amount === 'string') amtEl.value = state.draft.amount;
+          if (digEl && typeof state.draft.digits === 'string') digEl.value = state.draft.digits;
+          if (noteEl && typeof state.draft.note === 'string') noteEl.value = state.draft.note;
+        }
+      }
+
+      function computeBalancesFor(src) {
+        let bkash = r2(src.startBkash), nagad = r2(src.startNagad), cash = r2(src.startCash);
+        const list = Array.isArray(src.entries) ? src.entries : [];
+        for (const e of list) {
+          const amt = r2(e.amount);
+          if (e.kind === 'cash_out') {
+            if (e.wallet === 'nagad') { nagad = r2(nagad + amt); cash = r2(cash - amt); }
+            else { bkash = r2(bkash + amt); cash = r2(cash - amt); }
+          } else if (e.kind === 'cash_in') {
+            if (e.wallet === 'nagad') { nagad = r2(nagad - amt); cash = r2(cash + amt); }
+            else { bkash = r2(bkash - amt); cash = r2(cash + amt); }
+          } else if (e.kind === 'add_money') {
+            if (e.wallet === 'bkash') bkash = r2(bkash + amt);
+            else if (e.wallet === 'nagad') nagad = r2(nagad + amt);
+            else cash = r2(cash + amt);
+          } else if (e.kind === 'set_balance') {
+            bkash = r2(e.newBkash); nagad = r2(e.newNagad); cash = r2(e.newCash);
+          }
+        }
+        return { bkash, nagad, cash, totalNow: r2(bkash + nagad + cash) };
+      }
+
+      function writeLocalStorageSafe(obj) {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+          return true;
+        } catch (err) {
+          if (err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014)) {
+            if (Array.isArray(obj.auditLog) && obj.auditLog.length > 40) {
+              obj.auditLog = obj.auditLog.slice(-40);
+              try {
+                localStorage.setItem(STORE_KEY, JSON.stringify(obj));
+                return true;
+              } catch (e2) {}
+            }
+          }
+          return false;
+        }
+      }
+
+      // =====================================================
+      // DUAL-ENGINE LOCAL STORAGE VAULT (localStorage + IndexedDB)
+      // =====================================================
+      const LocalVault = (() => {
+        let dbPromise = null;
+
+        function open() {
+          if (dbPromise) return dbPromise;
+          dbPromise = new Promise((resolve) => {
+            if (typeof indexedDB === 'undefined') return resolve(null);
+            try {
+              const req = indexedDB.open(VAULT_DB_NAME, VAULT_DB_VER);
+              req.onupgradeneeded = (ev) => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains('current')) db.createObjectStore('current');
+                if (!db.objectStoreNames.contains('snapshots')) {
+                  const s = db.createObjectStore('snapshots', { keyPath: 'id' });
+                  s.createIndex('ts', 'ts', { unique: false });
+                }
+              };
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => resolve(null);
+            } catch (e) {
+              resolve(null);
+            }
+          });
+          return dbPromise;
+        }
+
+        async function writeCurrent(stateObj) {
+          const db = await open();
+          if (!db) return false;
+          let clone;
+          try { clone = JSON.parse(JSON.stringify(stateObj)); } catch (e) { return false; }
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction('current', 'readwrite');
+              tx.objectStore('current').put(clone, 'latest');
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) { resolve(false); }
+          });
+        }
+
+        async function readCurrent() {
+          const db = await open();
+          if (!db) return null;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction('current', 'readonly');
+              const req = tx.objectStore('current').get('latest');
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        }
+
+        async function listSnapshots() {
+          const db = await open();
+          if (!db) { cachedSnapshots = []; return []; }
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction('snapshots', 'readonly');
+              const req = tx.objectStore('snapshots').getAll();
+              req.onsuccess = () => {
+                const items = Array.isArray(req.result) ? req.result : [];
+                items.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+                cachedSnapshots = items;
+                resolve(items);
+              };
+              req.onerror = () => resolve(cachedSnapshots);
+            } catch (e) { resolve(cachedSnapshots); }
+          });
+        }
+
+        async function getSnapshot(snapId) {
+          const db = await open();
+          if (!db) return cachedSnapshots.find(s => s.id === snapId) || null;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction('snapshots', 'readonly');
+              const req = tx.objectStore('snapshots').get(snapId);
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        }
+
+        async function saveSnapshot(reason, customStateObj) {
+          const db = await open();
+          const src = customStateObj || state;
+          const bal = computeBalancesFor(src);
+          const now = new Date(), ts = now.getTime();
+          let stateData;
+          try {
+            stateData = {
+              schemaVersion: 6,
+              started: Boolean(src.started),
+              startBkash: Number(src.startBkash) || 0,
+              startNagad: Number(src.startNagad) || 0,
+              startCash: Number(src.startCash) || 0,
+              startUpdatedAt: Number(src.startUpdatedAt) || 0,
+              ledgerUpdatedAt: Number(src.ledgerUpdatedAt) || 0,
+              entries: JSON.parse(JSON.stringify(src.entries || [])),
+              deletedIds: JSON.parse(JSON.stringify(src.deletedIds || {})),
+              clearedAt: Number(src.clearedAt) || 0
+            };
+          } catch (e) { return null; }
+
+          const snap = {
+            id: 'snap_' + ts.toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+            ts,
+            iso: now.toISOString(),
+            date: fmtBdtDate(now),
+            time: fmtBdtTime(now),
+            dayKey: dayKeyFromDate(now),
+            reason: reason || 'Auto backup',
+            entryCount: stateData.entries.length,
+            totalMoney: bal.totalNow,
+            bkash: bal.bkash,
+            nagad: bal.nagad,
+            cash: bal.cash,
+            stateData
+          };
+          if (!db) {
+            cachedSnapshots = [snap, ...cachedSnapshots].slice(0, MAX_SNAPSHOTS);
+            renderVaultUI();
+            return snap;
+          }
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction('snapshots', 'readwrite');
+              const store = tx.objectStore('snapshots');
+              store.put(snap);
+              const allReq = store.getAll();
+              allReq.onsuccess = () => {
+                const all = Array.isArray(allReq.result) ? allReq.result : [];
+                all.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+                if (all.length > MAX_SNAPSHOTS) {
+                  for (const old of all.slice(MAX_SNAPSHOTS)) {
+                    try { store.delete(old.id); } catch (e) {}
+                  }
+                }
+              };
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) { resolve(false); }
+          });
+          await listSnapshots();
+          renderVaultUI();
+          return snap;
+        }
+
+        async function checkPersistence() {
+          try {
+            if (navigator.storage && navigator.storage.persisted) {
+              let persisted = await navigator.storage.persisted();
+              if (!persisted && navigator.storage.persist) {
+                try { persisted = await navigator.storage.persist(); } catch (e) {}
+              }
+              storagePersisted = Boolean(persisted);
+            }
+          } catch (e) {
+            storagePersisted = false;
+          }
+          return storagePersisted;
+        }
+
+        return { open, writeCurrent, readCurrent, listSnapshots, getSnapshot, saveSnapshot, checkPersistence };
+      })();
+
+      function appendAuditLog(ev) {
+        const ts = Number(ev.ts) || Date.now();
+        const dt = new Date(ts);
+        if (!Array.isArray(state.auditLog)) state.auditLog = [];
+        state.auditLog.push({
+          id: 'aud_' + ts.toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          ts,
+          iso: dt.toISOString(),
+          date: fmtBdtDate(dt),
+          time: fmtBdtTime(dt),
+          deviceId: state.deviceId,
+          action: ev.action || 'ledger_update',
+          summary: ev.summary || 'Ledger updated',
+          beforeTotal: Number.isFinite(Number(ev.beforeTotal)) ? r2(ev.beforeTotal) : null,
+          afterTotal: Number.isFinite(Number(ev.afterTotal)) ? r2(ev.afterTotal) : null
+        });
+        if (state.auditLog.length > MAX_AUDIT_LOG) {
+          state.auditLog = state.auditLog.slice(-MAX_AUDIT_LOG);
+        }
+      }
+
+      // Meta-only persistence: NEVER bumps startUpdatedAt, ledgerUpdatedAt, updatedAt, or pendingSync!
+      function saveMeta() {
+        syncUiToState();
+        state.schemaVersion = 6;
+        state.lastLocalSaveAt = Date.now();
+        writeLocalStorageSafe(state);
+        LocalVault.writeCurrent(state);
+        renderVaultUI();
+      }
+
+      // Ledger persistence: ONLY called on real balance/transaction mutations
+      function saveLedger(opts) {
+        opts = opts || {};
+        const now = Date.now();
+        state.schemaVersion = 6;
+        state.ledgerUpdatedAt = now;
+        if (opts.bumpStart) state.startUpdatedAt = now;
+        state.updatedAt = Math.max(Number(state.ledgerUpdatedAt) || 0, Number(state.startUpdatedAt) || 0);
+        state.lastLocalSaveAt = now;
+        if (isSignedIn() && opts.push !== false) state.pendingSync = true;
+        if (opts.action || opts.reason) {
+          appendAuditLog({
+            ts: now,
+            action: opts.action || 'ledger_update',
+            summary: opts.reason || 'Ledger updated',
+            beforeTotal: opts.beforeTotal,
+            afterTotal: opts.afterTotal
+          });
+        }
+        syncUiToState();
+        writeLocalStorageSafe(state);
+        LocalVault.writeCurrent(state);
+
+        // Daily automatic snapshot on first ledger mutation of a new BDT day
+        const tk = todayStr();
+        if (state.started && lastDailySnapDay !== tk) {
+          lastDailySnapDay = tk;
+          LocalVault.saveSnapshot('Daily auto backup');
+        }
+        if (opts.snapshot) {
+          LocalVault.saveSnapshot(opts.snapshotReason || opts.reason || 'Auto backup');
+        }
+
+        renderVaultUI();
+        if (opts.push !== false && isSignedIn()) scheduleCloudPush();
+      }
+
+      function createEnrichedEntry(fields) {
+        const before = computeAll();
+        const now = new Date();
+        const ts = Number(fields.ts) || now.getTime();
+        const dt = new Date(ts);
+        const entry = Object.assign({
+          id: ts.toString(36) + Math.random().toString(36).slice(2, 6),
+          kind: fields.kind,
+          wallet: fields.wallet || 'bkash',
+          amount: r2(fields.amount || 0),
+          digits: fields.digits || '',
+          note: fields.note || '',
+          ts,
+          iso: dt.toISOString(),
+          dayKey: fields.dayKey || dayKeyFromDate(dt),
+          date: fmtBdtDate(dt),
+          time: fmtBdtTime(dt),
+          deviceId: state.deviceId,
+          createdAt: ts,
+          updatedAt: ts,
+          snapBefore: { bkash: before.bkash, nagad: before.nagad, cash: before.cash, total: before.totalNow }
+        }, fields.kind === 'set_balance' ? {
+          newBkash: r2(fields.newBkash),
+          newNagad: r2(fields.newNagad),
+          newCash: r2(fields.newCash)
+        } : {});
+        state.entries.push(entry);
+        const after = computeAll();
+        entry.snapAfter = { bkash: after.bkash, nagad: after.nagad, cash: after.cash, total: after.totalNow };
+        return { entry, before, after };
+      }
+
+      function saveDraftNow() {
+        const amtEl = document.getElementById('inp-amount');
+        const digEl = document.getElementById('inp-digits');
+        const noteEl = document.getElementById('inp-note');
+        state.draft = {
+          amount: amtEl ? amtEl.value : '',
+          digits: digEl ? digEl.value : '',
+          note: noteEl ? noteEl.value : '',
+          updatedAt: Date.now()
+        };
+        saveMeta();
+      }
+
+      function scheduleDraftSave() {
+        clearTimeout(draftTimer);
+        draftTimer = setTimeout(() => { draftTimer = null; saveDraftNow(); }, 250);
+      }
+
+      function clearDraftState() {
+        clearTimeout(draftTimer);
+        draftTimer = null;
+        state.draft = freshDraft();
       }
 
       function applyTheme() {
@@ -1628,9 +2130,10 @@
           syncDebounce = null;
           state.authToken = '';
           state.cloudUser = null;
+          state.pendingSync = false;
           syncState = 'idle';
           cloudLastError = (data && data.error) || 'Session expired. Please sign in again.';
-          save(true);
+          saveMeta();
           renderGoogleUI();
           throw new Error(cloudLastError);
         }
@@ -1645,97 +2148,217 @@
       }
 
       function getCloudPayload() {
+        const upd = Math.max(Number(state.ledgerUpdatedAt) || 0, Number(state.startUpdatedAt) || 0, Number(state.updatedAt) || 0);
         return {
-          version: 5,
+          schemaVersion: 6,
+          version: 6,
+          deviceId: state.deviceId,
           started: state.started,
           startBkash: state.startBkash,
           startNagad: state.startNagad,
           startCash: state.startCash,
+          startUpdatedAt: Number(state.startUpdatedAt) || 0,
+          ledgerUpdatedAt: Number(state.ledgerUpdatedAt) || 0,
           entries: state.entries,
           deletedIds: state.deletedIds || {},
           clearedAt: Number(state.clearedAt) || 0,
-          updatedAt: state.updatedAt || Date.now()
+          auditLog: (state.auditLog || []).slice(-MAX_AUDIT_LOG),
+          updatedAt: upd
         };
       }
 
-      function mergeCloudData(cloud, replaceLocal) {
+      function mergeDeletedMaps(a, b) {
+        const out = {};
+        const add = (src) => {
+          if (!src || typeof src !== 'object') return;
+          for (const [k, v] of Object.entries(src)) {
+            const ts = Number(v) || 0;
+            if (!out[k] || ts > out[k]) out[k] = ts || 1;
+          }
+        };
+        add(a);
+        add(b);
+        return out;
+      }
+
+      function mergeAuditLogs(cloudLog, localLog) {
+        const byId = new Map();
+        const add = (arr) => {
+          if (!Array.isArray(arr)) return;
+          for (const item of arr) {
+            if (item && item.id) byId.set(item.id, item);
+          }
+        };
+        add(cloudLog);
+        add(localLog);
+        return [...byId.values()]
+          .sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id).localeCompare(String(b.id)))
+          .slice(-MAX_AUDIT_LOG);
+      }
+
+      function sortEntriesDeterministic(list) {
+        return [...list].sort((a, b) => (Number(a.ts) || 0) - (Number(b.ts) || 0) || String(a.id || '').localeCompare(String(b.id || '')));
+      }
+
+      async function mergeCloudData(cloud, opts) {
+        if (typeof opts === 'boolean') opts = { replaceLocal: opts, sameOwner: !opts };
+        opts = opts || {};
+        const replaceLocal = Boolean(opts.replaceLocal);
+        const sameOwner = opts.sameOwner !== undefined ? Boolean(opts.sameOwner) : !replaceLocal;
+        const localHasData = Boolean(state.started || state.entries.length > 0);
+        const cloudHasData = Boolean(cloud && (cloud.started || (Array.isArray(cloud.entries) && cloud.entries.length > 0)));
+
+        // Save a local safety snapshot before a Cloud Sign-In merge overwrites or merges local data
+        if (localHasData && cloudHasData && (opts.onAuth || !sameOwner || replaceLocal)) {
+          await LocalVault.saveSnapshot('Before cloud sync');
+        }
+
         if (!cloud || !Array.isArray(cloud.entries)) {
           if (replaceLocal) {
             state.started = false;
             state.startBkash = 0; state.startNagad = 0; state.startCash = 0;
+            state.startUpdatedAt = 0; state.ledgerUpdatedAt = 0; state.updatedAt = 0;
             state.entries = []; state.deletedIds = {}; state.clearedAt = 0;
           }
           return { restored: false };
         }
-        if (replaceLocal) {
+
+        const cloudStartTs = Number(cloud.startUpdatedAt) || Number(cloud.ledgerUpdatedAt) || Number(cloud.updatedAt) || Date.now();
+        const cloudLedgerTs = Number(cloud.ledgerUpdatedAt) || Number(cloud.updatedAt) || cloudStartTs;
+
+        // Switching accounts OR signing into an existing cloud account from a guest/other browser:
+        // adopt cloud's exact balances & ledger byte-for-byte (old guest data is preserved in IndexedDB snapshot)
+        if (replaceLocal || (!sameOwner && cloud.started)) {
           state.started = Boolean(cloud.started);
           state.startBkash = Number(cloud.startBkash) || 0;
           state.startNagad = Number(cloud.startNagad) || 0;
           state.startCash = Number(cloud.startCash) || 0;
-          state.entries = [...cloud.entries].sort((a, b) => (a.ts || 0) - (b.ts || 0));
-          state.deletedIds = Object.assign({}, cloud.deletedIds || {});
+          state.startUpdatedAt = cloudStartTs;
+          state.ledgerUpdatedAt = cloudLedgerTs;
+          state.updatedAt = Math.max(state.startUpdatedAt, state.ledgerUpdatedAt);
+          state.entries = sortEntriesDeterministic(cloud.entries);
+          state.deletedIds = mergeDeletedMaps(cloud.deletedIds, {});
           state.clearedAt = Number(cloud.clearedAt) || 0;
+          if (Array.isArray(cloud.auditLog)) state.auditLog = mergeAuditLogs(cloud.auditLog, []);
           return { restored: state.started };
         }
 
-        const mergedDeleted = Object.assign({}, cloud.deletedIds || {}, state.deletedIds || {});
+        // Same-owner multi-browser merge: deterministic timestamps, tombstones, and tie-breaking
+        const mergedDeleted = mergeDeletedMaps(cloud.deletedIds, state.deletedIds);
         const effectiveClearedAt = Math.max(Number(cloud.clearedAt) || 0, Number(state.clearedAt) || 0);
         const byId = new Map();
+        const isAlive = (e) => {
+          if (!e || !e.id) return false;
+          const entryTs = Number(e.ts) || 0;
+          const entryUpd = Number(e.updatedAt) || entryTs;
+          const delTs = Number(mergedDeleted[e.id]) || 0;
+          if (delTs && delTs >= entryUpd) return false;
+          if (entryTs < effectiveClearedAt) return false;
+          return true;
+        };
         for (const e of cloud.entries) {
-          if (e && e.id && !mergedDeleted[e.id] && (Number(e.ts) || 0) >= effectiveClearedAt) byId.set(e.id, e);
+          if (isAlive(e)) byId.set(e.id, e);
         }
         for (const e of state.entries) {
-          if (e && e.id && !mergedDeleted[e.id] && (Number(e.ts) || 0) >= effectiveClearedAt) byId.set(e.id, e);
+          if (!isAlive(e)) continue;
+          const prev = byId.get(e.id);
+          if (!prev || (Number(e.updatedAt) || Number(e.ts) || 0) > (Number(prev.updatedAt) || Number(prev.ts) || 0)) {
+            byId.set(e.id, e);
+          }
         }
-        const merged = [...byId.values()].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        const merged = sortEntriesDeterministic([...byId.values()]);
 
+        const localStartTs = Number(state.startUpdatedAt) || 0;
+        const cStartTs = Number(cloud.startUpdatedAt) || Number(cloud.ledgerUpdatedAt) || Number(cloud.updatedAt) || 0;
         let restored = false;
         if (!state.started && cloud.started) {
           state.started = true;
           state.startBkash = Number(cloud.startBkash) || 0;
           state.startNagad = Number(cloud.startNagad) || 0;
           state.startCash = Number(cloud.startCash) || 0;
+          state.startUpdatedAt = cStartTs;
           restored = true;
-        } else if (cloud.started && (Number(cloud.updatedAt) || 0) > (Number(state.updatedAt) || 0)) {
+        } else if (cloud.started && cStartTs >= localStartTs) {
+          // Cloud wins ties deterministically
           state.startBkash = Number(cloud.startBkash) || 0;
           state.startNagad = Number(cloud.startNagad) || 0;
           state.startCash = Number(cloud.startCash) || 0;
+          state.startUpdatedAt = cStartTs;
           state.started = true;
+        } else if (!cloud.started && cStartTs >= localStartTs && effectiveClearedAt >= localStartTs && merged.length === 0) {
+          state.started = false;
+          state.startBkash = 0; state.startNagad = 0; state.startCash = 0;
+          state.startUpdatedAt = cStartTs;
         }
+
         state.entries = merged;
         state.deletedIds = mergedDeleted;
         state.clearedAt = effectiveClearedAt;
+        state.ledgerUpdatedAt = Math.max(Number(state.ledgerUpdatedAt) || 0, Number(cloud.ledgerUpdatedAt) || Number(cloud.updatedAt) || 0);
+        state.updatedAt = Math.max(Number(state.startUpdatedAt) || 0, Number(state.ledgerUpdatedAt) || 0);
+        state.auditLog = mergeAuditLogs(cloud.auditLog, state.auditLog);
         return { restored };
       }
 
       async function pushToCloud(keepalive) {
         if (!isSignedIn()) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          syncState = 'offline';
+          state.pendingSync = true;
+          saveMeta();
+          renderGoogleUI();
+          return;
+        }
         syncState = 'syncing';
         cloudLastError = '';
         renderGoogleUI();
         try {
-          const res = await apiFetch('/api/data', {
+          // Pull-Merge-Push when not keepalive to prevent overwriting newer remote updates
+          if (!keepalive) {
+            const getRes = await apiFetch('/api/data', { method: 'GET' });
+            const srvUpd = (getRes && Number(getRes.updatedAt)) || 0;
+            if (getRes && getRes.data && srvUpd > (Number(state.lastServerUpdatedAt) || 0)) {
+              await mergeCloudData(getRes.data, { replaceLocal: false, sameOwner: true });
+              state.lastServerUpdatedAt = srvUpd;
+              saveMeta();
+              render();
+            }
+          }
+          const putRes = await apiFetch('/api/data', {
             method: 'PUT',
             body: JSON.stringify(getCloudPayload()),
             keepalive: Boolean(keepalive)
           });
-          state.lastSyncAt = (res && res.updatedAt) || Date.now();
+          const srvTs = (putRes && Number(putRes.updatedAt)) || Date.now();
+          state.lastServerUpdatedAt = srvTs;
+          state.lastSyncAt = srvTs;
+          state.pendingSync = false;
           syncState = 'synced';
           cloudLastError = '';
-          save(true);
+          saveMeta();
           renderGoogleUI();
         } catch (err) {
           if (isSignedIn()) {
-            syncState = 'error';
-            cloudLastError = err.message || 'Cloud sync failed (data is safe locally).';
+            const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
+            syncState = offlineNow ? 'offline' : 'error';
+            state.pendingSync = true;
+            cloudLastError = offlineNow ? '' : (err.message || 'Cloud sync failed (data is safe locally).');
+            saveMeta();
             renderGoogleUI();
-            if (!keepalive) toast(cloudLastError, 'warning');
+            if (!keepalive && !offlineNow) toast(cloudLastError, 'warning');
           }
         }
       }
 
       function scheduleCloudPush() {
         clearTimeout(syncDebounce);
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          syncState = 'offline';
+          state.pendingSync = true;
+          saveMeta();
+          renderGoogleUI();
+          return;
+        }
         syncState = 'syncing';
         renderGoogleUI();
         syncDebounce = setTimeout(() => { syncDebounce = null; pushToCloud(false); }, 800);
@@ -1744,33 +2367,56 @@
       async function syncWithCloud(opts) {
         opts = opts || {};
         if (!isSignedIn()) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          syncState = 'offline';
+          saveMeta();
+          renderGoogleUI();
+          if (!opts.silent) toast('Offline. Changes are safe locally and will sync when online.', 'warning');
+          return;
+        }
         syncState = 'syncing';
         cloudLastError = '';
+        lastAutoPullAt = Date.now();
         renderGoogleUI();
         try {
           const wasNotStarted = !state.started;
           const res = await apiFetch('/api/data', { method: 'GET' });
           const cloud = res && res.data;
+          const serverUpd = (res && Number(res.updatedAt)) || 0;
           const replaceLocal = Boolean(opts.replaceLocal);
-          const { restored } = mergeCloudData(cloud, replaceLocal);
-          save(true);
+          const sameOwner = opts.sameOwner !== undefined ? Boolean(opts.sameOwner) : true;
+          const { restored } = await mergeCloudData(cloud, { replaceLocal, sameOwner, onAuth: Boolean(opts.onAuth) });
+          if (serverUpd > (Number(state.lastServerUpdatedAt) || 0)) state.lastServerUpdatedAt = serverUpd;
+          saveMeta();
 
-          if (state.started || state.entries.length > 0 || cloud) {
+          const adoptedExactCloud = Boolean((replaceLocal || (!sameOwner && cloud && cloud.started)) && cloud && cloud.started);
+          const shouldPut = !adoptedExactCloud && (
+            Boolean(state.pendingSync) ||
+            Boolean(opts.manual) ||
+            Boolean(opts.onAuth && (state.started || state.entries.length > 0)) ||
+            (!cloud && (state.started || state.entries.length > 0))
+          );
+
+          if (shouldPut) {
             const putRes = await apiFetch('/api/data', {
               method: 'PUT',
               body: JSON.stringify(getCloudPayload())
             });
-            state.lastSyncAt = (putRes && putRes.updatedAt) || Date.now();
+            const srvTs = (putRes && Number(putRes.updatedAt)) || Date.now();
+            state.lastServerUpdatedAt = srvTs;
+            state.lastSyncAt = srvTs;
           } else {
-            state.lastSyncAt = Date.now();
+            state.lastSyncAt = serverUpd || Date.now();
           }
+          state.pendingSync = false;
           syncState = 'synced';
           cloudLastError = '';
-          save(true);
+          saveMeta();
 
           if (wasNotStarted && restored) {
             preSetupAccount = false;
             activeNav = 'home';
+            saveMeta();
             render();
             toast(`Signed in & restored ${state.entries.length} records from Cloud!`, 'success');
           } else if (opts.onAuth) {
@@ -1788,25 +2434,47 @@
           }
         } catch (err) {
           if (isSignedIn()) {
-            syncState = 'error';
-            cloudLastError = err.message || 'Could not sync with Cloud.';
+            const offlineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
+            syncState = offlineNow ? 'offline' : 'error';
+            cloudLastError = offlineNow ? '' : (err.message || 'Could not sync with Cloud.');
             renderGoogleUI();
-            if (!opts.silent) toast(cloudLastError, 'warning');
+            if (!opts.silent && !offlineNow) toast(cloudLastError, 'warning');
           }
         }
       }
 
+      function triggerLiveSync(force) {
+        if (!isSignedIn()) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          syncState = 'offline';
+          renderGoogleUI();
+          return;
+        }
+        const now = Date.now();
+        if (state.pendingSync) {
+          lastAutoPullAt = now;
+          clearTimeout(syncDebounce);
+          syncDebounce = null;
+          pushToCloud(false);
+          return;
+        }
+        if (!force && (now - lastAutoPullAt) < 10000) return;
+        lastAutoPullAt = now;
+        syncWithCloud({ silent: true, sameOwner: true });
+      }
+
       async function completeCloudAuth(authResp) {
         const user = authResp.user;
+        const sameOwner = Boolean(state.ownerUserId && user && user.id && state.ownerUserId === user.id);
         const replaceLocal = Boolean(state.ownerUserId && user && user.id && state.ownerUserId !== user.id);
         state.authToken = authResp.token;
         state.cloudUser = user;
         state.ownerUserId = (user && user.id) || '';
         cloudLastError = '';
-        save(true);
+        saveMeta();
         document.getElementById('inp-auth-password').value = '';
         renderGoogleUI();
-        await syncWithCloud({ onAuth: true, replaceLocal });
+        await syncWithCloud({ onAuth: true, replaceLocal, sameOwner });
       }
 
       async function submitEmailAuth(e) {
@@ -1947,14 +2615,19 @@
 
       async function verifySessionOnBoot() {
         if (!state.authToken) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          syncState = 'offline';
+          renderGoogleUI();
+          return;
+        }
         try {
           const res = await apiFetch('/api/auth/me', { method: 'GET' });
           if (res && res.user) {
             state.cloudUser = res.user;
             if (!state.ownerUserId && res.user.id) state.ownerUserId = res.user.id;
-            save(true);
+            saveMeta();
             renderGoogleUI();
-            await syncWithCloud({ silent: true });
+            await syncWithCloud({ silent: true, sameOwner: true });
           }
         } catch (e) {}
       }
@@ -1963,7 +2636,7 @@
         editingStart = false;
         if (preferMode) authFormMode = preferMode;
         if (!state.started) preSetupAccount = true;
-        else activeNav = 'account';
+        else { activeNav = 'account'; saveMeta(); }
         render();
         const emailInp = document.getElementById('inp-auth-email');
         if (!isSignedIn() && emailInp) emailInp.focus();
@@ -2076,6 +2749,13 @@
         document.getElementById('lbl-setup-google-hint').textContent = t('setupCloudHint');
         document.getElementById('lbl-btn-setup-google').textContent = t('setupCloudBtn');
         document.getElementById('btn-back-setup').textContent = t('backToSetup');
+        document.getElementById('vault-heading').textContent = t('vaultHeading');
+        document.getElementById('lbl-vault-snaps').textContent = t('vaultSnaps');
+        document.getElementById('btn-save-snapshot').textContent = t('vaultSaveNow');
+        document.getElementById('lbl-vault-audit').textContent = t('vaultAudit');
+        document.getElementById('settings-heading').textContent = t('settingsHeading');
+        document.getElementById('lbl-export-csv').textContent = t('lblExportCsv');
+        document.getElementById('btn-export-csv').textContent = t('btnExportCsv');
       }
 
       function renderGoogleUI() {
@@ -2083,6 +2763,8 @@
         const signedIn = isSignedIn();
         const isBusy = syncState === 'auth_busy';
         const isSyncing = syncState === 'syncing';
+        const isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false) || syncState === 'offline';
+        const isPending = Boolean(state.pendingSync);
         const hdrAvatar = document.getElementById('hdr-g-avatar');
         const hdrLbl = document.getElementById('hdr-g-label');
         const pill = document.getElementById('sync-status-pill');
@@ -2129,10 +2811,20 @@
           hdrAvatar.innerHTML = u.picture
             ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
             : initial;
-          hdrLbl.textContent = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync err' : 'Synced ✓');
-          hdrLbl.className = isSyncing ? 'c-primary' : (syncState === 'error' ? 'c-danger' : 'c-success');
-          const statusTxt = isSyncing ? 'Syncing…' : (syncState === 'error' ? 'Sync error' : 'Synced');
-          const statusCls = isSyncing ? 'is-syncing' : (syncState === 'error' ? 'is-error' : 'is-synced');
+
+          let hdrText = 'Synced ✓', hdrCls = 'c-success', statusTxt = 'Synced', statusCls = 'is-synced';
+          if (isSyncing) {
+            hdrText = 'Syncing…'; hdrCls = 'c-primary'; statusTxt = 'Syncing…'; statusCls = 'is-syncing';
+          } else if (isOffline) {
+            hdrText = isPending ? 'Pending' : 'Offline'; hdrCls = 'c-warning';
+            statusTxt = isPending ? 'Offline · pending' : 'Offline'; statusCls = 'is-warning';
+          } else if (syncState === 'error') {
+            hdrText = 'Sync err'; hdrCls = 'c-danger'; statusTxt = 'Sync error'; statusCls = 'is-error';
+          } else if (isPending) {
+            hdrText = 'Pending'; hdrCls = 'c-warning'; statusTxt = 'Pending'; statusCls = 'is-warning';
+          }
+          hdrLbl.textContent = hdrText;
+          hdrLbl.className = hdrCls;
           pill.className = 'status-indicator ' + statusCls;
           pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${statusTxt}</span>`;
 
@@ -2166,6 +2858,98 @@
           document.getElementById('del-acc-confirm').classList.add('hidden');
           renderOfficialGoogleButtons();
         }
+      }
+
+      function renderVaultUI() {
+        const statusEl = document.getElementById('local-vault-status');
+        const statsEl = document.getElementById('local-vault-stats');
+        const snapBtn = document.getElementById('btn-toggle-snapshots');
+        const auditBtn = document.getElementById('btn-toggle-audit');
+        const snapList = document.getElementById('snapshot-list');
+        const auditList = document.getElementById('audit-log-list');
+        if (!statusEl || !statsEl) return;
+
+        statusEl.className = 'status-indicator is-synced';
+        statusEl.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${esc(storagePersisted ? t('vaultProtected') : t('vaultSaved'))}</span>`;
+
+        let byteLen = 0;
+        try { byteLen = (localStorage.getItem(STORE_KEY) || '').length * 2; } catch (e) {}
+        const kbVal = byteLen < 1024 ? Math.max(0.1, Math.round((byteLen / 1024) * 10) / 10) : Math.round(byteLen / 1024);
+        const lastSavedTxt = state.lastLocalSaveAt ? ` · Last saved ${fmtBdtTime(new Date(state.lastLocalSaveAt))}` : '';
+        statsEl.textContent = `localStorage + IndexedDB · ${state.entries.length} records · ${cachedSnapshots.length} snapshots · ~${kbVal} KB${lastSavedTxt}`;
+
+        const auditArr = Array.isArray(state.auditLog) ? state.auditLog : [];
+        snapBtn.textContent = `${snapshotsOpen ? t('vaultHide') : t('vaultView')} (${cachedSnapshots.length})`;
+        auditBtn.textContent = `${auditOpen ? t('vaultHide') : t('vaultView')} (${auditArr.length})`;
+
+        snapList.classList.toggle('hidden', !snapshotsOpen);
+        if (snapshotsOpen) {
+          if (!cachedSnapshots.length) {
+            snapList.innerHTML = `<div class="c-muted" style="padding:10px 0;font-size:var(--text-sm);">${esc(t('vaultNoSnaps'))}</div>`;
+          } else {
+            snapList.innerHTML = cachedSnapshots.map(s => `
+              <div class="vault-item">
+                <div class="vault-item-copy tabular">
+                  <div class="vault-item-title">${esc(s.reason)}</div>
+                  <div class="vault-item-meta">${esc(s.date)} · ${esc(s.time)}</div>
+                  <div class="vault-item-meta">${Number(s.entryCount) || 0} records · Total ${fmt(s.totalMoney)}</div>
+                </div>
+                <button type="button" class="btn" data-restore-snap="${esc(s.id)}" style="min-height:36px;padding:6px 12px;flex-shrink:0;">${esc(t('vaultRestore'))}</button>
+              </div>`).join('');
+          }
+        }
+
+        auditList.classList.toggle('hidden', !auditOpen);
+        if (auditOpen) {
+          const latest = [...auditArr].reverse().slice(0, 25);
+          if (!latest.length) {
+            auditList.innerHTML = `<div class="c-muted" style="padding:10px 0;font-size:var(--text-sm);">${esc(t('vaultNoAudit'))}</div>`;
+          } else {
+            auditList.innerHTML = latest.map(ev => {
+              const hasTotals = ev.beforeTotal !== null && ev.beforeTotal !== undefined && ev.afterTotal !== null && ev.afterTotal !== undefined;
+              const totLine = hasTotals ? ` · Total ${fmt(ev.beforeTotal)} → ${fmt(ev.afterTotal)}` : '';
+              return `
+                <div class="vault-item">
+                  <div class="vault-item-copy tabular">
+                    <div class="vault-item-title">${esc(ev.summary || ev.action)}</div>
+                    <div class="vault-item-meta">${esc(ev.date || '')} · ${esc(ev.time || '')}${totLine}</div>
+                  </div>
+                </div>`;
+            }).join('');
+          }
+        }
+      }
+
+      async function restoreSnapshot(snapId) {
+        const snap = await LocalVault.getSnapshot(snapId);
+        if (!snap || !snap.stateData) return toast('Snapshot not found.', 'error');
+        const beforeTotal = computeAll().totalNow;
+        if (state.started || state.entries.length > 0) {
+          await LocalVault.saveSnapshot('Before snapshot restore');
+        }
+        const sd = snap.stateData;
+        state.started = Boolean(sd.started);
+        state.startBkash = Number(sd.startBkash) || 0;
+        state.startNagad = Number(sd.startNagad) || 0;
+        state.startCash = Number(sd.startCash) || 0;
+        state.entries = Array.isArray(sd.entries) ? JSON.parse(JSON.stringify(sd.entries)) : [];
+        state.deletedIds = (sd.deletedIds && typeof sd.deletedIds === 'object') ? JSON.parse(JSON.stringify(sd.deletedIds)) : {};
+        state.clearedAt = Number(sd.clearedAt) || 0;
+        editingStart = false;
+        if (state.started && preSetupAccount) {
+          preSetupAccount = false;
+          activeNav = 'account';
+        }
+        const afterTotal = computeAll().totalNow;
+        saveLedger({
+          action: 'restore_snapshot',
+          reason: `Restored snapshot: ${snap.reason}`,
+          beforeTotal,
+          afterTotal,
+          bumpStart: true
+        });
+        render();
+        toast(`Restored "${snap.reason}" (${state.entries.length} records)!`, 'success');
       }
 
       function renderDigitOption() {
@@ -2227,7 +3011,7 @@
       }
 
       function render() {
-        applyTheme(); applyText(); renderGoogleUI();
+        applyTheme(); applyText(); renderGoogleUI(); renderVaultUI();
         const setupEl = document.getElementById('setup-card'), workEl = document.getElementById('workspace'), navEl = document.getElementById('bottom-nav');
         const backSetupBtn = document.getElementById('btn-back-setup');
         if (!state.started && preSetupAccount) {
@@ -2367,6 +3151,7 @@
       }
 
       function loadMultiDaySample() {
+        const beforeTotal = computeAll().totalNow;
         const tk = todayStr();
         const mk = (daysAgo, h, min) => { const dk = subDaysKey(tk, daysAgo), [y, m, d] = dk.split('-').map(Number); return { dk, ts: Date.UTC(y, m - 1, d, h - 6, min, 0) }; };
         const list = [
@@ -2378,39 +3163,76 @@
           { ...mk(0, 14, 35), kind: 'cash_in', wallet: 'nagad', amount: 500, digits: '604', note: 'Karim' }
         ];
         state.started = true; state.startBkash = 3000; state.startNagad = 3000; state.startCash = 4000;
-        state.entries = list.map((s, i) => { const dt = new Date(s.ts); return { id: 'sm' + i, kind: s.kind, wallet: s.wallet, amount: s.amount, digits: s.digits, note: s.note, ts: s.ts, dayKey: s.dk, date: fmtBdtDate(dt), time: fmtBdtTime(dt) }; });
-        editingStart = false; save(); render(); toast('Multi-day sample loaded! Try 3d, 7d, 30d, 6m, 1y, Lifetime & Custom.', 'success');
+        state.entries = [];
+        list.forEach((s, i) => {
+          const before = computeAll();
+          const dt = new Date(s.ts);
+          const entry = {
+            id: 'sm' + i, kind: s.kind, wallet: s.wallet, amount: s.amount, digits: s.digits, note: s.note,
+            ts: s.ts, iso: dt.toISOString(), dayKey: s.dk, date: fmtBdtDate(dt), time: fmtBdtTime(dt),
+            deviceId: state.deviceId, createdAt: s.ts, updatedAt: s.ts,
+            snapBefore: { bkash: before.bkash, nagad: before.nagad, cash: before.cash, total: before.totalNow }
+          };
+          state.entries.push(entry);
+          const after = computeAll();
+          entry.snapAfter = { bkash: after.bkash, nagad: after.nagad, cash: after.cash, total: after.totalNow };
+        });
+        editingStart = false;
+        const afterTotal = computeAll().totalNow;
+        saveLedger({ action: 'load_sample', reason: 'Loaded multi-day sample', beforeTotal, afterTotal, bumpStart: true });
+        render();
+        toast('Multi-day sample loaded! Try 3d, 7d, 30d, 6m, 1y, Lifetime & Custom.', 'success');
       }
 
       // Bindings
-      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { activeNav = b.dataset.nav; render(); }));
-      document.getElementById('btn-go-reports').addEventListener('click', () => { activeNav = 'reports'; render(); });
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { activeNav = b.dataset.nav; saveMeta(); render(); }));
+      document.getElementById('btn-go-reports').addEventListener('click', () => { activeNav = 'reports'; saveMeta(); render(); });
       document.getElementById('btn-hdr-google').addEventListener('click', () => openCloudAuthScreen());
       document.getElementById('btn-setup-google').addEventListener('click', () => openCloudAuthScreen('login'));
-      document.getElementById('btn-setup-drive-restore').addEventListener('click', () => syncWithCloud({ manual: true }));
+      document.getElementById('btn-setup-drive-restore').addEventListener('click', () => syncWithCloud({ manual: true, sameOwner: true }));
       document.getElementById('btn-setup-signout').addEventListener('click', signOutCloud);
       document.getElementById('btn-back-setup').addEventListener('click', () => { preSetupAccount = false; render(); });
-      document.getElementById('btn-lang').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'bn' : 'en'; save(true); render(); });
+      document.getElementById('btn-lang').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'bn' : 'en'; saveMeta(); render(); });
       document.getElementById('btn-theme').addEventListener('click', () => {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         gRenderedBtnKey = '';
-        save(true);
+        saveMeta();
         applyTheme();
         renderGoogleUI();
       });
       ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash'].forEach(id => document.getElementById(id).addEventListener('input', updateStartPreview));
       document.getElementById('btn-fill-demo').addEventListener('click', () => { document.getElementById('inp-start-bkash').value = '500'; document.getElementById('inp-start-nagad').value = '500'; document.getElementById('inp-start-cash').value = '1000'; updateStartPreview(); });
       document.getElementById('btn-run-example').addEventListener('click', loadMultiDaySample);
-      document.getElementById('btn-acc-sample').addEventListener('click', () => { loadMultiDaySample(); activeNav = 'reports'; render(); });
+      document.getElementById('btn-acc-sample').addEventListener('click', () => { loadMultiDaySample(); activeNav = 'reports'; saveMeta(); render(); });
 
-      document.getElementById('btn-start').addEventListener('click', () => {
+      document.getElementById('btn-start').addEventListener('click', async () => {
         const b = r2(document.getElementById('inp-start-bkash').value), n = r2(document.getElementById('inp-start-nagad').value), c = r2(document.getElementById('inp-start-cash').value);
         if (b < 0 || n < 0 || c < 0 || (b === 0 && n === 0 && c === 0)) return toast('Enter starting bKash, Nagad, or Real Cash.', 'warning');
-        if (editingStart && state.entries.length > 0) {
-          const now = new Date();
-          state.entries.push({ id: Date.now().toString(36), kind: 'set_balance', wallet: 'cash', amount: 0, newBkash: b, newNagad: n, newCash: c, digits: '', note: 'Balance updated', ts: now.getTime(), dayKey: dayKeyFromDate(now), date: fmtBdtDate(now), time: fmtBdtTime(now) });
-        } else { state.startBkash = b; state.startNagad = n; state.startCash = c; }
-        state.started = true; editingStart = false; save(); render(); toast(`Balances set: Total ${fmt(b + n + c)}`, 'success');
+        const beforeTotal = state.started ? computeAll().totalNow : 0;
+        let bumpStart = true;
+        let action = 'setup_balances';
+        let reason = `Balances set (${fmt(b + n + c)})`;
+        if (editingStart) {
+          await LocalVault.saveSnapshot('Before balance edit');
+          action = 'edit_balance';
+          reason = `Balances updated (${fmt(b + n + c)})`;
+          if (state.entries.length > 0) {
+            createEnrichedEntry({ kind: 'set_balance', wallet: 'cash', amount: 0, newBkash: b, newNagad: n, newCash: c, digits: '', note: 'Balance updated' });
+            bumpStart = false;
+          } else {
+            state.startBkash = b; state.startNagad = n; state.startCash = c;
+            bumpStart = true;
+          }
+        } else {
+          state.startBkash = b; state.startNagad = n; state.startCash = c;
+          bumpStart = true;
+        }
+        state.started = true;
+        editingStart = false;
+        const afterTotal = computeAll().totalNow;
+        saveLedger({ action, reason, beforeTotal, afterTotal, bumpStart });
+        render();
+        toast(`Balances set: Total ${fmt(b + n + c)}`, 'success');
       });
       document.getElementById('btn-edit-start').addEventListener('click', () => {
         const m = computeAll(); editingStart = true;
@@ -2421,61 +3243,89 @@
       document.getElementById('btn-close-addcap').addEventListener('click', () => document.getElementById('addcap-box').classList.add('hidden'));
       document.getElementById('btn-save-addcap').addEventListener('click', () => {
         const amt = r2(document.getElementById('inp-addcap-amt').value); if (amt <= 0) return toast('Enter an amount.', 'warning');
-        const p = document.getElementById('sel-addcap-pocket').value, now = new Date();
-        state.entries.push({ id: Date.now().toString(36), kind: 'add_money', wallet: p, amount: amt, digits: '', note: 'Extra added', ts: now.getTime(), dayKey: dayKeyFromDate(now), date: fmtBdtDate(now), time: fmtBdtTime(now) });
+        const p = document.getElementById('sel-addcap-pocket').value;
+        const { before, after } = createEnrichedEntry({ kind: 'add_money', wallet: p, amount: amt, digits: '', note: 'Extra added' });
         document.getElementById('inp-addcap-amt').value = ''; document.getElementById('addcap-box').classList.add('hidden');
-        save(); render(); toast(`Added ${fmt(amt)} to ${wName(p)}!`, 'success');
+        saveLedger({ action: 'add_money', reason: `Added ${fmt(amt)} to ${wName(p)}`, beforeTotal: before.totalNow, afterTotal: after.totalNow });
+        render();
+        toast(`Added ${fmt(amt)} to ${wName(p)}!`, 'success');
       });
 
-      document.querySelectorAll('.wallet-btn').forEach(b => b.addEventListener('click', () => { activeWallet = b.dataset.wallet; render(); }));
-      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; render(); }));
-      document.querySelectorAll('.dmode-btn').forEach(b => b.addEventListener('click', () => { state.digitMode = Number(b.dataset.dmode); save(true); renderDigitOption(); if (state.digitMode > 0) document.getElementById('inp-digits').focus(); }));
-      document.getElementById('inp-digits').addEventListener('input', e => { const ml = Number(state.digitMode) || 3; e.target.value = e.target.value.replace(/\D/g, '').slice(0, ml); });
+      document.querySelectorAll('.wallet-btn').forEach(b => b.addEventListener('click', () => { activeWallet = b.dataset.wallet; saveMeta(); render(); }));
+      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; saveMeta(); render(); }));
+      document.querySelectorAll('.dmode-btn').forEach(b => b.addEventListener('click', () => { state.digitMode = Number(b.dataset.dmode); saveMeta(); renderDigitOption(); if (state.digitMode > 0) document.getElementById('inp-digits').focus(); }));
+      document.getElementById('inp-digits').addEventListener('input', e => { const ml = Number(state.digitMode) || 3; e.target.value = e.target.value.replace(/\D/g, '').slice(0, ml); scheduleDraftSave(); });
       document.getElementById('inp-digits').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-add-tx').click(); });
-      document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { document.getElementById('inp-amount').value = b.dataset.q; updatePreview(); }));
-      document.getElementById('btn-clear-amt').addEventListener('click', () => { document.getElementById('inp-amount').value = ''; updatePreview(); });
-      document.getElementById('inp-amount').addEventListener('input', () => updatePreview());
+      document.getElementById('inp-note').addEventListener('input', () => scheduleDraftSave());
+      document.getElementById('inp-note').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-add-tx').click(); });
+      document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { document.getElementById('inp-amount').value = b.dataset.q; updatePreview(); scheduleDraftSave(); }));
+      document.getElementById('btn-clear-amt').addEventListener('click', () => {
+        document.getElementById('inp-amount').value = '';
+        clearDraftState();
+        saveMeta();
+        updatePreview();
+      });
+      document.getElementById('inp-amount').addEventListener('input', () => { updatePreview(); scheduleDraftSave(); });
       document.getElementById('inp-amount').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-add-tx').click(); });
 
       document.getElementById('btn-add-tx').addEventListener('click', () => {
         const amt = r2(document.getElementById('inp-amount').value); if (amt <= 0) { toast('Enter customer amount.', 'warning'); document.getElementById('inp-amount').focus(); return; }
-        const dm = Number(state.digitMode), now = new Date();
+        const dm = Number(state.digitMode);
         const rawDigits = dm > 0 ? document.getElementById('inp-digits').value.replace(/\D/g, '').slice(0, dm) : '';
-        state.entries.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: mode, wallet: activeWallet, amount: amt, digits: rawDigits, note: document.getElementById('inp-note').value.trim(), ts: now.getTime(), dayKey: dayKeyFromDate(now), date: fmtBdtDate(now), time: fmtBdtTime(now) });
+        const noteTxt = document.getElementById('inp-note').value.trim();
+        const { before, after } = createEnrichedEntry({ kind: mode, wallet: activeWallet, amount: amt, digits: rawDigits, note: noteTxt });
         document.getElementById('inp-amount').value = ''; document.getElementById('inp-digits').value = ''; document.getElementById('inp-note').value = '';
-        save(); render();
+        clearDraftState();
+        saveLedger({
+          action: mode,
+          reason: `${wName(activeWallet)} ${mode === 'cash_out' ? t('cashOut') : t('cashIn')} ${fmt(amt)}${rawDigits ? ' · ' + rawDigits : ''}`,
+          beforeTotal: before.totalNow,
+          afterTotal: after.totalNow
+        });
+        render();
         toast(`${wName(activeWallet)} ${mode === 'cash_out' ? t('cashOut') : t('cashIn')} ${fmt(amt)}${rawDigits ? ' (•••' + rawDigits + ')' : ''} saved!`, 'success');
       });
       document.getElementById('btn-undo').addEventListener('click', () => {
         if (!state.entries.length) return;
+        const beforeTotal = computeAll().totalNow;
         const removed = state.entries.pop();
         if (removed && removed.id) state.deletedIds[removed.id] = Date.now();
-        save(); render(); toast('Undone last entry.', 'warning');
+        const afterTotal = computeAll().totalNow;
+        saveLedger({ action: 'undo', reason: 'Undone last entry', beforeTotal, afterTotal });
+        render();
+        toast('Undone last entry.', 'warning');
       });
 
       function handleDelete(e) {
         const btn = e.target.closest('[data-del]'); if (!btn) return;
         const idx = state.entries.findIndex(x => x.id === btn.dataset.del); if (idx < 0) return;
+        const beforeTotal = computeAll().totalNow;
         const removed = state.entries[idx];
         deletedBackup = { item: removed, idx };
         state.entries.splice(idx, 1);
         if (removed && removed.id) state.deletedIds[removed.id] = Date.now();
-        save(); render();
+        const afterTotal = computeAll().totalNow;
+        saveLedger({ action: 'delete_entry', reason: `Deleted entry (${removed.kind === 'set_balance' ? 'Balance update' : fmt(removed.amount)})`, beforeTotal, afterTotal });
+        render();
         toast('Entry deleted.', 'warning', 'Undo', () => {
           if (deletedBackup) {
+            const bt = computeAll().totalNow;
             state.entries.splice(deletedBackup.idx, 0, deletedBackup.item);
             if (deletedBackup.item && deletedBackup.item.id) delete state.deletedIds[deletedBackup.item.id];
-            deletedBackup = null; save(); render();
+            deletedBackup = null;
+            const at = computeAll().totalNow;
+            saveLedger({ action: 'undo_delete', reason: 'Restored deleted entry', beforeTotal: bt, afterTotal: at });
+            render();
           }
         });
       }
       document.getElementById('tx-log').addEventListener('click', handleDelete);
       document.getElementById('home-recent').addEventListener('click', handleDelete);
 
-      document.querySelectorAll('.range-pill').forEach(b => b.addEventListener('click', () => { activeRange = b.dataset.range; renderReports(); }));
-      document.getElementById('inp-date-from').addEventListener('change', e => { customFrom = e.target.value; renderReports(); });
-      document.getElementById('inp-date-to').addEventListener('change', e => { customTo = e.target.value; renderReports(); });
-      document.querySelectorAll('.f-btn').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; renderReports(); }));
+      document.querySelectorAll('.range-pill').forEach(b => b.addEventListener('click', () => { activeRange = b.dataset.range; saveMeta(); renderReports(); }));
+      document.getElementById('inp-date-from').addEventListener('change', e => { customFrom = e.target.value; saveMeta(); renderReports(); });
+      document.getElementById('inp-date-to').addEventListener('change', e => { customTo = e.target.value; saveMeta(); renderReports(); });
+      document.querySelectorAll('.f-btn').forEach(b => b.addEventListener('click', () => { filter = b.dataset.f; saveMeta(); renderReports(); }));
       document.getElementById('inp-search').addEventListener('input', e => { searchQuery = e.target.value; renderReports(); });
       document.getElementById('btn-clear-search').addEventListener('click', () => { searchQuery = ''; document.getElementById('inp-search').value = ''; renderReports(); });
 
@@ -2508,10 +3358,11 @@
         state.authToken = '';
         state.cloudUser = null;
         state.lastSyncAt = null;
+        state.pendingSync = false;
         syncState = 'idle';
         cloudLastError = '';
         gRenderedBtnKey = '';
-        save(true);
+        saveMeta();
         render();
         toast('Signed out of Cloud account.', 'warning');
       }
@@ -2528,7 +3379,7 @@
         renderGoogleUI();
       });
       document.getElementById('cloud-auth-form').addEventListener('submit', submitEmailAuth);
-      document.getElementById('btn-sync-now').addEventListener('click', () => syncWithCloud({ manual: true }));
+      document.getElementById('btn-sync-now').addEventListener('click', () => syncWithCloud({ manual: true, sameOwner: true }));
       document.getElementById('btn-google-signout').addEventListener('click', signOutCloud);
       document.getElementById('btn-del-account').addEventListener('click', () => document.getElementById('del-acc-confirm').classList.toggle('hidden'));
       document.getElementById('btn-del-acc-no').addEventListener('click', () => document.getElementById('del-acc-confirm').classList.add('hidden'));
@@ -2544,11 +3395,13 @@
           state.cloudUser = null;
           state.ownerUserId = '';
           state.lastSyncAt = null;
+          state.lastServerUpdatedAt = 0;
+          state.pendingSync = false;
           syncState = 'idle';
           cloudLastError = '';
           gRenderedBtnKey = '';
           document.getElementById('del-acc-confirm').classList.add('hidden');
-          save(true);
+          saveMeta();
           render();
           toast('Cloud account deleted permanently.', 'warning');
         } catch (err) {
@@ -2560,18 +3413,103 @@
         }
       });
 
-      // Flush pending debounced upload when user switches tabs/apps
+      // Local Storage Vault Controls
+      document.getElementById('btn-save-snapshot').addEventListener('click', async () => {
+        const snap = await LocalVault.saveSnapshot('Manual backup');
+        if (snap) toast('Local snapshot saved!', 'success');
+      });
+      document.getElementById('btn-toggle-snapshots').addEventListener('click', async () => {
+        snapshotsOpen = !snapshotsOpen;
+        if (snapshotsOpen) await LocalVault.listSnapshots();
+        renderVaultUI();
+      });
+      document.getElementById('btn-toggle-audit').addEventListener('click', () => {
+        auditOpen = !auditOpen;
+        renderVaultUI();
+      });
+      document.getElementById('snapshot-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-restore-snap]');
+        if (btn) restoreSnapshot(btn.dataset.restoreSnap);
+      });
+
+      // Live Freshness, Offline Recovery & Multi-Tab Sync
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden' && syncDebounce && isSignedIn()) {
-          clearTimeout(syncDebounce);
-          syncDebounce = null;
-          pushToCloud(true);
+        if (document.visibilityState === 'hidden') {
+          if ((syncDebounce || state.pendingSync) && isSignedIn() && navigator.onLine !== false) {
+            clearTimeout(syncDebounce);
+            syncDebounce = null;
+            pushToCloud(true);
+          }
+        } else if (document.visibilityState === 'visible') {
+          triggerLiveSync(false);
+        }
+      });
+      window.addEventListener('focus', () => triggerLiveSync(false));
+      window.addEventListener('online', () => triggerLiveSync(true));
+      window.addEventListener('offline', () => {
+        if (isSignedIn()) {
+          syncState = 'offline';
+          renderGoogleUI();
+        }
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORE_KEY && e.newValue) {
+          try {
+            state = normalizeState(JSON.parse(e.newValue), state.deviceId);
+            restoreUiFromState(false);
+            render();
+          } catch (err) {}
         }
       });
 
-      // Local JSON Backup & Restore
+      // CSV & JSON Backup / Restore
+      function csvCell(v) {
+        const s = v === null || v === undefined ? '' : String(v);
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const m = computeAll();
+        const headers = ['No', 'Date', 'Time', 'ISO', 'Wallet', 'Type', 'Amount', 'CustomerDigits', 'Note', 'bKashBefore', 'bKashAfter', 'NagadBefore', 'NagadAfter', 'CashBefore', 'CashAfter', 'DeviceId'];
+        const rows = [headers.join(',')];
+        for (const s of m.steps) {
+          const iso = s.iso || (s.ts ? new Date(s.ts).toISOString() : '');
+          const dt = s.ts ? new Date(s.ts) : null;
+          const dateStr = s.date || (dt ? fmtBdtDate(dt) : fmtDayKey(s.dayKey));
+          const timeStr = s.time || (dt ? fmtBdtTime(dt) : '');
+          const sb = s.snapBefore || { bkash: s.beforeB, nagad: s.beforeN, cash: s.beforeC };
+          const sa = s.snapAfter || { bkash: s.afterB, nagad: s.afterN, cash: s.afterC };
+          rows.push([
+            s.num,
+            dateStr,
+            timeStr,
+            iso,
+            s.wallet || '',
+            s.kind || '',
+            r2(s.amount || 0),
+            s.digits || '',
+            s.note || '',
+            r2(sb.bkash),
+            r2(sa.bkash),
+            r2(sb.nagad),
+            r2(sa.nagad),
+            r2(sb.cash),
+            r2(sa.cash),
+            s.deviceId || state.deviceId
+          ].map(csvCell).join(','));
+        }
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = `bkash-nagad-ledger-${todayStr()}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`Exported ${m.steps.length} records to CSV!`, 'success');
+      });
+
       document.getElementById('btn-export-json').addEventListener('click', () => {
-        const exportObj = Object.assign({}, state, { authToken: '' });
+        syncUiToState();
+        const { authToken, ...exportObj } = state;
+        exportObj.schemaVersion = 6;
         const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob), a = document.createElement('a');
         a.href = url; a.download = `bkash-nagad-backup-${todayStr()}.json`;
@@ -2579,15 +3517,24 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         toast('Backup file downloaded!', 'success');
       });
+
       document.getElementById('inp-import-json').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0]; if (!file) return;
         const r = new FileReader();
-        r.onload = () => {
+        r.onload = async () => {
           try {
             const p = JSON.parse(r.result); if (!Array.isArray(p.entries)) throw new Error('Invalid');
-            const tok = state.authToken, u = state.cloudUser, oid = state.ownerUserId;
-            state = Object.assign(freshState(), p, { authToken: tok, cloudUser: u, ownerUserId: oid });
-            save(); render(); toast(`Restored ${state.entries.length} records!`, 'success');
+            const beforeTotal = computeAll().totalNow;
+            if (state.started || state.entries.length > 0) {
+              await LocalVault.saveSnapshot('Before JSON import');
+            }
+            const tok = state.authToken, u = state.cloudUser, oid = state.ownerUserId, did = state.deviceId;
+            state = normalizeState(Object.assign({}, p, { authToken: tok, cloudUser: u, ownerUserId: oid, deviceId: did }), did);
+            restoreUiFromState(false);
+            const afterTotal = computeAll().totalNow;
+            saveLedger({ action: 'import_json', reason: `Restored JSON backup (${state.entries.length} records)`, beforeTotal, afterTotal, bumpStart: true });
+            render();
+            toast(`Restored ${state.entries.length} records!`, 'success');
           } catch (err) { toast('Invalid backup file.', 'error'); }
         };
         r.readAsText(file); e.target.value = '';
@@ -2595,22 +3542,53 @@
 
       document.getElementById('btn-acc-wipe').addEventListener('click', () => document.getElementById('wipe-confirm').classList.toggle('hidden'));
       document.getElementById('btn-wipe-no').addEventListener('click', () => document.getElementById('wipe-confirm').classList.add('hidden'));
-      document.getElementById('btn-wipe-yes').addEventListener('click', () => {
-        const lang = state.lang, theme = state.theme, dm = state.digitMode, tok = state.authToken, u = state.cloudUser, oid = state.ownerUserId;
-        state = freshState();
+      document.getElementById('btn-wipe-yes').addEventListener('click', async () => {
+        const beforeTotal = computeAll().totalNow;
+        if (state.started || state.entries.length > 0) {
+          await LocalVault.saveSnapshot('Before clear all');
+        }
+        const lang = state.lang, theme = state.theme, dm = state.digitMode, tok = state.authToken, u = state.cloudUser, oid = state.ownerUserId, did = state.deviceId;
+        state = freshState(did);
         state.lang = lang; state.theme = theme; state.digitMode = dm;
         state.authToken = tok; state.cloudUser = u; state.ownerUserId = oid;
         state.clearedAt = Date.now();
         activeNav = 'home'; preSetupAccount = false; searchQuery = '';
-        ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash', 'inp-search'].forEach(id => { document.getElementById(id).value = ''; });
+        clearDraftState();
+        ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash', 'inp-search', 'inp-amount', 'inp-digits', 'inp-note'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
         document.getElementById('wipe-confirm').classList.add('hidden');
-        save(); render(); toast('All data cleared.', 'warning');
+        saveLedger({ action: 'clear_all', reason: 'Cleared all data', beforeTotal, afterTotal: 0, bumpStart: true });
+        render();
+        toast('All data cleared.', 'warning');
       });
 
+      async function bootVault() {
+        await LocalVault.checkPersistence();
+        if (!localStorageHadValidData) {
+          const recovered = await LocalVault.readCurrent();
+          if (recovered && (recovered.started || (Array.isArray(recovered.entries) && recovered.entries.length > 0)) && !state.started && state.entries.length === 0) {
+            state = normalizeState(recovered, state.deviceId);
+            writeLocalStorageSafe(state);
+            restoreUiFromState(true);
+            render();
+            toast('Recovered saved data from local IndexedDB vault!', 'success');
+          }
+        } else {
+          await LocalVault.writeCurrent(state);
+        }
+        const snaps = await LocalVault.listSnapshots();
+        const tk = todayStr();
+        if (snaps.some(s => s.dayKey === tk)) lastDailySnapDay = tk;
+        renderVaultUI();
+      }
+
       setInterval(updateHeaderClock, 30000);
+      restoreUiFromState(true);
       render();
       fetchServerConfig();
-      verifySessionOnBoot();
+      bootVault().then(() => verifySessionOnBoot());
     })();
   </script>
 </body>
