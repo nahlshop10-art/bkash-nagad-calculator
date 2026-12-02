@@ -1178,11 +1178,17 @@
       }
 
       function openGoogleSetupPanel(msg, kind) {
+        editingStart = false;
         if (!state.started) preSetupAccount = true;
         else activeNav = 'account';
         render();
-        document.getElementById('cid-panel').classList.remove('hidden');
-        document.getElementById('inp-google-cid').focus();
+        const cidPanel = document.getElementById('cid-panel');
+        cidPanel.classList.remove('hidden');
+        const cidInp = document.getElementById('inp-google-cid');
+        if (cidInp) {
+          cidInp.focus();
+          if (cidPanel.scrollIntoView) cidPanel.scrollIntoView({ block: 'nearest' });
+        }
         if (msg) toast(msg, kind || 'warning');
       }
 
@@ -1652,16 +1658,34 @@
       // Bindings
       document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { activeNav = b.dataset.nav; render(); }));
       document.getElementById('btn-go-reports').addEventListener('click', () => { activeNav = 'reports'; render(); });
+      function handlePreSetupGoogleClick() {
+        editingStart = false;
+        if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) {
+          preSetupAccount = true;
+          render();
+          startGoogleSignIn();
+        } else {
+          openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+        }
+      }
+
       document.getElementById('btn-hdr-google').addEventListener('click', () => {
         if (!state.started) {
-          if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) startGoogleSignIn();
-          else openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+          handlePreSetupGoogleClick();
           return;
         }
+        editingStart = false;
         if (activeNav === 'account' && !hasValidToken()) startGoogleSignIn();
         else { activeNav = 'account'; render(); }
       });
       document.getElementById('btn-setup-google').addEventListener('click', () => {
+        if (!state.started) {
+          handlePreSetupGoogleClick();
+          return;
+        }
+        editingStart = false;
+        activeNav = 'account';
+        render();
         if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) startGoogleSignIn();
         else openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
       });
