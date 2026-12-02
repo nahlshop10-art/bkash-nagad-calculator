@@ -305,8 +305,9 @@
       <div id="setup-google-box" class="box-subtle" style="display:flex;flex-direction:column;gap:8px;">
         <div class="row-between">
           <span id="lbl-setup-google-hint" class="label">Already saved in Google Drive?</span>
-          <span id="setup-google-pill" class="badge" style="background:var(--surface);color:var(--muted);">Cloud Restore</span>
+          <span id="setup-google-pill" class="badge" style="background:var(--surface);color:var(--muted);">1-Tap Sign In</span>
         </div>
+        <div id="setup-google-btn-slot" class="hidden" style="display:flex;justify-content:center;align-items:center;min-height:44px;"></div>
         <button id="btn-setup-google" type="button" class="btn" style="width:100%;padding:10px 14px;font-size:13px;background:var(--surface);">
           <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;">
             <svg viewBox="0 0 24 24" style="width:14px;height:14px;" aria-hidden="true">
@@ -318,6 +319,19 @@
           </span>
           <span id="lbl-btn-setup-google">Sign in with Google to Restore</span>
         </button>
+        <div id="setup-google-signed" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row-between">
+            <div class="row" style="gap:8px;min-width:0;flex:1;flex-wrap:nowrap;">
+              <div id="sg-avatar-wrap" style="width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">G</div>
+              <div style="min-width:0;">
+                <div id="sg-name" style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Google User</div>
+                <div id="sg-email" class="c-muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+              </div>
+            </div>
+            <button id="btn-setup-signout" type="button" class="link-btn c-muted">Sign out</button>
+          </div>
+          <button id="btn-setup-drive-restore" type="button" class="btn btn-primary" style="width:100%;padding:9px 12px;font-size:12px;">Restore / Sync Google Drive</button>
+        </div>
       </div>
     </section>
 
@@ -585,7 +599,8 @@
           <div id="google-diag" class="banner b-warning hidden"></div>
 
           <!-- Signed Out -->
-          <div id="google-signed-out">
+          <div id="google-signed-out" style="display:flex;flex-direction:column;gap:8px;">
+            <div id="acc-google-btn-slot" class="hidden" style="display:flex;justify-content:center;align-items:center;min-height:44px;"></div>
             <button id="btn-google-signin" type="button" class="btn" style="width:100%;padding:11px 14px;font-size:14px;background:var(--subtle);">
               <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;">
                 <svg viewBox="0 0 24 24" style="width:15px;height:15px;" aria-hidden="true">
@@ -599,25 +614,7 @@
             </button>
           </div>
 
-          <!-- Cached User (Session Expired / Reloaded — Reconnect or Sign Out) -->
-          <div id="google-reconnect" class="box-subtle hidden" style="display:flex;flex-direction:column;gap:10px;border-color:var(--warning-border);">
-            <div class="row-between">
-              <div class="row" style="gap:10px;min-width:0;flex:1;flex-wrap:nowrap;">
-                <div id="gr-avatar-wrap" style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">G</div>
-                <div style="min-width:0;">
-                  <div id="gr-name" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Google User</div>
-                  <div id="gr-email" class="c-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-                </div>
-              </div>
-              <button id="btn-google-forget" type="button" class="btn" style="padding:6px 10px;">Sign out</button>
-            </div>
-            <div class="row" style="gap:8px;">
-              <button id="btn-google-reconnect" type="button" class="btn btn-primary" style="flex:1;padding:9px 12px;font-size:12px;">Reconnect Google</button>
-              <button id="btn-google-switch" type="button" class="btn" style="padding:9px 12px;font-size:12px;">Switch Account</button>
-            </div>
-          </div>
-
-          <!-- Signed In -->
+          <!-- Signed In (Instant 1-Tap Profile + Seamless Google Drive Sync) -->
           <div id="google-signed-in" class="box-success hidden" style="display:flex;flex-direction:column;gap:10px;">
             <div class="row-between">
               <div class="row" style="gap:10px;min-width:0;flex:1;flex-wrap:nowrap;">
@@ -627,18 +624,21 @@
                   <div id="g-email" class="c-muted" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
                 </div>
               </div>
-              <button id="btn-google-signout" type="button" class="btn" style="padding:6px 10px;">Sign out</button>
+              <div class="row" style="gap:6px;flex-shrink:0;">
+                <button id="btn-google-switch" type="button" class="btn" style="padding:6px 9px;">Switch</button>
+                <button id="btn-google-signout" type="button" class="btn" style="padding:6px 10px;">Sign out</button>
+              </div>
             </div>
             <div class="row-between" style="padding-top:8px;border-top:1px solid var(--success-border);font-size:12px;">
               <span id="g-last-sync" class="c-muted tabular">Not synced yet</span>
-              <button id="btn-sync-now" type="button" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">Sync Now</button>
+              <button id="btn-sync-now" type="button" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">Enable Google Drive Sync</button>
             </div>
           </div>
 
-          <!-- Google OAuth Client ID Setup (1-Time Free Setup) -->
-          <div class="box-subtle" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
-            <button id="btn-toggle-cid" type="button" class="row-between" style="width:100%;border:none;background:none;padding:0;font-weight:700;color:var(--muted);cursor:pointer;">
-              <span id="lbl-cid-toggle">1-Time Free Google Drive Setup (Client ID)</span>
+          <!-- Site Owner 1-Time Client ID Setup (auto-hidden when DEFAULT_GOOGLE_CLIENT_ID is hardcoded) -->
+          <div id="cid-setup-card" class="box-subtle" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+            <button id="btn-toggle-cid" type="button" class="row-between" style="width:100%;border:none;background:none;padding:0;font-weight:700;color:var(--muted);cursor:pointer;text-align:left;">
+              <span id="lbl-cid-toggle">Site Owner 1-Time Setup (Required once to activate 1-Tap Google Sign-In)</span>
               <span id="cid-chevron">▾</span>
             </button>
             <div id="cid-panel" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);">
@@ -647,7 +647,7 @@
                 <li>Configure <strong>OAuth consent screen</strong> (External → add your Gmail under Test users while in Testing mode).</li>
                 <li>Go to <strong>Credentials</strong> → Create <strong>OAuth 2.0 Client ID (Web application)</strong>.</li>
                 <li>Add Authorized JavaScript Origin: <strong id="origin-display" style="font-family:monospace;color:var(--text);"></strong> <button id="btn-copy-origin" type="button" class="link-btn">Copy</button></li>
-                <li>Paste your Web Client ID below, tap Save, then tap <strong>Sign in with Google</strong>!</li>
+                <li>Paste your Web Client ID below (or hardcode into <code>DEFAULT_GOOGLE_CLIENT_ID</code>) to activate native 1-Tap Google Sign-In!</li>
               </ol>
               <input id="inp-google-cid" type="text" autocomplete="off" spellcheck="false" placeholder="1234567890-xxxx.apps.googleusercontent.com" class="input" style="background:var(--surface);font-size:12px;font-family:monospace;" />
               <div class="row" style="gap:8px;">
@@ -753,8 +753,10 @@
           noLog: 'No transactions in this period.', noSearch: 'No matching entries for',
           navHome: 'Home', navReports: 'Reports', navAccount: 'Account',
           accGoogleHeading: 'Google Account Cloud Save',
-          accGoogleSub: 'Sign in with Google to save all balances & lifetime history privately inside your Google Drive.',
-          signInGoogle: 'Sign in with Google', signingInGoogle: 'Signing in…',
+          accGoogleSub: '1-Tap Sign in with Google to save all balances & lifetime history privately inside your Google Drive.',
+          signInGoogle: 'Continue with Google', signingInGoogle: 'Signing in…',
+          cidToggle: 'Site Owner 1-Time Setup (Required once to activate 1-Tap Google Sign-In)',
+          enableDriveSync: 'Enable Google Drive Sync', reconnectDriveSync: 'Sync Google Drive', syncNow: 'Sync Now',
           fromDate: 'From Date', toDate: 'To Date'
         },
         bn: {
@@ -776,8 +778,10 @@
           noLog: 'এই সময়ের মধ্যে কোনো লেনদেন নেই।', noSearch: 'খুঁজে পাওয়া যায়নি:',
           navHome: 'হোম', navReports: 'রিপোর্ট', navAccount: 'একাউন্ট',
           accGoogleHeading: 'গুগল একাউন্ট ক্লাউড সেভ',
-          accGoogleSub: 'গুগল দিয়ে সাইন ইন করলে আপনার সব হিসাব ও ব্যালেন্স গুগল ড্রাইভে নিরাপদে সেভ থাকবে।',
+          accGoogleSub: '১-ট্যাপে গুগল দিয়ে সাইন ইন করে সব হিসাব ও ব্যালেন্স গুগল ড্রাইভে নিরাপদে সেভ রাখুন।',
           signInGoogle: 'গুগল দিয়ে সাইন ইন করুন', signingInGoogle: 'সাইন ইন হচ্ছে…',
+          cidToggle: 'সাইট ওনার ১-বারের সেটআপ (১-ট্যাপ গুগল সাইন ইন চালু করতে প্রয়োজন)',
+          enableDriveSync: 'গুগল ড্রাইভ সিঙ্ক চালু করুন', reconnectDriveSync: 'গুগল ড্রাইভ সিঙ্ক করুন', syncNow: 'এখনই সিঙ্ক করুন',
           fromDate: 'শুরুর তারিখ', toDate: 'শেষ তারিখ'
         }
       };
@@ -808,9 +812,10 @@
       let activeRange = 'today', customFrom = todayStr(), customTo = todayStr(), filter = 'all', searchQuery = '';
       let editingStart = false, preSetupAccount = false, deletedBackup = null, toastTimer = null;
 
-      // Real Google Drive Cloud Sync runtime state
+      // Real Google One Tap / FedCM + Google Drive Cloud Sync runtime state
       let gAccessToken = null, gTokenExpiresAt = 0, gDriveFileId = null, gSyncState = 'idle', gSyncDebounce = null;
-      let gisLoadPromise = null, gTokenClient = null, gTokenClientId = null, gLastError = '';
+      let gisLoadPromise = null, gTokenClient = null, gTokenClientId = null, gIdClientId = null;
+      let gRenderedBtnKey = '', oneTapPrompted = false, gLastError = '';
 
       function r2(n) { return Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100; }
       function fmtNum(n) { const v = r2(n), w = Math.abs(v - Math.round(v)) < 0.001; return new Intl.NumberFormat('en-IN', { minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: 2 }).format(v); }
@@ -858,14 +863,18 @@
       }
 
       // =====================================================
-      // REAL GOOGLE IDENTITY SERVICES + GOOGLE DRIVE APPDATA
+      // REAL GOOGLE ONE TAP / FEDCM + GOOGLE DRIVE APPDATA
       // =====================================================
       function isValidGoogleClientId(cid) {
         return /^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(String(cid || '').trim());
       }
 
+      function hasBuiltInClientId() {
+        return Boolean(String(DEFAULT_GOOGLE_CLIENT_ID || '').trim());
+      }
+
       function getActiveClientId() {
-        return (state.googleClientId || DEFAULT_GOOGLE_CLIENT_ID || '').trim();
+        return (DEFAULT_GOOGLE_CLIENT_ID || state.googleClientId || '').trim();
       }
 
       function isValidOAuthOrigin() {
@@ -878,8 +887,16 @@
         return isValidOAuthOrigin() ? window.location.origin : 'https://nahlshop10-art.github.io';
       }
 
-      function gisReady() {
+      function gisIdReady() {
+        return Boolean(window.google && window.google.accounts && window.google.accounts.id);
+      }
+
+      function gisOauthReady() {
         return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
+      }
+
+      function gisReady() {
+        return gisOauthReady() && gisIdReady();
       }
 
       function ensureGisLoaded() {
@@ -888,8 +905,8 @@
         gisLoadPromise = new Promise((resolve, reject) => {
           const existing = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
           const onReady = () => {
-            if (gisReady()) resolve();
-            else { gisLoadPromise = null; reject(new Error('Google Sign-In library loaded but OAuth2 API is unavailable.')); }
+            if (gisIdReady() || gisOauthReady()) resolve();
+            else { gisLoadPromise = null; reject(new Error('Google Sign-In library loaded but Google Identity API is unavailable.')); }
           };
           const onErr = () => {
             gisLoadPromise = null;
@@ -899,7 +916,6 @@
             if (gisReady()) return resolve();
             existing.addEventListener('load', onReady, { once: true });
             existing.addEventListener('error', onErr, { once: true });
-            // Safety poll in case the preloaded script finished before listener attached
             let tries = 0;
             const poll = setInterval(() => {
               tries++;
@@ -917,6 +933,149 @@
           document.head.appendChild(s);
         });
         return gisLoadPromise;
+      }
+
+      // UTF-8 safe JWT payload decoder (handles Bangla/Unicode names accurately)
+      function decodeJwtPayload(token) {
+        const parts = String(token || '').split('.');
+        if (parts.length < 2) throw new Error('Invalid Google ID credential.');
+        let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      }
+
+      function handleGoogleIdCredential(resp) {
+        if (!resp || !resp.credential) {
+          gSyncState = 'error';
+          gLastError = 'Google Sign-In did not return a valid credential.';
+          renderGoogleUI();
+          toast(gLastError, 'warning');
+          return;
+        }
+        try {
+          const payload = decodeJwtPayload(resp.credential);
+          const nextUser = {
+            sub: payload.sub || '',
+            name: payload.name || payload.email || 'Google User',
+            email: payload.email || '',
+            picture: payload.picture || ''
+          };
+          // If switching accounts, drop any stale Drive token from the previous account
+          if (state.googleUser && state.googleUser.email && nextUser.email && state.googleUser.email !== nextUser.email) {
+            gAccessToken = null;
+            gTokenExpiresAt = 0;
+            gDriveFileId = null;
+          }
+          state.googleUser = nextUser;
+          gLastError = '';
+          gSyncState = hasValidToken() ? 'synced' : 'signed_in';
+          save(true);
+          render();
+          if (hasValidToken()) {
+            syncOnSignIn();
+          } else {
+            toast(`Signed in as ${nextUser.name}! Tap "Enable Google Drive Sync" to back up & restore cloud data.`, 'success');
+          }
+        } catch (err) {
+          gSyncState = 'error';
+          gLastError = err.message || 'Could not verify Google account credential.';
+          renderGoogleUI();
+          toast(gLastError, 'error');
+        }
+      }
+
+      function renderOfficialGoogleButtons(cid) {
+        const setupSlot = document.getElementById('setup-google-btn-slot');
+        const accSlot = document.getElementById('acc-google-btn-slot');
+        const btnSetup = document.getElementById('btn-setup-google');
+        const btnAcc = document.getElementById('btn-google-signin');
+        const canRenderOfficial = Boolean(!state.googleUser && isValidOAuthOrigin() && isValidGoogleClientId(cid) && gisIdReady());
+
+        if (!canRenderOfficial) {
+          setupSlot.classList.add('hidden');
+          accSlot.classList.add('hidden');
+          if (!isValidGoogleClientId(cid)) {
+            setupSlot.innerHTML = '';
+            accSlot.innerHTML = '';
+            gRenderedBtnKey = '';
+          }
+          if (!state.googleUser) {
+            btnSetup.classList.remove('hidden');
+            btnAcc.classList.remove('hidden');
+          }
+          return;
+        }
+
+        // Ensure google.accounts.id is initialized for this Client ID before rendering buttons
+        if (gIdClientId !== cid) initGoogleOneTap(cid, false);
+
+        btnSetup.classList.add('hidden');
+        btnAcc.classList.add('hidden');
+        setupSlot.classList.remove('hidden');
+        accSlot.classList.remove('hidden');
+
+        const btnKey = `${cid}|${state.theme}`;
+        if (gRenderedBtnKey === btnKey && setupSlot.childElementCount > 0 && accSlot.childElementCount > 0) return;
+
+        const btnTheme = state.theme === 'dark' ? 'filled_black' : 'outline';
+        [setupSlot, accSlot].forEach(slot => {
+          slot.innerHTML = '';
+          const measured = slot.offsetWidth >= 220 ? Math.min(340, Math.floor(slot.offsetWidth)) : 280;
+          try {
+            window.google.accounts.id.renderButton(slot, {
+              type: 'standard',
+              theme: btnTheme,
+              size: 'large',
+              text: 'continue_with',
+              shape: 'pill',
+              logo_alignment: 'left',
+              width: measured
+            });
+          } catch (e) {}
+        });
+        gRenderedBtnKey = btnKey;
+      }
+
+      function initGoogleOneTap(cid, shouldPrompt) {
+        if (!isValidOAuthOrigin() || !isValidGoogleClientId(cid) || !gisIdReady()) return false;
+        if (gIdClientId !== cid) {
+          try {
+            window.google.accounts.id.initialize({
+              client_id: cid,
+              callback: handleGoogleIdCredential,
+              auto_select: false,
+              cancel_on_tap_outside: true,
+              context: 'signin',
+              use_fedcm_for_prompt: true,
+              use_fedcm_for_button: true,
+              itp_support: true
+            });
+            gIdClientId = cid;
+          } catch (e) {
+            return false;
+          }
+        }
+        if (shouldPrompt && !state.googleUser && !oneTapPrompted) {
+          oneTapPrompted = true;
+          try { window.google.accounts.id.prompt(); } catch (e) {}
+        }
+        return true;
+      }
+
+      function triggerOneTapPrompt() {
+        const cid = getActiveClientId();
+        if (!isValidOAuthOrigin() || !isValidGoogleClientId(cid) || !gisIdReady()) return false;
+        initGoogleOneTap(cid, false);
+        try {
+          window.google.accounts.id.prompt();
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
 
       function getCloudPayload() {
@@ -1165,7 +1324,7 @@
       }
 
       function getOrInitTokenClient(cid) {
-        if (!gisReady()) return null;
+        if (!gisOauthReady()) return null;
         if (gTokenClient && gTokenClientId === cid) return gTokenClient;
         gTokenClient = window.google.accounts.oauth2.initTokenClient({
           client_id: cid,
@@ -1182,17 +1341,19 @@
         if (!state.started) preSetupAccount = true;
         else activeNav = 'account';
         render();
-        const cidPanel = document.getElementById('cid-panel');
-        cidPanel.classList.remove('hidden');
-        const cidInp = document.getElementById('inp-google-cid');
-        if (cidInp) {
-          cidInp.focus();
-          if (cidPanel.scrollIntoView) cidPanel.scrollIntoView({ block: 'nearest' });
+        if (!hasBuiltInClientId()) {
+          const cidPanel = document.getElementById('cid-panel');
+          cidPanel.classList.remove('hidden');
+          const cidInp = document.getElementById('inp-google-cid');
+          if (cidInp) {
+            cidInp.focus();
+            if (cidPanel.scrollIntoView) cidPanel.scrollIntoView({ block: 'nearest' });
+          }
         }
         if (msg) toast(msg, kind || 'warning');
       }
 
-      function startGoogleSignIn(opts) {
+      function startGoogleDriveSync(opts) {
         opts = opts || {};
         if (!isValidOAuthOrigin()) {
           gLastError = 'Google Sign-In requires HTTPS (like GitHub Pages) or localhost — it cannot run from file://.';
@@ -1202,7 +1363,7 @@
         const cid = getActiveClientId();
         if (!cid) {
           gLastError = '';
-          openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+          openGoogleSetupPanel('Site owner: paste your free Google OAuth Web Client ID below once to activate 1-Tap Google Sign-In.', 'warning');
           return;
         }
         if (!isValidGoogleClientId(cid)) {
@@ -1246,12 +1407,6 @@
           toast(gLastError, 'error');
         });
       }
-
-      // Eagerly initialize GIS client once preloaded script finishes
-      ensureGisLoaded().then(() => {
-        const cid = getActiveClientId();
-        if (isValidGoogleClientId(cid)) getOrInitTokenClient(cid);
-      }).catch(() => {});
 
       // =====================================================
       // CORE ACCOUNTING & TIME RANGE ENGINE
@@ -1353,6 +1508,7 @@
         document.getElementById('acc-google-heading').textContent = t('accGoogleHeading');
         document.getElementById('acc-google-sub').textContent = t('accGoogleSub');
         document.getElementById('lbl-btn-google').textContent = gSyncState === 'signing_in' ? t('signingInGoogle') : t('signInGoogle');
+        document.getElementById('lbl-cid-toggle').textContent = t('cidToggle');
         document.getElementById('lbl-setup-google-hint').textContent = t('setupGoogleHint');
         document.getElementById('lbl-btn-setup-google').textContent = gSyncState === 'signing_in' ? t('signingInGoogle') : t('setupGoogleBtn');
         document.getElementById('btn-back-setup').textContent = t('backToSetup');
@@ -1361,20 +1517,27 @@
 
       function renderGoogleUI() {
         const u = state.googleUser;
-        const connected = Boolean(u && hasValidToken());
+        const cid = getActiveClientId();
+        const hasValidCid = isValidGoogleClientId(cid);
+        const driveConnected = Boolean(u && hasValidToken());
         const isSigningIn = gSyncState === 'signing_in';
         const isSyncing = gSyncState === 'syncing';
         const hdrAvatar = document.getElementById('hdr-g-avatar');
         const hdrLbl = document.getElementById('hdr-g-label');
         const pill = document.getElementById('sync-status-pill');
         const outBox = document.getElementById('google-signed-out');
-        const recBox = document.getElementById('google-reconnect');
         const inBox = document.getElementById('google-signed-in');
         const btnSignIn = document.getElementById('btn-google-signin');
         const btnSetupGoogle = document.getElementById('btn-setup-google');
-        const btnReconnect = document.getElementById('btn-google-reconnect');
+        const setupSignedBox = document.getElementById('setup-google-signed');
+        const setupDriveBtn = document.getElementById('btn-setup-drive-restore');
+        const syncNowBtn = document.getElementById('btn-sync-now');
+        const cidSetupCard = document.getElementById('cid-setup-card');
         const originWarn = document.getElementById('google-origin-warn');
         const diagBox = document.getElementById('google-diag');
+
+        // Hide developer Client ID setup completely when DEFAULT_GOOGLE_CLIENT_ID is built-in
+        cidSetupCard.classList.toggle('hidden', hasBuiltInClientId());
 
         // Origin protocol check
         if (!isValidOAuthOrigin()) {
@@ -1395,7 +1558,8 @@
         // Button busy states
         btnSignIn.disabled = isSigningIn;
         btnSetupGoogle.disabled = isSigningIn;
-        if (btnReconnect) btnReconnect.disabled = isSigningIn;
+        if (syncNowBtn) syncNowBtn.disabled = isSigningIn || isSyncing;
+        if (setupDriveBtn) setupDriveBtn.disabled = isSigningIn || isSyncing;
         document.getElementById('lbl-btn-google').textContent = isSigningIn ? t('signingInGoogle') : t('signInGoogle');
         document.getElementById('lbl-btn-setup-google').textContent = isSigningIn ? t('signingInGoogle') : t('setupGoogleBtn');
 
@@ -1403,43 +1567,59 @@
         pill.style.background = '';
         pill.style.color = '';
 
-        if (connected) {
+        if (u) {
+          const initial = esc((u.name || u.email || 'G').slice(0, 1).toUpperCase());
+          const avatarLg = u.picture ? `<img src="${esc(u.picture)}" alt="" style="width:100%;height:100%;object-fit:cover;" />` : initial;
           hdrAvatar.innerHTML = u.picture
             ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
-            : `<span style="font-size:11px;font-weight:800;color:#111;">${esc((u.name || 'G').slice(0, 1).toUpperCase())}</span>`;
-          hdrLbl.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Err' : 'Synced ✓');
-          hdrLbl.className = isSyncing ? 'c-primary' : (gSyncState === 'error' ? 'c-danger' : 'c-success');
-          pill.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Error' : 'Synced ✓');
-          pill.className = 'badge ' + (isSyncing ? 'b-primary' : (gSyncState === 'error' ? 'b-danger' : 'b-success'));
-          outBox.classList.add('hidden'); recBox.classList.add('hidden'); inBox.classList.remove('hidden');
-          const av = document.getElementById('g-avatar-wrap');
-          av.innerHTML = u.picture ? `<img src="${esc(u.picture)}" alt="" style="width:100%;height:100%;object-fit:cover;" />` : esc((u.name || 'G').slice(0, 1).toUpperCase());
+            : `<span style="font-size:11px;font-weight:800;color:#111;">${initial}</span>`;
+
+          outBox.classList.add('hidden');
+          inBox.classList.remove('hidden');
+          btnSetupGoogle.classList.add('hidden');
+          document.getElementById('setup-google-btn-slot').classList.add('hidden');
+          setupSignedBox.classList.remove('hidden');
+
+          document.getElementById('g-avatar-wrap').innerHTML = avatarLg;
           document.getElementById('g-name').textContent = u.name || 'Google Account';
           document.getElementById('g-email').textContent = u.email || '';
-          document.getElementById('g-last-sync').textContent = state.lastSyncAt ? `Last synced: ${fmtBdtTime(new Date(state.lastSyncAt))}` : 'Connected';
-        } else if (u && !connected) {
-          hdrAvatar.innerHTML = u.picture
-            ? `<img class="avatar" src="${esc(u.picture)}" alt="" />`
-            : GOOGLE_G_SVG;
-          hdrLbl.textContent = isSigningIn ? 'Signing in…' : 'Reconnect';
-          hdrLbl.className = 'c-primary';
-          pill.textContent = isSigningIn ? 'Signing in…' : 'Reconnect';
-          pill.className = 'badge ' + (isSigningIn ? 'b-primary' : 'b-warning');
-          outBox.classList.add('hidden'); inBox.classList.add('hidden'); recBox.classList.remove('hidden');
-          const rav = document.getElementById('gr-avatar-wrap');
-          rav.innerHTML = u.picture ? `<img src="${esc(u.picture)}" alt="" style="width:100%;height:100%;object-fit:cover;" />` : esc((u.name || 'G').slice(0, 1).toUpperCase());
-          document.getElementById('gr-name').textContent = u.name || 'Google Account';
-          document.getElementById('gr-email').textContent = u.email || '';
+          document.getElementById('sg-avatar-wrap').innerHTML = avatarLg;
+          document.getElementById('sg-name').textContent = u.name || 'Google Account';
+          document.getElementById('sg-email').textContent = u.email || '';
+
+          if (driveConnected) {
+            hdrLbl.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Err' : 'Synced ✓');
+            hdrLbl.className = isSyncing ? 'c-primary' : (gSyncState === 'error' ? 'c-danger' : 'c-success');
+            pill.textContent = isSyncing ? 'Syncing…' : (gSyncState === 'error' ? 'Sync Error' : 'Synced ✓');
+            pill.className = 'badge ' + (isSyncing ? 'b-primary' : (gSyncState === 'error' ? 'b-danger' : 'b-success'));
+            document.getElementById('g-last-sync').textContent = state.lastSyncAt ? `Last synced: ${fmtBdtTime(new Date(state.lastSyncAt))}` : 'Drive Connected';
+            syncNowBtn.textContent = isSyncing ? 'Syncing…' : t('syncNow');
+            setupDriveBtn.textContent = isSyncing ? 'Syncing…' : 'Sync Google Drive Now';
+          } else {
+            const firstName = (u.name || '').trim().split(/\s+/)[0] || 'Signed in';
+            hdrLbl.textContent = isSigningIn ? 'Connecting…' : (state.lastSyncAt ? 'Sync Drive' : firstName);
+            hdrLbl.className = isSigningIn ? 'c-primary' : 'c-success';
+            pill.textContent = isSigningIn ? 'Connecting…' : (state.lastSyncAt ? 'Drive Ready' : 'Signed In ✓');
+            pill.className = 'badge ' + (isSigningIn ? 'b-primary' : 'b-success');
+            document.getElementById('g-last-sync').textContent = state.lastSyncAt
+              ? `Last synced: ${fmtBdtTime(new Date(state.lastSyncAt))}`
+              : '1-Tap signed in · Drive backup optional';
+            syncNowBtn.textContent = isSigningIn ? 'Connecting…' : (state.lastSyncAt ? t('reconnectDriveSync') : t('enableDriveSync'));
+            setupDriveBtn.textContent = isSigningIn ? 'Connecting…' : 'Restore / Sync Google Drive';
+          }
         } else {
           hdrAvatar.innerHTML = GOOGLE_G_SVG;
           hdrLbl.textContent = isSigningIn ? 'Signing in…' : (state.lang === 'bn' ? 'সাইন ইন' : 'Sign in');
           hdrLbl.className = isSigningIn ? 'c-primary' : '';
-          pill.textContent = isSigningIn ? 'Signing in…' : (isValidGoogleClientId(getActiveClientId()) ? 'Ready' : 'Setup Needed');
-          pill.className = 'badge' + (isSigningIn ? ' b-primary' : (isValidGoogleClientId(getActiveClientId()) ? ' b-primary' : ''));
-          if (!isSigningIn && !isValidGoogleClientId(getActiveClientId())) {
+          pill.textContent = isSigningIn ? 'Signing in…' : (hasValidCid ? '1-Tap Ready' : 'Setup Needed');
+          pill.className = 'badge' + ((isSigningIn || hasValidCid) ? ' b-primary' : '');
+          if (!isSigningIn && !hasValidCid) {
             pill.style.background = 'var(--subtle)'; pill.style.color = 'var(--muted)';
           }
-          outBox.classList.remove('hidden'); recBox.classList.add('hidden'); inBox.classList.add('hidden');
+          outBox.classList.remove('hidden');
+          inBox.classList.add('hidden');
+          setupSignedBox.classList.add('hidden');
+          renderOfficialGoogleButtons(cid);
         }
 
         const cidInp = document.getElementById('inp-google-cid');
@@ -1660,12 +1840,17 @@
       document.getElementById('btn-go-reports').addEventListener('click', () => { activeNav = 'reports'; render(); });
       function handlePreSetupGoogleClick() {
         editingStart = false;
-        if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) {
+        const cid = getActiveClientId();
+        if (isValidGoogleClientId(cid)) {
           preSetupAccount = true;
           render();
-          startGoogleSignIn();
+          if (!state.googleUser) {
+            if (!triggerOneTapPrompt()) startGoogleDriveSync();
+          } else if (!hasValidToken()) {
+            startGoogleDriveSync();
+          }
         } else {
-          openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+          openGoogleSetupPanel('Site owner: paste your free Google OAuth Web Client ID below once to activate 1-Tap Google Sign-In.', 'warning');
         }
       }
 
@@ -1675,8 +1860,19 @@
           return;
         }
         editingStart = false;
-        if (activeNav === 'account' && !hasValidToken()) startGoogleSignIn();
-        else { activeNav = 'account'; render(); }
+        const cid = getActiveClientId();
+        if (!state.googleUser && isValidGoogleClientId(cid)) {
+          activeNav = 'account';
+          render();
+          triggerOneTapPrompt();
+          return;
+        }
+        if (activeNav === 'account' && !hasValidToken()) {
+          if (state.googleUser || !triggerOneTapPrompt()) startGoogleDriveSync();
+        } else {
+          activeNav = 'account';
+          render();
+        }
       });
       document.getElementById('btn-setup-google').addEventListener('click', () => {
         if (!state.started) {
@@ -1686,12 +1882,27 @@
         editingStart = false;
         activeNav = 'account';
         render();
-        if (isValidGoogleClientId(getActiveClientId()) && !hasValidToken()) startGoogleSignIn();
-        else openGoogleSetupPanel('Paste your free Google OAuth Web Client ID below first (1-time setup).', 'warning');
+        if (isValidGoogleClientId(getActiveClientId())) {
+          if (!state.googleUser && triggerOneTapPrompt()) return;
+          if (!hasValidToken()) startGoogleDriveSync();
+        } else {
+          openGoogleSetupPanel('Site owner: paste your free Google OAuth Web Client ID below once to activate 1-Tap Google Sign-In.', 'warning');
+        }
       });
+      document.getElementById('btn-setup-drive-restore').addEventListener('click', () => {
+        if (hasValidToken()) syncOnSignIn();
+        else startGoogleDriveSync();
+      });
+      document.getElementById('btn-setup-signout').addEventListener('click', signOutGoogle);
       document.getElementById('btn-back-setup').addEventListener('click', () => { preSetupAccount = false; render(); });
       document.getElementById('btn-lang').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'bn' : 'en'; save(true); render(); });
-      document.getElementById('btn-theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(true); applyTheme(); });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        gRenderedBtnKey = '';
+        save(true);
+        applyTheme();
+        renderGoogleUI();
+      });
       ['inp-start-bkash', 'inp-start-nagad', 'inp-start-cash'].forEach(id => document.getElementById(id).addEventListener('input', updateStartPreview));
       document.getElementById('btn-fill-demo').addEventListener('click', () => { document.getElementById('inp-start-bkash').value = '500'; document.getElementById('inp-start-nagad').value = '500'; document.getElementById('inp-start-cash').value = '1000'; updateStartPreview(); });
       document.getElementById('btn-run-example').addEventListener('click', loadMultiDaySample);
@@ -1795,13 +2006,18 @@
       function signOutGoogle() {
         clearTimeout(gSyncDebounce);
         gSyncDebounce = null;
+        if (gisIdReady()) {
+          try { window.google.accounts.id.disableAutoSelect(); } catch (e) {}
+          try { window.google.accounts.id.cancel(); } catch (e) {}
+        }
         const tok = gAccessToken;
-        if (tok && gisReady() && window.google.accounts.oauth2.revoke) {
+        if (tok && gisOauthReady() && window.google.accounts.oauth2.revoke) {
           try { window.google.accounts.oauth2.revoke(tok, () => {}); } catch (e) {}
         }
         gAccessToken = null; gTokenExpiresAt = 0; gDriveFileId = null; gSyncState = 'idle'; gLastError = '';
+        gRenderedBtnKey = '';
         state.googleUser = null; state.lastSyncAt = null;
-        save(true); renderGoogleUI(); toast('Signed out of Google.', 'warning');
+        save(true); render(); toast('Signed out of Google.', 'warning');
       }
 
       // Google Account Controls
@@ -1822,12 +2038,19 @@
         state.googleClientId = val;
         gTokenClient = null;
         gTokenClientId = null;
+        gIdClientId = null;
+        gRenderedBtnKey = '';
+        oneTapPrompted = false;
         gLastError = '';
         save(true);
         if (val) {
-          ensureGisLoaded().then(() => getOrInitTokenClient(val)).catch(() => {});
+          ensureGisLoaded().then(() => {
+            initGoogleOneTap(val, !state.googleUser);
+            getOrInitTokenClient(val);
+            renderGoogleUI();
+          }).catch(() => {});
           renderGoogleUI();
-          toast('Google Client ID saved! Now tap Sign in with Google.', 'success');
+          toast('Google Client ID saved! 1-Tap Google Sign-In is now active.', 'success');
         } else {
           renderGoogleUI();
           toast('Google Client ID cleared.', 'warning');
@@ -1838,16 +2061,23 @@
         state.googleClientId = '';
         gTokenClient = null;
         gTokenClientId = null;
+        gIdClientId = null;
+        gRenderedBtnKey = '';
+        oneTapPrompted = false;
         gLastError = '';
         save(true);
         renderGoogleUI();
         toast('Google Client ID cleared.', 'warning');
       });
-      document.getElementById('btn-google-signin').addEventListener('click', () => startGoogleSignIn());
-      document.getElementById('btn-google-reconnect').addEventListener('click', () => startGoogleSignIn());
-      document.getElementById('btn-google-switch').addEventListener('click', () => startGoogleSignIn({ forceAccountPicker: true }));
-      document.getElementById('btn-google-forget').addEventListener('click', signOutGoogle);
-      document.getElementById('btn-sync-now').addEventListener('click', () => { if (hasValidToken()) uploadToDrive(); else startGoogleSignIn(); });
+      document.getElementById('btn-google-signin').addEventListener('click', () => {
+        if (isValidGoogleClientId(getActiveClientId())) {
+          if (!triggerOneTapPrompt()) startGoogleDriveSync();
+        } else {
+          openGoogleSetupPanel('Site owner: paste your free Google OAuth Web Client ID below once to activate 1-Tap Google Sign-In.', 'warning');
+        }
+      });
+      document.getElementById('btn-google-switch').addEventListener('click', () => startGoogleDriveSync({ forceAccountPicker: true }));
+      document.getElementById('btn-sync-now').addEventListener('click', () => { if (hasValidToken()) uploadToDrive(); else startGoogleDriveSync(); });
       document.getElementById('btn-google-signout').addEventListener('click', signOutGoogle);
 
       // Flush pending debounced upload when user switches tabs/apps
@@ -1899,7 +2129,6 @@
         if (urlCid && isValidGoogleClientId(urlCid)) {
           state.googleClientId = urlCid;
           save(true);
-          ensureGisLoaded().then(() => getOrInitTokenClient(urlCid)).catch(() => {});
           params.delete('client_id');
           const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
           window.history.replaceState({}, '', cleanUrl);
@@ -1908,6 +2137,16 @@
 
       setInterval(updateHeaderClock, 30000);
       render();
+
+      // Eagerly initialize real Google One Tap / FedCM + Drive OAuth client when GIS loads
+      ensureGisLoaded().then(() => {
+        const cid = getActiveClientId();
+        if (isValidGoogleClientId(cid)) {
+          initGoogleOneTap(cid, !state.googleUser);
+          getOrInitTokenClient(cid);
+          renderGoogleUI();
+        }
+      }).catch(() => {});
     })();
   </script>
 </body>
